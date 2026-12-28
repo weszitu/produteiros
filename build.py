@@ -360,7 +360,7 @@ def job_rows(jobs, show_cargo=True):
 
 def invite_block():
     return f"""<section class="box invite">
-  <img class="mascot" src="{asset_link('assets/brand/produtezinho.webp')}" alt="" width="68" height="68" loading="lazy">
+  <img class="mascot" src="{asset_link('assets/brand/produtezinho.webp')}" alt="" width="68" height="68" decoding="async">
   <div class="invite-body">
     <h2>Para continuar</h2>
     <p>O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.</p>
