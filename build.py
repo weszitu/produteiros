@@ -751,9 +751,11 @@ def main():
             if p.is_file():
                 shutil.copy2(p, OUT / p.name)
     src_assets = ROOT / "assets"
-    for p in src_assets.glob("*"):
+    for p in src_assets.rglob("*"):
         if p.is_file():
-            shutil.copy2(p, OUT / "assets" / p.name)
+            dest = OUT / "assets" / p.relative_to(src_assets)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(p, dest)
 
     build_home(jobs, guias, noticias)
     build_vagas(jobs)
