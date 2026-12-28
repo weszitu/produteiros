@@ -88,7 +88,7 @@ def nice_title(text):
     return " ".join(out)
 
 
-def clip(text, limit=120):
+def clip(text, limit=160):
     text = (text or "").strip()
     if len(text) <= limit:
         return text
