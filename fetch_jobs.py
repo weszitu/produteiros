@@ -177,12 +177,12 @@ def _norm_entry(raw, idx):
     g = lambda *keys: next((raw[k] for k in keys if isinstance(raw.get(k), (str, int)) and str(raw.get(k)).strip()), "")
     text = str(g("text", "body", "message", "caption", "content", "descricao", "description") or "")
     parsed = parse_post(text) if "\U0001F4BC" in text else {}
-    mid = g("msg_id", "id", "message_id", "msgId", "messageId")
+    mid = g("msg_id", "id", "id_post", "message_id", "msgId", "messageId")
     try:
         mid = int(re.sub(r"[^0-9]", "", str(mid))) if mid else None
     except Exception:
         mid = None
-    url = str(g("url", "link", "apply_url", "applyUrl", "job_url") or parsed.get("url", ""))
+    url = str(g("url", "link", "apply_url", "applyUrl", "job_url", "link_candidatura", "link_post") or parsed.get("url", ""))
     return {
         "msg_id": mid,
         "text": text,
@@ -190,7 +190,9 @@ def _norm_entry(raw, idx):
         "company": str(g("company", "empresa") or parsed.get("company", "")),
         "place": str(g("place", "local", "location", "localizacao") or parsed.get("place", "")),
         "url": url,
-        "posted_at": str(g("posted_at", "date", "data", "timestamp", "datetime", "created_at") or ""),
+        "posted_at": str(g("posted_at", "date", "data", "timestamp", "datetime", "created_at", "publicado_em") or ""),
+        "area": str(g("area", "cargo_area") or ""),
+        "modelo": str(g("modelo", "mode") or ""),
     }
 
 
@@ -245,7 +247,7 @@ def ingest(path):
             if chave in existentes_chave:
                 skipped += 1
                 continue
-            cargo = classify(e["title"], e["company"])
+            cargo = e.get("area") if e.get("area") in {c[0] for c in CARGO_RULES} else classify(e["title"], e["company"])
             if not cargo:
                 skipped += 1
                 continue
@@ -255,7 +257,7 @@ def ingest(path):
                 "title": e["title"].strip(),
                 "company": e["company"].strip(),
                 "place": e["place"].strip(),
-                "mode": mode_of(e["place"]),
+                "mode": (e.get("modelo", "").strip().lower() or mode_of(e["place"])),
                 "cargo": cargo,
                 "url": e["url"].strip(),
                 "posted_at": e["posted_at"] or datetime.now(timezone.utc).isoformat(),

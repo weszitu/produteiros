@@ -1,6 +1,32 @@
 {
  "jobs": [
   {
+   "msg_id": 4736,
+   "title": "Product Manager III",
+   "company": "Gobrax",
+   "place": "Curitiba",
+   "mode": "presencial",
+   "cargo": "produto",
+   "url": "https://gobrax.gupy.io/job/eyJqb2JJZCI6MTMwNzY2NzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2026-12-28T19:16:47",
+   "slug": "product-manager-iii-4736",
+   "blurb": "",
+   "origem": "vagas-2026-12-28-0db77de5.json"
+  },
+  {
+   "msg_id": 4737,
+   "title": "Senior Product Designer, Engajamento",
+   "company": "Wellhub",
+   "place": "Brazil (Remote)",
+   "mode": "remoto",
+   "cargo": "design",
+   "url": "https://job-boards.greenhouse.io/gympass/jobs/8949825002",
+   "posted_at": "2026-12-28T19:16:51",
+   "slug": "senior-product-designer-engajamento-4737",
+   "blurb": "",
+   "origem": "vagas-2026-12-28-0db77de5.json"
+  },
+  {
    "msg_id": 4738,
    "title": "Scrum Master - PM",
    "company": "Stefanini Latam",
@@ -11,6 +37,19 @@
    "posted_at": "2026-12-28T22:16:55+00:00",
    "slug": "scrum-master-pm-4738",
    "blurb": ""
+  },
+  {
+   "msg_id": 4739,
+   "title": "Engenheiro de Software Sr (CAS)",
+   "company": "Sicredi",
+   "place": "",
+   "mode": "remoto",
+   "cargo": "dev",
+   "url": "https://sicredi.gupy.io/job/eyJqb2JJZCI6MTMwMTM5MTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2026-12-28T19:17:00",
+   "slug": "engenheiro-de-software-sr-cas-4739",
+   "blurb": "",
+   "origem": "vagas-2026-12-28-0db77de5.json"
   },
   {
    "msg_id": 4740,
@@ -25,6 +64,19 @@
    "blurb": ""
   },
   {
+   "msg_id": 4741,
+   "title": "Engenheiro de Dados I - Estratégia de Dados",
+   "company": "Grupo Autoglass",
+   "place": "",
+   "mode": "remoto",
+   "cargo": "dados",
+   "url": "https://autoglasstech.gupy.io/job/eyJqb2JJZCI6MTMwNjMyODYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2026-12-28T19:17:08",
+   "slug": "engenheiro-de-dados-i-estrategia-de-dados-4741",
+   "blurb": "",
+   "origem": "vagas-2026-12-28-0db77de5.json"
+  },
+  {
    "msg_id": 4742,
    "title": "Analista Sênior de Sustentação SAP",
    "company": "Gestão do AMS — Rumo Logística",
@@ -35,6 +87,19 @@
    "posted_at": "2026-12-28T22:17:12+00:00",
    "slug": "analista-senior-de-sustentacao-sap-4742",
    "blurb": ""
+  },
+  {
+   "msg_id": 4743,
+   "title": "Product Manager",
+   "company": "Helppi",
+   "place": "",
+   "mode": "remoto",
+   "cargo": "produto",
+   "url": "https://helppi.gupy.io/job/eyJqb2JJZCI6MTMwMzY4ODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2026-12-28T19:21:04",
+   "slug": "product-manager-4743",
+   "blurb": "",
+   "origem": "vagas-2026-12-28-0db77de5.json"
   },
   {
    "msg_id": 4744,
@@ -49,6 +114,19 @@
    "blurb": ""
   },
   {
+   "msg_id": 4745,
+   "title": "Pessoa Product Designer Pleno",
+   "company": "FCamara",
+   "place": "",
+   "mode": "remoto",
+   "cargo": "design",
+   "url": "https://fcamara.gupy.io/job/eyJqb2JJZCI6MTMwNjE5MzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2026-12-28T19:21:14",
+   "slug": "pessoa-product-designer-pleno-4745",
+   "blurb": "",
+   "origem": "vagas-2026-12-28-0db77de5.json"
+  },
+  {
    "msg_id": 4746,
    "title": "Pessoa Product Designer | Experiências com IA | Vaga Afirmativa para Pessoas Negras (Pretas e Pardas)",
    "company": "Associação Nova Escola",
@@ -59,6 +137,19 @@
    "posted_at": "2026-12-28T22:21:19+00:00",
    "slug": "pessoa-product-designer-experiencias-com-ia-vaga-afirmativa-para-pesso-4746",
    "blurb": ""
+  },
+  {
+   "msg_id": 4747,
+   "title": "Scrum Master",
+   "company": "Certsys",
+   "place": "",
+   "mode": "remoto",
+   "cargo": "agile",
+   "url": "https://certsys.gupy.io/job/eyJqb2JJZCI6MTMwNzMxMzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2026-12-28T19:21:25",
+   "slug": "scrum-master-4747",
+   "blurb": "",
+   "origem": "vagas-2026-12-28-0db77de5.json"
   },
   {
    "msg_id": 4748,
@@ -73,6 +164,19 @@
    "blurb": ""
   },
   {
+   "msg_id": 4749,
+   "title": "Engenheiro de Software",
+   "company": "Aliare",
+   "place": "Goiânia",
+   "mode": "híbrido",
+   "cargo": "dev",
+   "url": "https://aliare.gupy.io/job/eyJqb2JJZCI6MTMwMzIyNDEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2026-12-28T19:21:36",
+   "slug": "engenheiro-de-software-4749",
+   "blurb": "",
+   "origem": "vagas-2026-12-28-0db77de5.json"
+  },
+  {
    "msg_id": 4750,
    "title": "Engenheiro(a) de Software Full Stack Sênior [Seleção Contínua]",
    "company": "Asaas",
@@ -83,6 +187,19 @@
    "posted_at": "2026-12-28T22:21:41+00:00",
    "slug": "engenheiro-a-de-software-full-stack-senior-selecao-continua-4750",
    "blurb": ""
+  },
+  {
+   "msg_id": 4751,
+   "title": "Analista de Gestão de Projetos Júnior (PMO)",
+   "company": "Urba (MRV&CO)",
+   "place": "Belo Horizonte",
+   "mode": "presencial",
+   "cargo": "projetos",
+   "url": "https://vagas-mrveco.gupy.io/job/eyJqb2JJZCI6MTMwMTIxNTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2026-12-28T19:21:46",
+   "slug": "analista-de-gestao-de-projetos-junior-pmo-4751",
+   "blurb": "",
+   "origem": "vagas-2026-12-28-0db77de5.json"
   },
   {
    "msg_id": 4752,
