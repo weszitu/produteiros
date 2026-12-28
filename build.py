@@ -548,7 +548,7 @@ def build_job(job, jobs):
                 "@context": "https://schema.org",
                 "@type": "JobPosting",
                 "title": nice_title(job["title"]),
-                "description": blurb,
+                "description": f"{blurb} Vaga em {job.get('company', '')}, {job.get('place', '')}. A candidatura acontece no site da empresa.",
                 "datePosted": job.get("posted_at", "")[:10],
                 "employmentType": "FULL_TIME",
                 "hiringOrganization": {"@type": "Organization", "name": job.get("company", "")},
@@ -557,6 +557,7 @@ def build_job(job, jobs):
                     "address": {"@type": "PostalAddress", "addressCountry": "BR", "addressLocality": job.get("place", "").split("·")[-1].strip()},
                 },
                 "url": canonical("vaga/" + job["slug"]),
+                "directApply": False,
             }
         )
         if job.get("mode") == "remoto":
@@ -723,7 +724,14 @@ def build_sitemap(guias, jobs, noticias):
 def main():
     global GUIAS
     jobs = json.loads((ROOT / "data" / "vagas.json").read_text(encoding="utf-8")).get("jobs", [])
+    blurbs = {}
+    bpath = ROOT / "content" / "blurbs.json"
+    if bpath.exists():
+        blurbs = json.loads(bpath.read_text(encoding="utf-8"))
     for j in jobs:
+        b = blurbs.get(str(j.get("msg_id", "")))
+        if b:
+            j["blurb"] = b
         j["place"] = (j.get("place") or "").replace("\n🔗", "").replace("🔗", "").strip().replace("Brazil", "Brasil")
     guias = load_guias()
     GUIAS = guias
