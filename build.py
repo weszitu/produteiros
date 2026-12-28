@@ -96,6 +96,21 @@ def clip(text, limit=160):
     return cut + "…"
 
 
+def br_date(value):
+    """ISO ou AAAA-MM-DD -> dd/mm/aaaa."""
+    if not value:
+        return ""
+    v = value.strip()
+    try:
+        if "T" in v or v.endswith("Z") or "+" in v[10:]:
+            dt = datetime.fromisoformat(v.replace("Z", "+00:00")).astimezone(TZ)
+        else:
+            dt = datetime.strptime(v[:10], "%Y-%m-%d")
+    except Exception:
+        return ""
+    return f"{dt.day:02d}/{dt.month:02d}/{dt.year}"
+
+
 def anchor(text):
     t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     t = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
@@ -223,7 +238,12 @@ def load_guias():
         if p.name.startswith("_"):
             continue
         g = parse_guide(p)
-        g["cargos"] = meta.get(g["slug"], [])
+        m = meta.get(g["slug"], {})
+        if isinstance(m, list):
+            m = {"cargos": m}
+        g["cargos"] = m.get("cargos", [])
+        g["published"] = m.get("published", "")
+        g["updated"] = m.get("updated", "") or g["published"]
         guias.append(g)
     return guias
 
@@ -271,14 +291,29 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active=""):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical(path)}">
 <meta property="og:locale" content="pt_BR">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="{asset_link('assets/favicon.svg')}" type="image/svg+xml">
+<meta property="og:image" content="{BASE_URL}{asset_link('assets/brand/og.jpg')}">
+<meta property="og:image:width" content="1120">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(SITE)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="{asset_link('assets/brand/favicon.png')}" type="image/png">
+<link rel="apple-touch-icon" href="{asset_link('assets/brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="{asset_link('assets/style.css')}">
 {ld}</head>
 <body>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="{page_link()}">{esc(SITE)}</a>
+    <a class="brand" href="{page_link()}">
+      <img src="{asset_link('assets/brand/logo-icone.webp')}" alt="" width="28" height="28">
+      <span>Produteiros<small>de Plantão</small></span>
+    </a>
+    <a class="cta-top" href="{GROUP}">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 19 19.4c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.4.4-.9.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.6-.2L7.7 12.4l-4.3-1.3c-.9-.3-.9-.9.2-1.3l16.7-6.4c.8-.3 1.5.2 1.6.9z"/></svg>
+      Entrar no grupo
+    </a>
     <nav class="nav" aria-label="Paginas">{nav}</nav>
   </div>
 </header>
@@ -312,7 +347,8 @@ def job_rows(jobs, show_cargo=True):
     out = ['<ul class="jobs">']
     for j in jobs:
         cargo = CARGO_BY_SLUG.get(j.get("cargo", ""), {}).get("name", "")
-        meta = " · ".join(x for x in [j.get("company", ""), j.get("place", ""), cargo if show_cargo else ""] if x)
+        parts = [j.get("company", ""), j.get("place", ""), cargo if show_cargo else "", br_date(j.get("posted_at", ""))]
+        meta = " · ".join(x for x in parts if x)
         out.append(
             f'<li><a class="job" href="{page_link("vaga/" + j["slug"])}">'
             f'<span class="job-title">{esc(nice_title(j["title"]))}</span>'
@@ -324,9 +360,12 @@ def job_rows(jobs, show_cargo=True):
 
 def invite_block():
     return f"""<section class="box invite">
-  <h2>Para continuar</h2>
-  <p>O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.</p>
-  <p><a class="btn" href="{GROUP}">Entrar no grupo</a></p>
+  <img class="mascot" src="{asset_link('assets/brand/produtezinho.webp')}" alt="" width="68" height="68" loading="lazy">
+  <div class="invite-body">
+    <h2>Para continuar</h2>
+    <p>O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.</p>
+    <p><a class="btn" href="{GROUP}">Entrar no grupo</a></p>
+  </div>
 </section>"""
 
 
@@ -368,6 +407,7 @@ def build_home(jobs, guias, noticias):
     body = f"""
 <section class="hero">
   <h1>Vagas de produto, design e agile, todo dia</h1>
+  <div class="bar"></div>
   <p class="lead">{esc(TAGLINE)} As vagas vêm do canal de vagas da comunidade, e cada uma tem uma página própria com o link direto para o anúncio na empresa.</p>
   <p class="hero-meta">{len(jobs)} vagas abertas hoje · atualizado em {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year} às {NOW.hour:02d}h{NOW.minute:02d}</p>
 </section>
@@ -412,6 +452,7 @@ def build_vagas(jobs):
     body = f"""
 <section class="hero small">
   <h1>Todas as vagas de hoje</h1>
+  <div class="bar"></div>
   <p class="lead">Lista completa do que foi publicado no canal de vagas. Atualizada {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year}.</p>
 </section>
 <section class="box">
@@ -435,6 +476,7 @@ def build_cargo(cargo, jobs):
     body = f"""
 <section class="hero small">
   <h1>{esc(cargo["title"])}</h1>
+  <div class="bar"></div>
   <p class="lead">{esc(cargo["desc"])}</p>
 </section>
 <section class="box">
@@ -473,7 +515,7 @@ def build_job(job, jobs):
         ("Local", job.get("place", "")),
         ("Modelo", {"remoto": "Remoto", "hibrido": "Híbrido", "presencial": "Presencial"}.get(job.get("mode", ""), job.get("mode", ""))),
         ("Area", cargo.get("name", "")),
-        ("Publicada", data_br(job.get("posted_at", ""))),
+        ("Publicada em", br_date(job.get("posted_at", ""))),
     ]
     facts_html = "".join(
         f'<div class="fact"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in facts if v
@@ -484,6 +526,7 @@ def build_job(job, jobs):
 <p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link('cargo/' + job.get('cargo', ''))}">{esc(cargo.get("name", "Vagas"))}</a> / vaga</p>
 <section class="hero small">
   <h1>{esc(nice_title(job["title"]))}</h1>
+  <div class="bar"></div>
   <p class="lead">{esc(job.get("company", ""))}{" · " + esc(job.get("place", "")) if job.get("place") else ""}</p>
 </section>
 <section class="box">
@@ -538,7 +581,9 @@ def build_guia(g, guias):
 <p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link('guias')}">Guias</a></p>
 <section class="hero small">
   <h1>{esc(g["h1"])}</h1>
+  <div class="bar"></div>
   <p class="lead">{esc(g["desc"])}</p>
+  <p class="hero-meta">Publicado em {br_date(g["published"]) or br_date(NOW.strftime("%Y-%m-%d"))}{" · atualizado em " + br_date(g["updated"]) if g["updated"] and g["updated"] != g["published"] else ""}</p>
 </section>
 <section class="box article">
 {g["body_html"]}
@@ -565,8 +610,8 @@ def build_guia(g, guias):
             "mainEntityOfPage": canonical("guia/" + g["slug"]),
             "author": {"@type": "Organization", "name": SITE},
             "publisher": {"@type": "Organization", "name": SITE},
-            "datePublished": NOW.strftime("%Y-%m-%d"),
-            "dateModified": NOW.strftime("%Y-%m-%d"),
+            "datePublished": g["published"] or NOW.strftime("%Y-%m-%d"),
+            "dateModified": g["updated"] or g["published"] or NOW.strftime("%Y-%m-%d"),
         },
     ]
     if g["faq"]:
@@ -595,6 +640,7 @@ def build_guias_index(guias):
     body = f"""
 <section class="hero small">
   <h1>Guias de carreira em produto</h1>
+  <div class="bar"></div>
   <p class="lead">O que cada papel faz na prática, quanto paga e como entrar na área. Um guia novo por semana.</p>
 </section>
 <section class="box"><ul class="jobs">{items}</ul></section>
@@ -629,6 +675,7 @@ def build_sobre():
     body = f"""
 <section class="hero small">
   <h1>Sobre o site</h1>
+  <div class="bar"></div>
   <p class="lead">O {esc(SITE)} reúne as vagas publicadas no canal de vagas e os guias de carreira em produto.</p>
 </section>
 <section class="box article">
@@ -655,15 +702,15 @@ def build_404():
 
 
 def build_sitemap(guias, jobs, noticias):
-    urls = [("", "1.0", "daily"), ("guias", "0.8", "weekly"), ("sobre", "0.3", "monthly")]
-    urls += [(f"guia/{g['slug']}", "0.9", "monthly") for g in guias]
-    urls += [(f"cargo/{c['slug']}", "0.7", "daily") for c in CFG["cargos"]]
-    urls += [(f"noticia/{n['slug']}", "0.6", "monthly") for n in noticias]
-    urls += [(f"vaga/{j['slug']}", "0.6", "daily") for j in jobs if (j.get("blurb") or "").strip()]
     today = NOW.strftime("%Y-%m-%d")
+    urls = [("", "1.0", "daily", today), ("guias", "0.8", "weekly", today), ("sobre", "0.3", "monthly", today)]
+    urls += [(f"guia/{g['slug']}", "0.9", "monthly", (g.get("updated") or g.get("published") or today)) for g in guias]
+    urls += [(f"cargo/{c['slug']}", "0.7", "daily", today) for c in CFG["cargos"]]
+    urls += [(f"noticia/{n['slug']}", "0.6", "monthly", n.get("date", today)[:10]) for n in noticias]
+    urls += [(f"vaga/{j['slug']}", "0.6", "daily", j.get("posted_at", today)[:10]) for j in jobs if (j.get("blurb") or "").strip()]
     items = "".join(
-        f"<url><loc>{canonical(p)}</loc><lastmod>{today}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>"
-        for p, pr, cf in urls
+        f"<url><loc>{canonical(p)}</loc><lastmod>{lm[:10]}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>"
+        for p, pr, cf, lm in urls
     )
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>\n')
     write(

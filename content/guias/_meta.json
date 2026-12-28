@@ -1,6 +1,32 @@
 {
-  "o-que-faz-um-product-owner": ["produto", "agile"],
-  "salario-product-manager": ["produto"],
-  "o-que-faz-um-product-designer": ["design"],
-  "diferenca-product-manager-e-product-owner": ["produto", "agile"]
+  "o-que-faz-um-product-owner": {
+    "cargos": [
+      "produto",
+      "agile"
+    ],
+    "published": "2026-12-28",
+    "updated": "2026-12-28"
+  },
+  "salario-product-manager": {
+    "cargos": [
+      "produto"
+    ],
+    "published": "2026-12-28",
+    "updated": "2026-12-28"
+  },
+  "o-que-faz-um-product-designer": {
+    "cargos": [
+      "design"
+    ],
+    "published": "2026-12-28",
+    "updated": "2026-12-28"
+  },
+  "diferenca-product-manager-e-product-owner": {
+    "cargos": [
+      "produto",
+      "agile"
+    ],
+    "published": "2026-12-28",
+    "updated": "2026-12-28"
+  }
 }
