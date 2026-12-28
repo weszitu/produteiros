@@ -9,6 +9,7 @@ import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
@@ -160,11 +161,129 @@ def add(state, msg_id, page=None):
     return True
 
 
+def _norm_entry(raw, idx):
+    """Aceita formatos variados (dict de JSON/JSONL, ou texto cru) e devolve dict padrao."""
+    if isinstance(raw, str):
+        parsed = parse_post(raw) or {}
+        return {
+            "msg_id": None,
+            "text": raw,
+            "title": parsed.get("title", ""),
+            "company": parsed.get("company", ""),
+            "place": parsed.get("place", ""),
+            "url": parsed.get("url", ""),
+            "posted_at": "",
+        }
+    g = lambda *keys: next((raw[k] for k in keys if isinstance(raw.get(k), (str, int)) and str(raw.get(k)).strip()), "")
+    text = str(g("text", "body", "message", "caption", "content", "descricao", "description") or "")
+    parsed = parse_post(text) if "\U0001F4BC" in text else {}
+    mid = g("msg_id", "id", "message_id", "msgId", "messageId")
+    try:
+        mid = int(re.sub(r"[^0-9]", "", str(mid))) if mid else None
+    except Exception:
+        mid = None
+    url = str(g("url", "link", "apply_url", "applyUrl", "job_url") or parsed.get("url", ""))
+    return {
+        "msg_id": mid,
+        "text": text,
+        "title": str(g("title", "titulo", "cargo", "vaga") or parsed.get("title", "")),
+        "company": str(g("company", "empresa") or parsed.get("company", "")),
+        "place": str(g("place", "local", "location", "localizacao") or parsed.get("place", "")),
+        "url": url,
+        "posted_at": str(g("posted_at", "date", "data", "timestamp", "datetime", "created_at") or ""),
+    }
+
+
+def ingest(path):
+    state = load()
+    p = os.path.abspath(path)
+    files = []
+    if os.path.isdir(p):
+        for f in sorted(os.listdir(p)):
+            if f.lower().endswith((".json", ".jsonl", ".ndjson", ".csv", ".txt", ".md")):
+                files.append(os.path.join(p, f))
+    else:
+        files = [p]
+    existentes_ids = {j["msg_id"] for j in state["jobs"]}
+    existentes_urls = {j.get("url", "").strip().lower() for j in state["jobs"] if j.get("url")}
+    existentes_chave = {(j["title"].strip().lower(), j.get("company", "").strip().lower()) for j in state["jobs"]}
+    added = skipped = 0
+    for fp in files:
+        raw = open(fp, encoding="utf-8", errors="ignore").read().strip()
+        items = []
+        if raw.startswith("[") or raw.startswith("{"):
+            try:
+                data = json.loads(raw)
+                if isinstance(data, dict):
+                    for key in ("vagas", "jobs", "items", "messages", "data", "posts"):
+                        if isinstance(data.get(key), list):
+                            data = data[key]
+                            break
+                    else:
+                        data = [data]
+                items = data
+            except Exception:
+                items = [ln for ln in raw.splitlines() if ln.strip()]
+                items = [json.loads(ln) for ln in items if ln.strip().startswith("{")] or items
+        else:
+            blocos = re.split(r"\n\s*\n\s*\n", raw)
+            if len(blocos) == 1:
+                blocos = [b for b in re.split(r"\n-{3,}\n", raw) if b.strip()]
+            items = blocos
+        for i, it in enumerate(items):
+            e = _norm_entry(it, i)
+            if not e["title"]:
+                skipped += 1
+                continue
+            if e["msg_id"] and e["msg_id"] in existentes_ids:
+                skipped += 1
+                continue
+            if e["url"] and e["url"].strip().lower() in existentes_urls:
+                skipped += 1
+                continue
+            chave = (e["title"].strip().lower(), e["company"].strip().lower())
+            if chave in existentes_chave:
+                skipped += 1
+                continue
+            cargo = classify(e["title"], e["company"])
+            if not cargo:
+                skipped += 1
+                continue
+            mid = e["msg_id"] or (max([j["msg_id"] for j in state["jobs"]] or [0]) + 1)
+            state["jobs"].append({
+                "msg_id": mid,
+                "title": e["title"].strip(),
+                "company": e["company"].strip(),
+                "place": e["place"].strip(),
+                "mode": mode_of(e["place"]),
+                "cargo": cargo,
+                "url": e["url"].strip(),
+                "posted_at": e["posted_at"] or datetime.now(timezone.utc).isoformat(),
+                "slug": f"{slugify(e['title'])}-{mid}",
+                "blurb": "",
+                "origem": os.path.basename(fp),
+            })
+            existentes_ids.add(mid)
+            if e["url"]:
+                existentes_urls.add(e["url"].strip().lower())
+            existentes_chave.add(chave)
+            state["last_id"] = max(state["last_id"], mid)
+            added += 1
+    state["jobs"].sort(key=lambda j: j["msg_id"])
+    save(state)
+    print(f"ingest: {added} novas | {skipped} ignoradas | total {len(state['jobs'])}")
+    return added
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", nargs="*", type=int, default=[])
     ap.add_argument("--scan", type=int, default=300)
+    ap.add_argument("--ingest", default="")
     args = ap.parse_args()
+    if args.ingest:
+        ingest(args.ingest)
+        return
     state = load()
     added = 0
     for msg_id in args.seed:
