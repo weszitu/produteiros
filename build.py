@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "public"
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 BASE_PATH = CFG.get("base_path", "").rstrip("/")
-BASE_URL = CFG["base_url"].rstrip("/")
+BASE_URL_RAW = CFG["base_url"].rstrip("/")
+BASE_URL = BASE_URL_RAW[: -len(BASE_PATH)] if BASE_PATH and BASE_URL_RAW.endswith(BASE_PATH) else BASE_URL_RAW
 SITE = CFG["site_name"]
 TAGLINE = CFG["tagline"]
 GROUP = CFG["telegram_group"]
@@ -667,7 +668,7 @@ def build_sitemap(guias, jobs, noticias):
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>\n')
     write(
         "robots.txt",
-        f"User-agent: *\nAllow: /\nDisallow: /vagas/\n\nSitemap: {BASE_URL}/sitemap.xml\n",
+        f"User-agent: *\nAllow: /\nDisallow: {BASE_PATH}/vagas/\n\nSitemap: {canonical('')}sitemap.xml\n",
     )
 
 
