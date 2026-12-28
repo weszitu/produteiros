@@ -661,8 +661,9 @@ def build_noticia(n):
   <p class="lead">{esc(n.get("source", ""))} · {esc(n.get("date_br", ""))}</p>
 </section>
 <section class="box article">
-{n.get("body_html", "")}
-<p class="note">Fonte: <a href="{n["url"]}" rel="nofollow noopener" target="_blank">{esc(n.get("source", ""))}</a></p>
+{render_md(n.get("body_md", "")) if n.get("body_md") else n.get("body_html", "")}
+<p class="note">Fonte: <a href="{n["url"]}" rel="nofollow noopener" target="_blank">{esc(n.get("source", ""))}</a>{(" · publicada no canal em " + esc(n.get("date_br", ""))) if n.get("date_br") else ""}</p>
+<p class="note"><a href="{n.get("channel_url", NEWS_CH)}" target="_blank" rel="noopener">Ver o post no canal de notícias</a></p>
 </section>
 {invite_block()}
 """
@@ -740,7 +741,7 @@ def main():
     if npath.exists():
         noticias = json.loads(npath.read_text(encoding="utf-8"))
         for n in noticias:
-            n["date_br"] = data_br(n.get("date", ""))
+            n["date_br"] = br_date(n.get("date", ""))
 
     if OUT.exists():
         shutil.rmtree(OUT)
