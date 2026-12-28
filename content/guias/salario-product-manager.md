@@ -39,7 +39,7 @@ Um ponto que costuma passar batido: na mesma base, o PJ aparece 31% abaixo do CL
 
 ## Por empresa
 
-A mesma base traz mediana por empresa, e a diferença entre elas é grande. Entre as com mais registros, Itaú Unibanco aparece com mediana de R$ 19.648 (30 salários) e iFood com 23 salários registrados. São amostras pequenas por empresa: use como referência de ordem de grandeza, não como valor exato daquela vaga.
+A mesma base traz mediana por empresa, e a diferença entre elas é grande. Entre as com mais registros: Itaú Unibanco, R$ 19.648 (30 salários); iFood, R$ 21.106 (23); Stone, R$ 15.399 (16). São amostras pequenas por empresa: use como referência de ordem de grandeza, não como valor exato daquela vaga.
 
 ## Como usar isso numa negociação
 
@@ -60,6 +60,6 @@ A mesma base traz mediana por empresa, e a diferença entre elas é grande. Entr
 
 ## Para continuar
 
-No grupo Produteiros de Plantão tem PM, PO e designer de várias empresas conversando sobre carreira, faixa salarial e vaga aberta, todos os dias.
+O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.
 
 👉 Entra no grupo: https://t.me/produteirosdeplantao

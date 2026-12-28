@@ -63,6 +63,6 @@ Em todos, o que pesa na entrevista é a mesma coisa: você consegue contar um pr
 
 ## Para continuar
 
-No grupo Produteiros de Plantão tem PM, PO, designer e agilista de várias empresas trocando dúvida de carreira todos os dias, além de vagas abertas e notícias de produto.
+O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.
 
 👉 Entra no grupo: https://t.me/produteirosdeplantao

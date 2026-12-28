@@ -292,7 +292,7 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active=""):
       <a href="{JOBS_CH}">Canal de vagas</a>
       <a href="{NEWS_CH}">Canal de notícias</a>
     </p>
-    <p class="foot-note">{esc(SITE)} · vagas, guias e notícias de produto. Atualizado em {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year}.</p>
+    <p class="foot-note">{esc(SITE)} · vagas e guias de carreira em produto. Atualizado em {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year}.</p>
   </div>
 </footer>
 </body>
@@ -325,7 +325,7 @@ def job_rows(jobs, show_cargo=True):
 def invite_block():
     return f"""<section class="box invite">
   <h2>Para continuar</h2>
-  <p>No grupo Produteiros de Plantão tem PM, PO, designer e agilista de várias empresas trocando dúvida de carreira todos os dias, além das vagas abertas e das notícias de produto.</p>
+  <p>O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.</p>
   <p><a class="btn" href="{GROUP}">Entrar no grupo</a></p>
 </section>"""
 
@@ -368,7 +368,7 @@ def build_home(jobs, guias, noticias):
     body = f"""
 <section class="hero">
   <h1>Vagas de produto, design e agile, todo dia</h1>
-  <p class="lead">{esc(TAGLINE)} As vagas vêm do grupo de vagas da comunidade, e cada uma tem uma página própria com o link direto para o anúncio na empresa.</p>
+  <p class="lead">{esc(TAGLINE)} As vagas vêm do canal de vagas da comunidade, e cada uma tem uma página própria com o link direto para o anúncio na empresa.</p>
   <p class="hero-meta">{len(jobs)} vagas abertas hoje · atualizado em {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year} às {NOW.hour:02d}h{NOW.minute:02d}</p>
 </section>
 <section class="box">
@@ -412,7 +412,7 @@ def build_vagas(jobs):
     body = f"""
 <section class="hero small">
   <h1>Todas as vagas de hoje</h1>
-  <p class="lead">Lista completa do que foi publicado no grupo de vagas. Atualizada {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year}.</p>
+  <p class="lead">Lista completa do que foi publicado no canal de vagas. Atualizada {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year}.</p>
 </section>
 <section class="box">
 {job_rows(jobs)}
@@ -421,7 +421,7 @@ def build_vagas(jobs):
 """
     write(
         "vagas/index.html",
-        layout("vagas", f"Todas as vagas · {SITE}", "Lista completa das vagas publicadas hoje no grupo de vagas da comunidade.", body, None, noindex=True, active="vagas"),
+        layout("vagas", f"Todas as vagas · {SITE}", "Lista completa das vagas publicadas hoje no canal de vagas da comunidade.", body, None, noindex=True, active="vagas"),
     )
 
 
@@ -629,16 +629,16 @@ def build_sobre():
     body = f"""
 <section class="hero small">
   <h1>Sobre o site</h1>
-  <p class="lead">O {esc(SITE)} é a versão em páginas do que já acontece no grupo: vagas, guias e notícias de produto.</p>
+  <p class="lead">O {esc(SITE)} reúne as vagas publicadas no canal de vagas e os guias de carreira em produto.</p>
 </section>
 <section class="box article">
 <h2>De onde vem o conteúdo</h2>
 <p>As vagas são as mesmas publicadas no canal de vagas da comunidade. O site não reescreve o anúncio: mostra título, empresa, cidade e modelo de trabalho como estão no original, e leva para a candidatura no site da empresa. Vaga que sai do ar sai do site na rodada seguinte.</p>
-<p>Os guias são escritos para o site, com fonte e data em cada número. As notícias vêm do canal de notícias, com o link para a fonte no fim da página.</p>
+<p>Os guias são escritos para o site, com fonte e data em cada número.</p>
 <h2>Como o site se atualiza</h2>
 <p>A lista de vagas é gerada automaticamente a partir do canal, várias vezes por dia. Guias entram quando ficam prontos. Não existe cobrança, assinatura ou anúncio: o site roda em hospedagem gratuita e o código é público.</p>
 <h2>Onde fica a comunidade</h2>
-<p>O grupo no Telegram é onde a conversa acontece. O site é a porta de entrada de quem ainda não está lá.</p>
+<p>O grupo no Telegram é a comunidade. O site é a porta de entrada de quem ainda não está lá.</p>
 <p><a class="btn" href="{GROUP}">Entrar no grupo</a></p>
 </section>
 """

@@ -55,6 +55,6 @@ Na prática, quem começa como PO e quer virar PM precisa aprender o que hoje n�
 
 ## Para continuar
 
-No grupo Produteiros de Plantão tem PM, PO, designer e agilista de várias empresas discutindo carreira e o dia a dia de cada papel.
+O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.
 
 👉 Entra no grupo: https://t.me/produteirosdeplantao
