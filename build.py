@@ -514,14 +514,14 @@ def build_job(job, jobs):
         ("Empresa", job.get("company", "")),
         ("Local", job.get("place", "")),
         ("Modelo", {"remoto": "Remoto", "hibrido": "Híbrido", "presencial": "Presencial"}.get(job.get("mode", ""), job.get("mode", ""))),
-        ("Area", cargo.get("name", "")),
+        ("Área", cargo.get("name", "")),
         ("Publicada em", br_date(job.get("posted_at", ""))),
     ]
     facts_html = "".join(
         f'<div class="fact"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in facts if v
     )
     related = [j for j in jobs if j.get("cargo") == job.get("cargo") and j["slug"] != job["slug"]][:6]
-    blurb_html = f'<section class="box"><h2>Por que essa vaga está aqui</h2><p>{esc(blurb)}</p></section>' if blurb else ""
+    blurb_html = f'<section class="box"><h2>Sobre a vaga</h2><p>{esc(blurb)}</p></section>' if blurb else ""
     body = f"""
 <p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link('cargo/' + job.get('cargo', ''))}">{esc(cargo.get("name", "Vagas"))}</a> / vaga</p>
 <section class="hero small">
