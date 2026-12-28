@@ -8,6 +8,7 @@ import re
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
@@ -116,8 +117,22 @@ def save(state):
     json.dump(state, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
-def add(state, msg_id):
-    page = fetch(f"https://t.me/{CFG['jobs_chat']}/{msg_id}?embed=1")
+def fetch_pages(ids, workers=6):
+    out = {}
+    def one(i):
+        try:
+            return i, fetch(f"https://t.me/{CFG['jobs_chat']}/{i}?embed=1")
+        except Exception:
+            return i, None
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for i, page in ex.map(one, ids):
+            out[i] = page
+    return out
+
+
+def add(state, msg_id, page=None):
+    if page is None:
+        page = fetch(f"https://t.me/{CFG['jobs_chat']}/{msg_id}?embed=1")
     text = text_of(page)
     if not text:
         return False
@@ -148,7 +163,7 @@ def add(state, msg_id):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", nargs="*", type=int, default=[])
-    ap.add_argument("--scan", type=int, default=0)
+    ap.add_argument("--scan", type=int, default=300)
     args = ap.parse_args()
     state = load()
     added = 0
@@ -160,21 +175,15 @@ def main():
             print(f"id {msg_id}: {e}", file=sys.stderr)
         time.sleep(0.4)
     if args.scan:
-        misses = 0
         nxt = state["last_id"] + 1
-        for msg_id in range(nxt, nxt + args.scan):
+        ids = list(range(nxt, nxt + args.scan))
+        pages = fetch_pages(ids)
+        for msg_id in ids:
             try:
-                if add(state, msg_id):
+                if add(state, msg_id, pages.get(msg_id)):
                     added += 1
-                    misses = 0
-                else:
-                    misses += 1
             except Exception as e:
                 print(f"id {msg_id}: {e}", file=sys.stderr)
-                misses += 1
-            if misses >= 12:
-                break
-            time.sleep(0.4)
     state["jobs"].sort(key=lambda j: j["msg_id"])
     save(state)
     print(f"novas: {added} | total: {len(state['jobs'])} | ultimo id: {state['last_id']}")

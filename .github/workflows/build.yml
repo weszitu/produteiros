@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Atualiza vagas do canal
-        run: python3 fetch_jobs.py || echo "fetch falhou; segue com os dados anteriores"
+        run: python3 fetch_jobs.py --scan 300 || echo "fetch falhou; segue com os dados anteriores"
       - name: Gera o site
         run: python3 build.py
       - uses: actions/configure-pages@v5
