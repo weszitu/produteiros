@@ -1,0 +1,82 @@
+{
+  "site_name": "Produteiros de Plantão",
+  "tagline": "Vagas, guias e notícias de produto, todo dia.",
+  "base_url": "https://weszitu.github.io/produteiros",
+  "telegram_group": "https://t.me/produteirosdeplantao",
+  "telegram_jobs": "https://t.me/vagasproductmanager",
+  "telegram_news": "https://t.me/produteirozinho",
+  "jobs_chat": "vagasproductmanager",
+  "cargos": [
+    {
+      "slug": "produto",
+      "name": "Produto",
+      "title": "Vagas de produto",
+      "desc": "Vagas de Product Manager, Product Owner e analista de produto no Brasil, atualizadas todo dia a partir do grupo de vagas da comunidade.",
+      "intro": [
+        "Product Manager, Product Owner e analista de produto são os cargos que mais aparecem na comunidade, e a diferença entre eles muda bastante de empresa para empresa. Aqui ficam as vagas de produto publicadas no grupo, com o link direto para o anúncio original.",
+        "Se você está começando, os guias de carreira explicam o que cada papel faz na prática antes de você se candidatar."
+      ]
+    },
+    {
+      "slug": "design",
+      "name": "Design",
+      "title": "Vagas de design de produto",
+      "desc": "Vagas de Product Designer, UX e UI no Brasil, atualizadas todo dia com link direto para o anúncio original.",
+      "intro": [
+        "Product Designer, UX Designer e UI Designer aparecem com nomes diferentes para trabalhos parecidos. O que separa as vagas aqui é o escopo: pesquisa, interface, design system ou as três coisas juntas.",
+        "Vale ler a descrição inteira antes de se candidatar: o título diz menos sobre o dia a dia do que a lista de responsabilidades."
+      ]
+    },
+    {
+      "slug": "agile",
+      "name": "Agile",
+      "title": "Vagas de agile e Scrum",
+      "desc": "Vagas de Scrum Master, Agile Coach e agilista no Brasil, atualizadas todo dia com link direto para o anúncio original.",
+      "intro": [
+        "Scrum Master, Agile Coach e agilista são cargos de processo: o trabalho é o time funcionando melhor, não a entrega em si. Muitas vagas com esse nome também pedem experiência com produto.",
+        "Confira se a vaga é de processo ou de gestão de projeto disfarçada: a descrição mostra a diferença."
+      ]
+    },
+    {
+      "slug": "dev",
+      "name": "Dev",
+      "title": "Vagas de desenvolvimento",
+      "desc": "Vagas de engenharia de software em times de produto, atualizadas todo dia com link direto para o anúncio original.",
+      "intro": [
+        "Vagas de desenvolvimento que aparecem no grupo de vagas da comunidade, em geral em times de produto.",
+        "A lista é menor que a de um site especializado, mas cada uma foi conferida no anúncio original antes de entrar aqui."
+      ]
+    },
+    {
+      "slug": "projetos",
+      "name": "Projetos",
+      "title": "Vagas de projetos",
+      "desc": "Vagas de gerente e analista de projetos, atualizadas todo dia com link direto para o anúncio original.",
+      "intro": [
+        "Gerente de projetos e analista de projetos aparecem aqui quando a vaga é de tecnologia ou de produto.",
+        "É a porta de entrada mais comum para quem quer migrar para produto depois: o trabalho com prazo e stakeholder é metade do caminho."
+      ]
+    },
+    {
+      "slug": "dados",
+      "name": "Dados",
+      "title": "Vagas de dados",
+      "desc": "Vagas de engenharia e análise de dados, atualizadas todo dia com link direto para o anúncio original.",
+      "intro": [
+        "Vagas de dados em times de produto: engenharia, análise e ciência.",
+        "Para quem está em produto, saber consultar dados sozinho encurta metade das conversas. Para quem vem de dados, é o caminho mais direto para produto."
+      ]
+    },
+    {
+      "slug": "sap",
+      "name": "SAP",
+      "title": "Vagas de SAP",
+      "desc": "Vagas de consultoria e sustentação SAP, atualizadas todo dia com link direto para o anúncio original.",
+      "intro": [
+        "Vagas de SAP, em geral consultoria e sustentação, publicadas no grupo de vagas da comunidade.",
+        "É um mercado com pouca gente formada e procura constante, o que costuma aparecer no salário."
+      ]
+    }
+  ],
+  "base_path": "/produteiros"
+}

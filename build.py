@@ -1,0 +1,718 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Gera o site estático do Produteiros de Plantão.
+
+Entradas:  config.json, data/vagas.json, content/guias/*.md, content/noticias.json
+Saida:     public/ (HTML, sitemap.xml, robots.txt, assets/style.css)
+"""
+import html
+import json
+import re
+import shutil
+import unicodedata
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "public"
+CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+BASE_PATH = CFG.get("base_path", "").rstrip("/")
+BASE_URL = CFG["base_url"].rstrip("/")
+SITE = CFG["site_name"]
+TAGLINE = CFG["tagline"]
+GROUP = CFG["telegram_group"]
+JOBS_CH = CFG["telegram_jobs"]
+NEWS_CH = CFG["telegram_news"]
+TZ = timezone(timedelta(hours=-3))
+MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+NOW = datetime.now(TZ)
+CARGO_BY_SLUG = {c["slug"]: c for c in CFG["cargos"]}
+
+
+# ---------------------------------------------------------------- helpers
+def esc(text):
+    return html.escape(text or "", quote=False)
+
+
+def page_link(path=""):
+    p = (path or "").strip("/")
+    return f"{BASE_PATH}/{p}/" if p else f"{BASE_PATH}/"
+
+
+def asset_link(path):
+    return f"{BASE_PATH}/{path.lstrip('/')}"
+
+
+def canonical(path):
+    return BASE_URL + page_link(path)
+
+
+def data_br(iso):
+    try:
+        dt = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(TZ)
+    except Exception:
+        return ""
+    return f"{dt.day:02d} {MESES[dt.month - 1]} {dt.year}"
+
+
+SMALL_WORDS = {"de", "da", "do", "das", "dos", "e", "em", "no", "na", "nos", "nas", "para", "com", "a", "o", "por", "ao", "pessoa"}
+ACRONYMS = {"sap", "ux", "ui", "ti", "po", "pm", "sr", "jr", "pl", "bi", "qa", "ia", "api", "aws", "otc", "ams", "n2"}
+
+
+def fix_word(word):
+    parts = re.split(r"([/|·-])", word)
+    out = []
+    for part in parts:
+        if re.fullmatch(r"[A-ZÀ-Ü]+", part) and len(part) > 2:
+            out.append(part[0] + part[1:].lower())
+        else:
+            out.append(part)
+    return "".join(out)
+
+
+def nice_title(text):
+    """Titulos em CAIXA ALTA do anuncio viram Caixa Normal, mantendo siglas."""
+    text = (text or "").strip()
+    if any(c.islower() for c in text):
+        return text
+    out = []
+    for i, word in enumerate(text.split()):
+        low = word.lower()
+        if low in ACRONYMS:
+            out.append(word.upper())
+        elif low in SMALL_WORDS and i > 0:
+            out.append(low)
+        else:
+            out.append(fix_word(word))
+    return " ".join(out)
+
+
+def clip(text, limit=120):
+    text = (text or "").strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",.;:")
+    return cut + "…"
+
+
+def anchor(text):
+    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    t = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+    return t or "secao"
+
+
+def inline(text):
+    t = esc(text)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', t)
+    t = re.sub(r"(?<![\"'>])(https?://[^\s<]+)", r'<a href="\1">\1</a>', t)
+    return t
+
+
+def render_md(md):
+    lines = md.split("\n")
+    out, i = [], 0
+    while i < len(lines):
+        s = lines[i].strip()
+        if not s:
+            i += 1
+            continue
+        if s.startswith("## "):
+            title = s[3:].strip()
+            out.append(f'<h2 id="{anchor(title)}">{inline(title)}</h2>')
+            i += 1
+            continue
+        if s.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                rows.append(cells)
+                i += 1
+            body = [r for r in rows[1:] if not re.fullmatch(r"[-: ]*", "".join(r))]
+            thead = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
+            tbody = "".join(
+                "<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body
+            )
+            out.append(
+                '<div class="tbl"><table><thead><tr>'
+                + thead
+                + "</tr></thead><tbody>"
+                + tbody
+                + "</tbody></table></div>"
+            )
+            continue
+        if re.match(r"^\d+\.\s", s):
+            items = []
+            while i < len(lines) and re.match(r"^\d+\.\s", lines[i].strip()):
+                items.append(re.sub(r"^\d+\.\s+", "", lines[i].strip()))
+                i += 1
+            out.append("<ol>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ol>")
+            continue
+        if s.startswith("- "):
+            items = []
+            while i < len(lines) and lines[i].strip().startswith("- "):
+                items.append(lines[i].strip()[2:])
+                i += 1
+            out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>")
+            continue
+        buf = []
+        while i < len(lines):
+            cur = lines[i].strip()
+            if not cur or cur.startswith(("#", "- ", "|")) or re.match(r"^\d+\.\s", cur):
+                break
+            buf.append(cur)
+            i += 1
+        out.append("<p>" + inline(" ".join(buf)) + "</p>")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- guias
+def parse_guide(path):
+    raw = path.read_text(encoding="utf-8")
+    if "\n---\n" in raw:
+        head, body = raw.split("\n---\n", 1)
+    else:
+        head, body = "", raw
+    meta = {}
+    for line in head.splitlines():
+        line = line.strip()
+        if line.startswith("#"):
+            continue
+        m = re.match(r"^(slug|title|meta description|H1)\b[^:]*:\s*(.+)$", line)
+        if m:
+            meta[m.group(1)] = m.group(2).strip()
+    slug = meta.get("slug", "/" + path.stem).strip("/").split("/")[-1]
+    title = meta.get("title") or meta.get("H1") or slug
+    h1 = meta.get("H1") or title
+    desc = meta.get("meta description", "")
+    faq, body_wo_faq = [], body
+    m = re.search(r"^##\s+Perguntas frequentes\s*$", body, re.M)
+    if m:
+        after = body[m.end():]
+        nxt = re.search(r"^##\s+", after, re.M)
+        faq_block = after[: nxt.start()] if nxt else after
+        body_wo_faq = body[: m.start()] + (after[nxt.start():] if nxt else "")
+        for para in [p.strip() for p in faq_block.split("\n\n") if p.strip()]:
+            qm = re.match(r"^\*\*(.+?)\*\*\s*(.+)$", para, re.S)
+            if qm:
+                faq.append((qm.group(1).strip(), " ".join(qm.group(2).split())))
+    invite, main_body = "", body_wo_faq
+    m = re.search(r"^##\s+Para continuar\s*$", body_wo_faq, re.M)
+    if m:
+        invite = body_wo_faq[m.end():].strip()
+        main_body = body_wo_faq[: m.start()]
+    invite = re.sub(r"^👉.*$", "", invite, flags=re.M).strip()
+    return {
+        "slug": slug,
+        "title": title,
+        "h1": h1,
+        "desc": desc,
+        "body_html": render_md(main_body),
+        "faq": faq,
+        "invite_html": render_md(invite) if invite else "",
+    }
+
+
+def load_guias():
+    folder = ROOT / "content" / "guias"
+    meta_path = folder / "_meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    guias = []
+    for p in sorted(folder.glob("*.md")):
+        if p.name.startswith("_"):
+            continue
+        g = parse_guide(p)
+        g["cargos"] = meta.get(g["slug"], [])
+        guias.append(g)
+    return guias
+
+
+# ---------------------------------------------------------------- layout
+def layout(path, title, desc, body, jsonld=None, noindex=False, active=""):
+    full_title = title if title.endswith(SITE) else f"{title} · {SITE}"
+    robots = (
+        '<meta name="robots" content="noindex,follow">'
+        if noindex
+        else '<meta name="robots" content="index,follow,max-image-preview:large">'
+    )
+    ld = ""
+    if jsonld:
+        payload = jsonld if isinstance(jsonld, list) else [jsonld]
+        for item in payload:
+            ld += (
+                '<script type="application/ld+json">'
+                + json.dumps(item, ensure_ascii=False)
+                + "</script>\n"
+            )
+    nav_items = [
+        ("Site", "", "site"),
+        ("Vagas", "vagas", "vagas"),
+        ("Guias", "guias", "guias"),
+        ("Sobre", "sobre", "sobre"),
+    ]
+    nav_parts = []
+    for label, p, key in nav_items:
+        cur = ' aria-current="page"' if key == active else ""
+        nav_parts.append(f'<a href="{page_link(p)}"{cur}>{esc(label)}</a>')
+    nav = "".join(nav_parts)
+    return f"""<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(full_title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canonical(path)}">
+{robots}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(SITE)}">
+<meta property="og:title" content="{esc(full_title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canonical(path)}">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="{asset_link('assets/favicon.svg')}" type="image/svg+xml">
+<link rel="stylesheet" href="{asset_link('assets/style.css')}">
+{ld}</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="{page_link()}">{esc(SITE)}</a>
+    <nav class="nav" aria-label="Paginas">{nav}</nav>
+  </div>
+</header>
+<main class="wrap">
+{body}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-links">
+      <a href="{GROUP}">Grupo no Telegram</a>
+      <a href="{JOBS_CH}">Canal de vagas</a>
+      <a href="{NEWS_CH}">Canal de notícias</a>
+    </p>
+    <p class="foot-note">{esc(SITE)} · vagas, guias e notícias de produto. Atualizado em {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year}.</p>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def write(path, text):
+    target = OUT / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+
+
+def job_rows(jobs, show_cargo=True):
+    if not jobs:
+        return '<p class="empty">Ainda não há vaga publicada neste cargo hoje.</p>'
+    out = ['<ul class="jobs">']
+    for j in jobs:
+        cargo = CARGO_BY_SLUG.get(j.get("cargo", ""), {}).get("name", "")
+        meta = " · ".join(x for x in [j.get("company", ""), j.get("place", ""), cargo if show_cargo else ""] if x)
+        out.append(
+            f'<li><a class="job" href="{page_link("vaga/" + j["slug"])}">'
+            f'<span class="job-title">{esc(nice_title(j["title"]))}</span>'
+            f'<span class="job-meta">{esc(meta)}</span></a></li>'
+        )
+    out.append("</ul>")
+    return "".join(out)
+
+
+def invite_block():
+    return f"""<section class="box invite">
+  <h2>Para continuar</h2>
+  <p>No grupo Produteiros de Plantão tem PM, PO, designer e agilista de várias empresas trocando dúvida de carreira todos os dias, além das vagas abertas e das notícias de produto.</p>
+  <p><a class="btn" href="{GROUP}">Entrar no grupo</a></p>
+</section>"""
+
+
+def breadcrumb(items):
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": name, "item": canonical(p)}
+            for i, (name, p) in enumerate(items)
+        ],
+    }
+
+
+# ---------------------------------------------------------------- paginas
+def build_home(jobs, guias, noticias):
+    by_cargo = {}
+    for j in jobs:
+        by_cargo.setdefault(j.get("cargo", ""), []).append(j)
+    chips = "".join(
+        f'<a class="chip" href="{page_link("cargo/" + c["slug"])}">{esc(c["name"])} <span>{len(by_cargo.get(c["slug"], []))}</span></a>'
+        for c in CFG["cargos"]
+    )
+    guia_cards = "".join(
+        f'<li><a class="job" href="{page_link("guia/" + g["slug"])}">'
+        f'<span class="job-title">{esc(g["h1"])}</span>'
+        f'<span class="job-meta">{esc(clip(g["desc"]))}</span></a></li>'
+        for g in guias
+    )
+    news = ""
+    if noticias:
+        items = "".join(
+            f'<li><a class="job" href="{page_link("noticia/" + n["slug"])}">'
+            f'<span class="job-title">{esc(n["title"])}</span>'
+            f'<span class="job-meta">{esc(n.get("source", ""))} · {esc(n.get("date_br", ""))}</span></a></li>'
+            for n in noticias[:3]
+        )
+        news = f'<section class="box"><h2>Noticias</h2><ul class="jobs">{items}</ul></section>'
+    body = f"""
+<section class="hero">
+  <h1>Vagas de produto, design e agile, todo dia</h1>
+  <p class="lead">{esc(TAGLINE)} As vagas vêm do grupo de vagas da comunidade, e cada uma tem uma página própria com o link direto para o anúncio na empresa.</p>
+  <p class="hero-meta">{len(jobs)} vagas abertas hoje · atualizado em {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year} às {NOW.hour:02d}h{NOW.minute:02d}</p>
+</section>
+<section class="box">
+  <h2>Vagas de hoje</h2>
+  <div class="chips">{chips}</div>
+  {job_rows(jobs[:12])}
+  <p class="more"><a href="{page_link('vagas')}">Ver a lista completa ({len(jobs)} vagas)</a></p>
+</section>
+<section class="box">
+  <h2>Guias de carreira</h2>
+  <ul class="jobs">{guia_cards}</ul>
+  <p class="more"><a href="{page_link('guias')}">Todos os guias</a></p>
+</section>
+{news}
+{invite_block()}
+"""
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": SITE,
+            "url": canonical(""),
+            "inLanguage": "pt-BR",
+            "description": TAGLINE,
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": SITE,
+            "url": canonical(""),
+            "sameAs": [GROUP, JOBS_CH, NEWS_CH],
+        },
+    ]
+    write(
+        "index.html",
+        layout("", f"Vagas de produto, design e agile | {SITE}", TAGLINE, body, ld, active="site"),
+    )
+
+
+def build_vagas(jobs):
+    body = f"""
+<section class="hero small">
+  <h1>Todas as vagas de hoje</h1>
+  <p class="lead">Lista completa do que foi publicado no grupo de vagas. Atualizada {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year}.</p>
+</section>
+<section class="box">
+{job_rows(jobs)}
+</section>
+{invite_block()}
+"""
+    write(
+        "vagas/index.html",
+        layout("vagas", f"Todas as vagas · {SITE}", "Lista completa das vagas publicadas hoje no grupo de vagas da comunidade.", body, None, noindex=True, active="vagas"),
+    )
+
+
+def build_cargo(cargo, jobs):
+    listing = [j for j in jobs if j.get("cargo") == cargo["slug"]]
+    intro = "".join(f"<p>{esc(p)}</p>" for p in cargo.get("intro", []))
+    guias = [g for g in GUIAS if cargo["slug"] in (g.get("cargos") or [])]
+    rel = "".join(
+        f'<li><a href="{page_link("guia/" + g["slug"])}">{esc(g["h1"])}</a></li>' for g in guias
+    )
+    body = f"""
+<section class="hero small">
+  <h1>{esc(cargo["title"])}</h1>
+  <p class="lead">{esc(cargo["desc"])}</p>
+</section>
+<section class="box">
+{intro}
+</section>
+<section class="box">
+  <h2>Vagas abertas em {esc(cargo["name"].lower())}</h2>
+  {job_rows(listing, show_cargo=False)}
+</section>
+{"<section class='box'><h2>Guias que ajudam nesta área</h2><ul class='plain'>" + rel + "</ul></section>" if rel else ""}
+{invite_block()}
+"""
+    ld = [
+        breadcrumb([("Início", ""), (cargo["name"], "cargo/" + cargo["slug"])]),
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": cargo["title"],
+            "description": cargo["desc"],
+            "url": canonical("cargo/" + cargo["slug"]),
+            "inLanguage": "pt-BR",
+        },
+    ]
+    write(
+        f"cargo/{cargo['slug']}/index.html",
+        layout("cargo/" + cargo["slug"], f'{cargo["title"]} | {SITE}', cargo["desc"], body, ld),
+    )
+
+
+def build_job(job, jobs):
+    cargo = CARGO_BY_SLUG.get(job.get("cargo", ""), {})
+    blurb = (job.get("blurb") or "").strip()
+    indexed = bool(blurb)
+    facts = [
+        ("Empresa", job.get("company", "")),
+        ("Local", job.get("place", "")),
+        ("Modelo", {"remoto": "Remoto", "hibrido": "Híbrido", "presencial": "Presencial"}.get(job.get("mode", ""), job.get("mode", ""))),
+        ("Area", cargo.get("name", "")),
+        ("Publicada", data_br(job.get("posted_at", ""))),
+    ]
+    facts_html = "".join(
+        f'<div class="fact"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in facts if v
+    )
+    related = [j for j in jobs if j.get("cargo") == job.get("cargo") and j["slug"] != job["slug"]][:6]
+    blurb_html = f'<section class="box"><h2>Por que essa vaga está aqui</h2><p>{esc(blurb)}</p></section>' if blurb else ""
+    body = f"""
+<p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link('cargo/' + job.get('cargo', ''))}">{esc(cargo.get("name", "Vagas"))}</a> / vaga</p>
+<section class="hero small">
+  <h1>{esc(nice_title(job["title"]))}</h1>
+  <p class="lead">{esc(job.get("company", ""))}{" · " + esc(job.get("place", "")) if job.get("place") else ""}</p>
+</section>
+<section class="box">
+  <dl class="facts">{facts_html}</dl>
+  <p><a class="btn" href="{job["url"]}" rel="nofollow noopener" target="_blank">Ver a vaga na empresa</a></p>
+  <p class="note">A candidatura acontece no site da empresa. A vaga fica no ar enquanto o anúncio original estiver publicado.</p>
+</section>
+{blurb_html}
+<section class="box">
+  <h2>Outras vagas de {esc(cargo.get("name", "produto").lower())}</h2>
+  {job_rows(related, show_cargo=False)}
+</section>
+{invite_block()}
+"""
+    ld = [breadcrumb([("Início", ""), (cargo.get("name", "Vagas"), "cargo/" + job.get("cargo", "")), (nice_title(job["title"]), "vaga/" + job["slug"])])]
+    if indexed:
+        ld.append(
+            {
+                "@context": "https://schema.org",
+                "@type": "JobPosting",
+                "title": nice_title(job["title"]),
+                "description": blurb,
+                "datePosted": job.get("posted_at", "")[:10],
+                "employmentType": "FULL_TIME",
+                "hiringOrganization": {"@type": "Organization", "name": job.get("company", "")},
+                "jobLocation": {
+                    "@type": "Place",
+                    "address": {"@type": "PostalAddress", "addressCountry": "BR", "addressLocality": job.get("place", "").split("·")[-1].strip()},
+                },
+                "url": canonical("vaga/" + job["slug"]),
+            }
+        )
+        if job.get("mode") == "remoto":
+            ld[-1]["jobLocationType"] = "TELECOMMUTE"
+    write(
+        f"vaga/{job['slug']}/index.html",
+        layout("vaga/" + job["slug"], f'{nice_title(job["title"])} - {job.get("company", "")}', (blurb or f'Vaga de {nice_title(job["title"])} em {job.get("company", "")}. {job.get("place", "")}. Link direto para o anúncio original.')[:155], body, ld, noindex=not indexed),
+    )
+
+
+def build_guia(g, guias):
+    others = [x for x in guias if x["slug"] != g["slug"]]
+    faq_html = ""
+    if g["faq"]:
+        faq_html = (
+            '<section class="box"><h2 id="faq">Perguntas frequentes</h2><dl class="faq">'
+            + "".join(f"<dt>{inline(q)}</dt><dd>{inline(a)}</dd>" for q, a in g["faq"])
+            + "</dl></section>"
+        )
+    invite = g["invite_html"] or ""
+    body = f"""
+<p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link('guias')}">Guias</a></p>
+<section class="hero small">
+  <h1>{esc(g["h1"])}</h1>
+  <p class="lead">{esc(g["desc"])}</p>
+</section>
+<section class="box article">
+{g["body_html"]}
+</section>
+{faq_html}
+<section class="box invite">
+  <h2>Para continuar</h2>
+  {invite}
+  <p><a class="btn" href="{GROUP}">Entrar no grupo</a></p>
+</section>
+<section class="box">
+  <h2>Outros guias</h2>
+  <ul class="plain">{"".join(f'<li><a href="{page_link("guia/" + o["slug"])}">{esc(o["h1"])}</a></li>' for o in others)}</ul>
+</section>
+"""
+    ld = [
+        breadcrumb([("Início", ""), ("Guias", "guias"), (g["h1"], "guia/" + g["slug"])]),
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": g["title"],
+            "description": g["desc"],
+            "inLanguage": "pt-BR",
+            "mainEntityOfPage": canonical("guia/" + g["slug"]),
+            "author": {"@type": "Organization", "name": SITE},
+            "publisher": {"@type": "Organization", "name": SITE},
+            "datePublished": NOW.strftime("%Y-%m-%d"),
+            "dateModified": NOW.strftime("%Y-%m-%d"),
+        },
+    ]
+    if g["faq"]:
+        ld.append(
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in g["faq"]
+                ],
+            }
+        )
+    write(
+        f"guia/{g['slug']}/index.html",
+        layout("guia/" + g["slug"], g["title"], g["desc"], body, ld),
+    )
+
+
+def build_guias_index(guias):
+    items = "".join(
+        f'<li><a class="job" href="{page_link("guia/" + g["slug"])}"><span class="job-title">{esc(g["h1"])}</span>'
+        f'<span class="job-meta">{esc(clip(g["desc"]))}</span></a></li>'
+        for g in guias
+    )
+    body = f"""
+<section class="hero small">
+  <h1>Guias de carreira em produto</h1>
+  <p class="lead">O que cada papel faz na prática, quanto paga e como entrar na área. Um guia novo por semana.</p>
+</section>
+<section class="box"><ul class="jobs">{items}</ul></section>
+{invite_block()}
+"""
+    write(
+        "guias/index.html",
+        layout("guias", f"Guias de carreira em produto | {SITE}", "Guias sobre o que faz cada papel de produto, salários e como entrar na área.", body, breadcrumb([("Início", ""), ("Guias", "guias")]), active="guias"),
+    )
+
+
+def build_noticia(n):
+    body = f"""
+<p class="crumb"><a href="{page_link()}">Início</a> / notícia</p>
+<section class="hero small">
+  <h1>{esc(n["title"])}</h1>
+  <p class="lead">{esc(n.get("source", ""))} · {esc(n.get("date_br", ""))}</p>
+</section>
+<section class="box article">
+{n.get("body_html", "")}
+<p class="note">Fonte: <a href="{n["url"]}" rel="nofollow noopener" target="_blank">{esc(n.get("source", ""))}</a></p>
+</section>
+{invite_block()}
+"""
+    write(
+        f"noticia/{n['slug']}/index.html",
+        layout("noticia/" + n["slug"], n["title"], n.get("summary", "")[:155], body, None),
+    )
+
+
+def build_sobre():
+    body = f"""
+<section class="hero small">
+  <h1>Sobre o site</h1>
+  <p class="lead">O {esc(SITE)} é a versão em páginas do que já acontece no grupo: vagas, guias e notícias de produto.</p>
+</section>
+<section class="box article">
+<h2>De onde vem o conteúdo</h2>
+<p>As vagas são as mesmas publicadas no canal de vagas da comunidade. O site não reescreve o anúncio: mostra título, empresa, cidade e modelo de trabalho como estão no original, e leva para a candidatura no site da empresa. Vaga que sai do ar sai do site na rodada seguinte.</p>
+<p>Os guias são escritos para o site, com fonte e data em cada número. As notícias vêm do canal de notícias, com o link para a fonte no fim da página.</p>
+<h2>Como o site se atualiza</h2>
+<p>A lista de vagas é gerada automaticamente a partir do canal, várias vezes por dia. Guias entram quando ficam prontos. Não existe cobrança, assinatura ou anúncio: o site roda em hospedagem gratuita e o código é público.</p>
+<h2>Onde fica a comunidade</h2>
+<p>O grupo no Telegram é onde a conversa acontece. O site é a porta de entrada de quem ainda não está lá.</p>
+<p><a class="btn" href="{GROUP}">Entrar no grupo</a></p>
+</section>
+"""
+    write("sobre/index.html", layout("sobre", f"Sobre o site | {SITE}", "Como o site do Produteiros de Plantão funciona, de onde vêm as vagas e como ele se atualiza.", body, None, active="sobre"))
+
+
+def build_404():
+    body = f"""
+<section class="hero small"><h1>Página não encontrada</h1>
+<p class="lead">O endereço pode ter mudado. As vagas ficam no ar enquanto o anúncio original existir.</p>
+<p><a class="btn" href="{page_link()}">Ir para a home</a></p></section>
+"""
+    write("404.html", layout("404", f"Página não encontrada | {SITE}", "Página não encontrada.", body, None, noindex=True))
+
+
+def build_sitemap(guias, jobs, noticias):
+    urls = [("", "1.0", "daily"), ("guias", "0.8", "weekly"), ("sobre", "0.3", "monthly")]
+    urls += [(f"guia/{g['slug']}", "0.9", "monthly") for g in guias]
+    urls += [(f"cargo/{c['slug']}", "0.7", "daily") for c in CFG["cargos"]]
+    urls += [(f"noticia/{n['slug']}", "0.6", "monthly") for n in noticias]
+    urls += [(f"vaga/{j['slug']}", "0.6", "daily") for j in jobs if (j.get("blurb") or "").strip()]
+    today = NOW.strftime("%Y-%m-%d")
+    items = "".join(
+        f"<url><loc>{canonical(p)}</loc><lastmod>{today}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>"
+        for p, pr, cf in urls
+    )
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>\n')
+    write(
+        "robots.txt",
+        f"User-agent: *\nAllow: /\nDisallow: /vagas/\n\nSitemap: {BASE_URL}/sitemap.xml\n",
+    )
+
+
+# ---------------------------------------------------------------- main
+def main():
+    global GUIAS
+    jobs = json.loads((ROOT / "data" / "vagas.json").read_text(encoding="utf-8")).get("jobs", [])
+    for j in jobs:
+        j["place"] = (j.get("place") or "").replace("\n🔗", "").replace("🔗", "").strip().replace("Brazil", "Brasil")
+    guias = load_guias()
+    GUIAS = guias
+    noticias = []
+    npath = ROOT / "content" / "noticias.json"
+    if npath.exists():
+        noticias = json.loads(npath.read_text(encoding="utf-8"))
+        for n in noticias:
+            n["date_br"] = data_br(n.get("date", ""))
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "assets").mkdir(parents=True, exist_ok=True)
+    src_assets = ROOT / "assets"
+    for p in src_assets.glob("*"):
+        if p.is_file():
+            shutil.copy2(p, OUT / "assets" / p.name)
+
+    build_home(jobs, guias, noticias)
+    build_vagas(jobs)
+    for c in CFG["cargos"]:
+        build_cargo(c, jobs)
+    for j in jobs:
+        build_job(j, jobs)
+    build_guias_index(guias)
+    for g in guias:
+        build_guia(g, guias)
+    for n in noticias:
+        build_noticia(n)
+    build_sobre()
+    build_404()
+    build_sitemap(guias, jobs, noticias)
+    print(f"ok: {len(jobs)} vagas, {len(guias)} guias, {len(noticias)} noticias -> {OUT}")
+
+
+GUIAS = []
+
+
+if __name__ == "__main__":
+    main()
