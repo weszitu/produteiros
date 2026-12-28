@@ -663,7 +663,10 @@ def build_noticia(n):
 <section class="box article">
 {render_md(n.get("body_md", "")) if n.get("body_md") else n.get("body_html", "")}
 <p class="note">Fonte: <a href="{n["url"]}" rel="nofollow noopener" target="_blank">{esc(n.get("source", ""))}</a>{(" · publicada no canal em " + esc(n.get("date_br", ""))) if n.get("date_br") else ""}</p>
-<p class="note"><a href="{n.get("channel_url", NEWS_CH)}" target="_blank" rel="noopener">Ver o post no canal de notícias</a></p>
+<div class="noticia-acoes">
+  <a class="btn-2" href="{n.get("channel_url", NEWS_CH)}" target="_blank" rel="noopener">Ver o post no canal</a>
+  <a class="btn-2" href="{NEWS_CH}" target="_blank" rel="noopener">Seguir o canal de notícias</a>
+</div>
 </section>
 {invite_block()}
 """
