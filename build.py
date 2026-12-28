@@ -677,6 +677,8 @@ def build_noticias_index(noticias):
 
 
 def build_noticia(n):
+    post_btn = (f'<a class="btn-2" href="{n["channel_url"]}" target="_blank" rel="noopener">Ver o post no canal</a>'
+                if n.get("channel_url") else "")
     body = f"""
 <p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link("noticias")}">Notícias</a></p>
 <section class="hero small">
@@ -685,11 +687,8 @@ def build_noticia(n):
 </section>
 <section class="box article">
 {render_md(n.get("body_md", "")) if n.get("body_md") else n.get("body_html", "")}
-<p class="note">Fonte: <a href="{n["url"]}" rel="nofollow noopener" target="_blank">{esc(n.get("source", ""))}</a>{(" · publicada no canal em " + esc(n.get("date_br", ""))) if n.get("date_br") else ""}</p>
-<div class="noticia-acoes">
-  <a class="btn-2" href="{n.get("channel_url", NEWS_CH)}" target="_blank" rel="noopener">Ver o post no canal</a>
-  <a class="btn-2" href="{NEWS_CH}" target="_blank" rel="noopener">Seguir o canal de notícias</a>
-</div>
+<p class="note">Fonte: <a href="{n["url"]}" rel="nofollow noopener" target="_blank">{esc(n.get("source", ""))}</a>{(" · publicada em " + esc(n.get("date_br", ""))) if n.get("date_br") else ""}</p>
+<div class="noticia-acoes">{post_btn}<a class="btn-2" href="{NEWS_CH}" target="_blank" rel="noopener">Seguir o canal de notícias</a></div>
 </section>
 {invite_block()}
 """
@@ -768,6 +767,7 @@ def main():
         noticias = json.loads(npath.read_text(encoding="utf-8"))
         for n in noticias:
             n["date_br"] = br_date(n.get("date", ""))
+        noticias.sort(key=lambda n: n.get("date", ""), reverse=True)
 
     if OUT.exists():
         shutil.rmtree(OUT)
