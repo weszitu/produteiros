@@ -690,6 +690,11 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
+    src_static = ROOT / "static"
+    if src_static.exists():
+        for p in src_static.glob("*"):
+            if p.is_file():
+                shutil.copy2(p, OUT / p.name)
     src_assets = ROOT / "assets"
     for p in src_assets.glob("*"):
         if p.is_file():
