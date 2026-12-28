@@ -15,7 +15,9 @@
       "intro": [
         "Product Manager, Product Owner e analista de produto são os cargos que mais aparecem na comunidade, e a diferença entre eles muda bastante de empresa para empresa. Aqui ficam as vagas de produto publicadas no grupo, com o link direto para o anúncio original.",
         "Se você está começando, os guias de carreira explicam o que cada papel faz na prática antes de você se candidatar."
-      ]
+      ],
+      "seo_title": "Vagas de Product Manager e produto hoje",
+      "seo_desc": "Vagas de Product Manager, Product Owner e analista de produto abertas hoje no Brasil, remotas e presenciais. Cada vaga com link direto para o anúncio original."
     },
     {
       "slug": "design",
@@ -25,7 +27,9 @@
       "intro": [
         "Product Designer, UX Designer e UI Designer aparecem com nomes diferentes para trabalhos parecidos. O que separa as vagas aqui é o escopo: pesquisa, interface, design system ou as três coisas juntas.",
         "Vale ler a descrição inteira antes de se candidatar: o título diz menos sobre o dia a dia do que a lista de responsabilidades."
-      ]
+      ],
+      "seo_title": "Vagas de Product Designer e design hoje",
+      "seo_desc": "Vagas de Product Designer, UX e UI abertas hoje no Brasil, remotas e presenciais, com link direto para o anúncio original."
     },
     {
       "slug": "agile",
@@ -35,7 +39,9 @@
       "intro": [
         "Scrum Master, Agile Coach e agilista são cargos de processo: o trabalho é o time funcionando melhor, não a entrega em si. Muitas vagas com esse nome também pedem experiência com produto.",
         "Confira se a vaga é de processo ou de gestão de projeto disfarçada: a descrição mostra a diferença."
-      ]
+      ],
+      "seo_title": "Vagas de Scrum Master e agile hoje",
+      "seo_desc": "Vagas de Scrum Master, Agile Coach e agilista abertas hoje, com link direto para o anúncio original."
     },
     {
       "slug": "dev",
@@ -45,7 +51,9 @@
       "intro": [
         "Vagas de desenvolvimento que aparecem no canal de vagas da comunidade, em geral em times de produto.",
         "A lista é menor que a de um site especializado, mas cada uma foi conferida no anúncio original antes de entrar aqui."
-      ]
+      ],
+      "seo_title": "Vagas de desenvolvimento em times de produto",
+      "seo_desc": "Vagas de engenharia de software em times de produto, abertas hoje, com link direto para o anúncio original."
     },
     {
       "slug": "projetos",
@@ -55,7 +63,9 @@
       "intro": [
         "Gerente de projetos e analista de projetos aparecem aqui quando a vaga é de tecnologia ou de produto.",
         "É a porta de entrada mais comum para quem quer migrar para produto depois: o trabalho com prazo e stakeholder é metade do caminho."
-      ]
+      ],
+      "seo_title": "Vagas de projetos e PMO hoje",
+      "seo_desc": "Vagas de gerente de projetos, PMO e coordenação abertas hoje, com link direto para o anúncio original."
     },
     {
       "slug": "dados",
@@ -65,7 +75,9 @@
       "intro": [
         "Vagas de dados em times de produto: engenharia, análise e ciência.",
         "Para quem está em produto, saber consultar dados sozinho encurta metade das conversas. Para quem vem de dados, é o caminho mais direto para produto."
-      ]
+      ],
+      "seo_title": "Vagas de dados e analytics hoje",
+      "seo_desc": "Vagas de analista de dados, analytics e BI abertas hoje, com link direto para o anúncio original."
     },
     {
       "slug": "sap",
@@ -75,7 +87,9 @@
       "intro": [
         "Vagas de SAP, em geral consultoria e sustentação, publicadas no canal de vagas da comunidade.",
         "É um mercado com pouca gente formada e procura constante, o que costuma aparecer no salário."
-      ]
+      ],
+      "seo_title": "Vagas de SAP hoje",
+      "seo_desc": "Vagas de consultoria e análise SAP abertas hoje, com link direto para o anúncio original."
     }
   ],
   "base_path": "/produteiros"

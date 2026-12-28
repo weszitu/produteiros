@@ -507,7 +507,7 @@ def build_cargo(cargo, jobs):
     ]
     write(
         f"cargo/{cargo['slug']}/index.html",
-        layout("cargo/" + cargo["slug"], f'{cargo["title"]} | {SITE}', cargo["desc"], body, ld),
+        layout("cargo/" + cargo["slug"], f'{cargo.get("seo_title", cargo["title"])} | {SITE}', cargo.get("seo_desc", cargo["desc"]), body, ld),
     )
 
 
