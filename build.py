@@ -249,7 +249,7 @@ def load_guias():
 
 
 # ---------------------------------------------------------------- layout
-def layout(path, title, desc, body, jsonld=None, noindex=False, active=""):
+def layout(path, title, desc, body, jsonld=None, noindex=False, active="", og_type="website", published=""):
     full_title = title if title.endswith(SITE) else f"{title} · {SITE}"
     robots = (
         '<meta name="robots" content="noindex,follow">'
@@ -277,6 +277,7 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active=""):
         cur = ' aria-current="page"' if key == active else ""
         nav_parts.append(f'<a href="{page_link(p)}"{cur}>{esc(label)}</a>')
     nav = "".join(nav_parts)
+    article_meta = (f'\n<meta property="article:published_time" content="{published}">' if published else "")
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -286,7 +287,7 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active=""):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical(path)}">
 {robots}
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{esc(SITE)}">
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -296,13 +297,15 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active=""):
 <meta property="og:image:width" content="1120">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(SITE)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">{article_meta}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="{asset_link('assets/brand/favicon.png')}" type="image/png">
 <link rel="apple-touch-icon" href="{asset_link('assets/brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="{asset_link('assets/style.css')}">
+<link rel="alternate" type="application/rss+xml" title="{esc(SITE)}" href="{canonical('')}feed.xml">
+<script data-goatcounter="https://produteiros.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 {ld}</head>
 <body>
 <header class="top">
@@ -311,7 +314,7 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active=""):
       <img src="{asset_link('assets/brand/logo-icone.webp')}" alt="" width="28" height="28">
       <span>Produteiros<small>de Plantão</small></span>
     </a>
-    <a class="cta-top" href="{GROUP}">
+    <a class="cta-top" href="{GROUP}" data-goatcounter-click="grupo-topo">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 19 19.4c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.4.4-.9.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.6-.2L7.7 12.4l-4.3-1.3c-.9-.3-.9-.9.2-1.3l16.7-6.4c.8-.3 1.5.2 1.6.9z"/></svg>
       Entrar no grupo
     </a>
@@ -324,9 +327,9 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active=""):
 <footer class="foot">
   <div class="wrap">
     <p class="foot-links">
-      <a href="{GROUP}">Grupo no Telegram</a>
-      <a href="{JOBS_CH}">Canal de vagas</a>
-      <a href="{NEWS_CH}">Canal de notícias</a>
+      <a href="{GROUP}" data-goatcounter-click="grupo-rodape">Grupo no Telegram</a>
+      <a href="{JOBS_CH}" data-goatcounter-click="canal-vagas">Canal de vagas</a>
+      <a href="{NEWS_CH}" data-goatcounter-click="canal-noticias">Canal de notícias</a>
     </p>
     <p class="foot-note">{esc(SITE)} · vagas e guias de carreira em produto. Atualizado em {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year}.</p>
   </div>
@@ -365,7 +368,7 @@ def invite_block():
   <div class="invite-body">
     <h2>Para continuar</h2>
     <p>O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.</p>
-    <p><a class="btn" href="{GROUP}">Entrar no grupo</a></p>
+    <p><a class="btn" href="{GROUP}" data-goatcounter-click="grupo-convite">Entrar no grupo</a></p>
   </div>
 </section>"""
 
@@ -595,7 +598,7 @@ def build_guia(g, guias):
 <section class="box invite">
   <h2>Para continuar</h2>
   {invite}
-  <p><a class="btn" href="{GROUP}">Entrar no grupo</a></p>
+  <p><a class="btn" href="{GROUP}" data-goatcounter-click="grupo">Entrar no grupo</a></p>
 </section>
 <section class="box">
   <h2>Outros guias</h2>
@@ -676,8 +679,19 @@ def build_noticias_index(noticias):
     )
 
 
-def build_noticia(n):
-    post_btn = (f'<a class="btn-2" href="{n["channel_url"]}" target="_blank" rel="noopener">Ver o post no canal</a>'
+def build_noticia(n, todas=None):
+    outras = [x for x in (todas or []) if x["slug"] != n["slug"]][:3]
+    leia_mais = ""
+    if outras:
+        itens = "".join(
+            f'<li><a class="job" href="{page_link("noticia/" + o["slug"])}">'
+            f'<span class="job-title">{esc(o["title"])}</span>'
+            f'<span class="job-meta">{esc(o.get("source", ""))} · {esc(o.get("date_br", ""))}</span></a></li>'
+            for o in outras
+        )
+        leia_mais = (f'<section class="box"><h2>Leia também</h2><ul class="jobs">{itens}</ul>'
+                     f'<p class="more"><a href="{page_link("noticias")}">Todas as notícias</a></p></section>')
+    post_btn = (f'<a class="btn-2" href="{n["channel_url"]}" target="_blank" rel="noopener" data-goatcounter-click="post-canal">Ver o post no canal</a>'
                 if n.get("channel_url") else "")
     body = f"""
 <p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link("noticias")}">Notícias</a></p>
@@ -688,13 +702,15 @@ def build_noticia(n):
 <section class="box article">
 {render_md(n.get("body_md", "")) if n.get("body_md") else n.get("body_html", "")}
 <p class="note">Fonte: <a href="{n["url"]}" rel="nofollow noopener" target="_blank">{esc(n.get("source", ""))}</a>{(" · publicada em " + esc(n.get("date_br", ""))) if n.get("date_br") else ""}</p>
-<div class="noticia-acoes">{post_btn}<a class="btn-2" href="{NEWS_CH}" target="_blank" rel="noopener">Seguir o canal de notícias</a></div>
+<div class="noticia-acoes">{post_btn}<a class="btn-2" href="{NEWS_CH}" target="_blank" rel="noopener" data-goatcounter-click="canal-noticias">Seguir o canal de notícias</a></div>
 </section>
+{leia_mais}
 {invite_block()}
 """
     write(
         f"noticia/{n['slug']}/index.html",
-        layout("noticia/" + n["slug"], n["title"], n.get("summary", "")[:155], body, None),
+        layout("noticia/" + n["slug"], n["title"], n.get("summary", "")[:155], body, None,
+               og_type="article", published=(n.get("date", "") + "T09:00:00-03:00") if n.get("date") else ""),
     )
 
 
@@ -713,7 +729,7 @@ def build_sobre():
 <p>A lista de vagas é gerada automaticamente a partir do canal, várias vezes por dia. Guias entram quando ficam prontos. Não existe cobrança, assinatura ou anúncio: o site roda em hospedagem gratuita e o código é público.</p>
 <h2>Onde fica a comunidade</h2>
 <p>O grupo no Telegram é a comunidade. O site é a porta de entrada de quem ainda não está lá.</p>
-<p><a class="btn" href="{GROUP}">Entrar no grupo</a></p>
+<p><a class="btn" href="{GROUP}" data-goatcounter-click="grupo">Entrar no grupo</a></p>
 </section>
 """
     write("sobre/index.html", layout("sobre", f"Sobre o site | {SITE}", "Como o site do Produteiros de Plantão funciona, de onde vêm as vagas e como ele se atualiza.", body, None, active="sobre"))
@@ -726,6 +742,49 @@ def build_404():
 <p><a class="btn" href="{page_link()}">Ir para a home</a></p></section>
 """
     write("404.html", layout("404", f"Página não encontrada | {SITE}", "Página não encontrada.", body, None, noindex=True))
+
+
+def rfc822(d):
+    try:
+        y, m, dd = d[:10].split("-")
+        meses = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+        return f"{int(dd):02d} {meses[int(m)-1]} {y} 09:00:00 -0300"
+    except Exception:
+        return ""
+
+
+def build_feed(noticias, guias):
+    itens = []
+    for n in noticias:
+        itens.append((n.get("date", ""), n["title"], canonical("noticia/" + n["slug"]), n.get("summary", ""), n.get("source", "")))
+    for g in guias:
+        itens.append(((g.get("updated") or g.get("published") or ""), g["h1"], canonical("guia/" + g["slug"]), g.get("desc", ""), "Guia"))
+    itens.sort(key=lambda x: x[0], reverse=True)
+    parts = []
+    for d, title, link, desc, src in itens[:40]:
+        parts.append(
+            "<item>"
+            f"<title>{html.escape(title)}</title>"
+            f"<link>{link}</link>"
+            f"<guid isPermaLink=\"true\">{link}</guid>"
+            f"<pubDate>{rfc822(d)}</pubDate>"
+            f"<description>{html.escape(desc)}</description>"
+            f"<category>{html.escape(src)}</category>"
+            "</item>"
+        )
+    feed = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+        f"<title>{html.escape(SITE)}</title>"
+        f"<link>{canonical('')}</link>"
+        f"<description>{html.escape(TAGLINE)}</description>"
+        "<language>pt-BR</language>"
+        f"<atom:link href=\"{canonical('')}feed.xml\" rel=\"self\" type=\"application/rss+xml\"/>"
+        f"<lastBuildDate>{rfc822(NOW.strftime('%Y-%m-%d'))}</lastBuildDate>"
+        + "".join(parts)
+        + "</channel></rss>\n"
+    )
+    write("feed.xml", feed)
 
 
 def build_sitemap(guias, jobs, noticias):
@@ -795,10 +854,11 @@ def main():
         build_guia(g, guias)
     build_noticias_index(noticias)
     for n in noticias:
-        build_noticia(n)
+        build_noticia(n, noticias)
     build_sobre()
     build_404()
     build_sitemap(guias, jobs, noticias)
+    build_feed(noticias, guias)
     print(f"ok: {len(jobs)} vagas, {len(guias)} guias, {len(noticias)} noticias -> {OUT}")
 
 
