@@ -269,6 +269,7 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active="", og_ty
         ("Site", "", "site"),
         ("Vagas", "vagas", "vagas"),
         ("Guias", "guias", "guias"),
+        ("Começando", "comecando", "comecando"),
         ("Notícias", "noticias", "noticias"),
         ("Sobre", "sobre", "sobre"),
     ]
@@ -435,6 +436,11 @@ def build_home(jobs, guias, noticias):
   <div class="chips">{chips}</div>
   {job_rows(jobs[:12])}
   <p class="more"><a href="{page_link('vagas')}">Ver a lista completa ({len(jobs)} vagas)</a> · <a href="{page_link('semana')}">Vagas da semana</a></p>
+</section>
+<section class="box">
+  <h2>Começando em produto</h2>
+  <p>Quer entrar na área? Veja o que cada papel faz, os guias de entrada e as vagas júnior e de estágio.</p>
+  <p class="more"><a href="{page_link('comecando')}">Começando em produto</a></p>
 </section>
 <section class="box">
   <h2>Guias de carreira</h2>
@@ -805,6 +811,64 @@ def build_feed(noticias, guias):
     write("feed.xml", feed)
 
 
+JR_TERMOS = ("júnior", "junior", "estágio", "estagio", "estagiár", "estagiari", "trainee", "aprendiz", "entry level")
+
+
+def is_junior(job):
+    t = (job.get("title", "") + " " + job.get("place", "")).lower()
+    return any(k in t for k in JR_TERMOS)
+
+
+def build_comecando(jobs, guias):
+    jr = [j for j in jobs if is_junior(j)]
+    jr.sort(key=lambda j: j.get("posted_at", ""), reverse=True)
+    linhas = "".join(
+        f'<li><a class="job" href="{page_link("vaga/" + j["slug"])}">'
+        f'<span class="job-title">{esc(nice_title(j["title"]))}</span>'
+        f'<span class="job-meta">{esc(j.get("company", ""))} · {esc(j.get("place", ""))} · {esc(data_br(j.get("posted_at", "")))}</span></a></li>'
+        for j in jr[:20]
+    )
+    guias_li = "".join(
+        f'<li><a class="job" href="{page_link("guia/" + g["slug"])}"><span class="job-title">{esc(g["h1"])}</span>'
+        f'<span class="job-meta">{esc(clip(g["desc"]))}</span></a></li>'
+        for g in guias
+    )
+    corpo_jr = (f'<ul class="jobs">{linhas}</ul>' if jr else
+                '<p>Ainda não há vaga júnior ou de estágio aberta no canal. Assim que aparecer, ela entra aqui automaticamente.</p>')
+    body = f"""
+<p class="crumb"><a href="{page_link()}">Início</a> / Começando em produto</p>
+<section class="hero small">
+  <h1>Começando em produto</h1>
+  <div class="bar"></div>
+  <p class="lead">Para quem quer entrar em produto, design ou agile: o que cada papel faz, por onde estudar e as vagas júnior e de estágio que aparecem no canal de vagas da comunidade.</p>
+</section>
+<section class="box">
+  <h2>O que fazer primeiro</h2>
+  <p>Antes de se candidatar, vale entender o que a vaga pede de verdade. Product Manager decide o quê e por quê; Product Owner cuida do backlog e do time; Product Designer desenha o fluxo e a interface. Ler as três descrições evita mandar currículo para a vaga errada.</p>
+  <p>Depois disso, o caminho mais curto costuma ser: um projeto próprio pequeno, publicado e explicado em duas páginas, mais a leitura dos guias abaixo. É o que a maioria dos recrutadores de produto pede na primeira conversa.</p>
+</section>
+<section class="box">
+  <h2>Guias para entrar na área</h2>
+  <ul class="jobs">{guias_li}</ul>
+  <p class="more"><a href="{page_link('guias')}">Todos os guias</a></p>
+</section>
+<section class="box">
+  <h2>Vagas júnior e estágio</h2>
+  {corpo_jr}
+  <p class="more"><a href="{page_link('vagas')}">Ver todas as vagas de hoje</a></p>
+</section>
+{share_row("comecando", "Começando em produto: vagas júnior e guias")}
+{invite_block()}
+"""
+    write(
+        "comecando/index.html",
+        layout("comecando", f"Começando em produto: vagas júnior, estágio e guias | {SITE}",
+               "Como entrar em produto, design ou agile: guias de carreira e vagas júnior e de estágio do canal de vagas da comunidade.",
+               body, breadcrumb([("Início", ""), ("Começando em produto", "comecando")]), active="comecando"),
+    )
+    return len(jr)
+
+
 def build_semana(jobs, guias):
     from datetime import timedelta
     corte = (NOW - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -845,7 +909,7 @@ def build_semana(jobs, guias):
 
 def build_sitemap(guias, jobs, noticias):
     today = NOW.strftime("%Y-%m-%d")
-    urls = [("", "1.0", "daily", today), ("semana", "0.9", "weekly", today), ("guias", "0.8", "weekly", today), ("noticias", "0.7", "daily", today), ("sobre", "0.3", "monthly", today)]
+    urls = [("", "1.0", "daily", today), ("semana", "0.9", "weekly", today), ("comecando", "0.9", "weekly", today), ("guias", "0.8", "weekly", today), ("noticias", "0.7", "daily", today), ("sobre", "0.3", "monthly", today)]
     urls += [(f"guia/{g['slug']}", "0.9", "monthly", (g.get("updated") or g.get("published") or today)) for g in guias]
     urls += [(f"cargo/{c['slug']}", "0.7", "daily", today) for c in CFG["cargos"]]
     urls += [(f"noticia/{n['slug']}", "0.6", "monthly", n.get("date", today)[:10]) for n in noticias]
@@ -902,6 +966,7 @@ def main():
     build_home(jobs, guias, noticias)
     build_vagas(jobs)
     n_semana = build_semana(jobs, guias)
+    n_jr = build_comecando(jobs, guias)
     for c in CFG["cargos"]:
         build_cargo(c, jobs)
     for j in jobs:
