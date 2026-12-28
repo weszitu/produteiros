@@ -434,7 +434,7 @@ def build_home(jobs, guias, noticias):
   <h2>Vagas de hoje</h2>
   <div class="chips">{chips}</div>
   {job_rows(jobs[:12])}
-  <p class="more"><a href="{page_link('vagas')}">Ver a lista completa ({len(jobs)} vagas)</a></p>
+  <p class="more"><a href="{page_link('vagas')}">Ver a lista completa ({len(jobs)} vagas)</a> · <a href="{page_link('semana')}">Vagas da semana</a></p>
 </section>
 <section class="box">
   <h2>Guias de carreira</h2>
@@ -476,6 +476,7 @@ def build_vagas(jobs):
 </section>
 <section class="box">
 {job_rows(jobs)}
+<p class="more"><a href="{page_link('semana')}">Ver as vagas da semana</a></p>
 </section>
 {invite_block()}
 """
@@ -804,9 +805,47 @@ def build_feed(noticias, guias):
     write("feed.xml", feed)
 
 
+def build_semana(jobs, guias):
+    from datetime import timedelta
+    corte = (NOW - timedelta(days=7)).strftime("%Y-%m-%d")
+    semana = [j for j in jobs if (j.get("posted_at") or "") >= corte]
+    blocos = []
+    for c in CFG["cargos"]:
+        lista = [j for j in semana if j.get("cargo") == c["slug"]]
+        if not lista:
+            continue
+        linhas = "".join(
+            f'<li><a class="job" href="{page_link("vaga/" + j["slug"])}">'
+            f'<span class="job-title">{esc(nice_title(j["title"]))}</span>'
+            f'<span class="job-meta">{esc(j.get("company", ""))} · {esc(j.get("place", ""))} · {esc(data_br(j.get("posted_at", "")))}</span></a></li>'
+            for j in lista
+        )
+        blocos.append(f'<section class="box"><h2>{esc(c["name"])} <span class="count">{len(lista)}</span></h2><ul class="jobs">{linhas}</ul></section>')
+    ini = (NOW - timedelta(days=7)).strftime("%d/%m")
+    fim = NOW.strftime("%d/%m/%Y")
+    body = f"""
+<p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link('vagas')}">Vagas</a></p>
+<section class="hero small">
+  <h1>Vagas da semana</h1>
+  <div class="bar"></div>
+  <p class="lead">As {len(semana)} vagas publicadas no canal de vagas da comunidade entre {ini} e {fim}, separadas por área. Cada uma com link direto para o anúncio na empresa.</p>
+</section>
+{''.join(blocos) if blocos else '<section class="box"><p>Nenhuma vaga nova nesta semana.</p></section>'}
+{share_row("semana", "Vagas da semana no Produteiros de Plantão")}
+{invite_block()}
+"""
+    write(
+        "semana/index.html",
+        layout("semana", f"Vagas da semana ({ini} a {fim}) | {SITE}",
+               f"As {len(semana)} vagas de produto, design e agile publicadas entre {ini} e {fim}, com link direto para o anúncio.",
+               body, breadcrumb([("Início", ""), ("Vagas", "vagas"), ("Vagas da semana", "semana")]), active="vagas"),
+    )
+    return len(semana)
+
+
 def build_sitemap(guias, jobs, noticias):
     today = NOW.strftime("%Y-%m-%d")
-    urls = [("", "1.0", "daily", today), ("guias", "0.8", "weekly", today), ("noticias", "0.7", "daily", today), ("sobre", "0.3", "monthly", today)]
+    urls = [("", "1.0", "daily", today), ("semana", "0.9", "weekly", today), ("guias", "0.8", "weekly", today), ("noticias", "0.7", "daily", today), ("sobre", "0.3", "monthly", today)]
     urls += [(f"guia/{g['slug']}", "0.9", "monthly", (g.get("updated") or g.get("published") or today)) for g in guias]
     urls += [(f"cargo/{c['slug']}", "0.7", "daily", today) for c in CFG["cargos"]]
     urls += [(f"noticia/{n['slug']}", "0.6", "monthly", n.get("date", today)[:10]) for n in noticias]
@@ -862,6 +901,7 @@ def main():
 
     build_home(jobs, guias, noticias)
     build_vagas(jobs)
+    n_semana = build_semana(jobs, guias)
     for c in CFG["cargos"]:
         build_cargo(c, jobs)
     for j in jobs:
@@ -876,7 +916,7 @@ def main():
     build_404()
     build_sitemap(guias, jobs, noticias)
     build_feed(noticias, guias)
-    print(f"ok: {len(jobs)} vagas, {len(guias)} guias, {len(noticias)} noticias -> {OUT}")
+    print(f"ok: {len(jobs)} vagas, {len(guias)} guias, {len(noticias)} noticias, {n_semana} na semana -> {OUT}")
 
 
 GUIAS = []
