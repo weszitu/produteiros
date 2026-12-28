@@ -373,6 +373,20 @@ def invite_block():
 </section>"""
 
 
+def share_row(path, title):
+    from urllib.parse import quote
+    url = canonical(path)
+    t = quote(title)
+    u = quote(url, safe="")
+    return (
+        '<div class="share"><span class="share-label">Compartilhar</span>'
+        f'<a class="btn-2" href="https://wa.me/?text={t}%20{u}" target="_blank" rel="noopener" data-goatcounter-click="share-whatsapp">WhatsApp</a>'
+        f'<a class="btn-2" href="https://www.linkedin.com/sharing/share-offsite/?url={u}" target="_blank" rel="noopener" data-goatcounter-click="share-linkedin">LinkedIn</a>'
+        f'<a class="btn-2" href="https://t.me/share/url?url={u}&text={t}" target="_blank" rel="noopener" data-goatcounter-click="share-telegram">Telegram</a>'
+        '</div>'
+    )
+
+
 def breadcrumb(items):
     return {
         "@context": "https://schema.org",
@@ -544,6 +558,7 @@ def build_job(job, jobs):
   <h2>Outras vagas de {esc(cargo.get("name", "produto").lower())}</h2>
   {job_rows(related, show_cargo=False)}
 </section>
+{share_row("vaga/" + job["slug"], nice_title(job["title"]))}
 {invite_block()}
 """
     ld = [breadcrumb([("Início", ""), (cargo.get("name", "Vagas"), "cargo/" + job.get("cargo", "")), (nice_title(job["title"]), "vaga/" + job["slug"])])]
@@ -595,6 +610,7 @@ def build_guia(g, guias):
 {g["body_html"]}
 </section>
 {faq_html}
+{share_row("guia/" + g["slug"], g["h1"])}
 <section class="box invite">
   <h2>Para continuar</h2>
   {invite}
@@ -704,6 +720,7 @@ def build_noticia(n, todas=None):
 <p class="note">Fonte: <a href="{n["url"]}" rel="nofollow noopener" target="_blank">{esc(n.get("source", ""))}</a>{(" · publicada em " + esc(n.get("date_br", ""))) if n.get("date_br") else ""}</p>
 <div class="noticia-acoes">{post_btn}<a class="btn-2" href="{NEWS_CH}" target="_blank" rel="noopener" data-goatcounter-click="canal-noticias">Seguir o canal de notícias</a></div>
 </section>
+{share_row("noticia/" + n["slug"], n["title"])}
 {leia_mais}
 {invite_block()}
 """
