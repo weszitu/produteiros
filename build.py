@@ -269,6 +269,7 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active=""):
         ("Site", "", "site"),
         ("Vagas", "vagas", "vagas"),
         ("Guias", "guias", "guias"),
+        ("Notícias", "noticias", "noticias"),
         ("Sobre", "sobre", "sobre"),
     ]
     nav_parts = []
@@ -403,7 +404,8 @@ def build_home(jobs, guias, noticias):
             f'<span class="job-meta">{esc(n.get("source", ""))} · {esc(n.get("date_br", ""))}</span></a></li>'
             for n in noticias[:3]
         )
-        news = f'<section class="box"><h2>Noticias</h2><ul class="jobs">{items}</ul></section>'
+        news = (f'<section class="box"><h2>Notícias</h2><ul class="jobs">{items}</ul>'
+                f'<p class="more"><a href="{page_link("noticias")}">Todas as notícias</a></p></section>')
     body = f"""
 <section class="hero">
   <h1>Vagas de produto, design e agile, todo dia</h1>
@@ -653,9 +655,30 @@ def build_guias_index(guias):
     )
 
 
+def build_noticias_index(noticias):
+    items = "".join(
+        f'<li><a class="job" href="{page_link("noticia/" + n["slug"])}"><span class="job-title">{esc(n["title"])}</span>'
+        f'<span class="job-meta">{esc(n.get("source", ""))} · {esc(n.get("date_br", ""))}</span></a></li>'
+        for n in noticias
+    )
+    body = f"""
+<section class="hero small">
+  <h1>Notícias de produto</h1>
+  <div class="bar"></div>
+  <p class="lead">O que sai na imprensa e muda o dia a dia de quem trabalha com produto, com um resumo próprio e o link da fonte.</p>
+</section>
+<section class="box"><ul class="jobs">{items}</ul></section>
+{invite_block()}
+"""
+    write(
+        "noticias/index.html",
+        layout("noticias", f"Notícias de produto | {SITE}", "Notícias de produto e tecnologia com resumo próprio, data e link da fonte.", body, breadcrumb([("Início", ""), ("Notícias", "noticias")]), active="noticias"),
+    )
+
+
 def build_noticia(n):
     body = f"""
-<p class="crumb"><a href="{page_link()}">Início</a> / notícia</p>
+<p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link("noticias")}">Notícias</a></p>
 <section class="hero small">
   <h1>{esc(n["title"])}</h1>
   <p class="lead">{esc(n.get("source", ""))} · {esc(n.get("date_br", ""))}</p>
@@ -708,7 +731,7 @@ def build_404():
 
 def build_sitemap(guias, jobs, noticias):
     today = NOW.strftime("%Y-%m-%d")
-    urls = [("", "1.0", "daily", today), ("guias", "0.8", "weekly", today), ("sobre", "0.3", "monthly", today)]
+    urls = [("", "1.0", "daily", today), ("guias", "0.8", "weekly", today), ("noticias", "0.7", "daily", today), ("sobre", "0.3", "monthly", today)]
     urls += [(f"guia/{g['slug']}", "0.9", "monthly", (g.get("updated") or g.get("published") or today)) for g in guias]
     urls += [(f"cargo/{c['slug']}", "0.7", "daily", today) for c in CFG["cargos"]]
     urls += [(f"noticia/{n['slug']}", "0.6", "monthly", n.get("date", today)[:10]) for n in noticias]
@@ -770,6 +793,7 @@ def main():
     build_guias_index(guias)
     for g in guias:
         build_guia(g, guias)
+    build_noticias_index(noticias)
     for n in noticias:
         build_noticia(n)
     build_sobre()
