@@ -481,7 +481,7 @@ def build_home(jobs, guias, noticias):
     ]
     write(
         "index.html",
-        layout("", f"Vagas de produto, design e agile | {SITE}", TAGLINE, body, ld, active="site"),
+        layout("", f"Vagas de produto hoje: Product Manager, PO, design e agile", "Vagas de Product Manager, Product Owner, Product Designer, Scrum Master e outras áreas de produto, atualizadas todo dia com link direto para o anúncio. Mais guias de carreira e notícias de produto.", body, ld, active="site"),
     )
 
 
@@ -604,7 +604,7 @@ def build_job(job, jobs):
             ld[-1]["jobLocationType"] = "TELECOMMUTE"
     write(
         f"vaga/{job['slug']}/index.html",
-        layout("vaga/" + job["slug"], f'{nice_title(job["title"])} - {job.get("company", "")}', (blurb or f'Vaga de {nice_title(job["title"])} em {job.get("company", "")}. {job.get("place", "")}. Link direto para o anúncio original.')[:155], body, ld, noindex=not indexed),
+        layout("vaga/" + job["slug"], f'Vaga: {nice_title(job["title"])} na {job.get("company", "")}', (blurb or f'Vaga de {nice_title(job["title"])} em {job.get("company", "")}. {job.get("place", "")}. Link direto para o anúncio original.')[:155], body, ld, noindex=not indexed),
     )
 
 
@@ -618,6 +618,15 @@ def build_guia(g, guias):
             + "</dl></section>"
         )
     invite = g["invite_html"] or ""
+    _cargos = [c for c in CFG["cargos"] if c["slug"] in (g.get("cargos") or [])]
+    cargos_block = ""
+    if _cargos:
+        _lis = "".join(
+            f'<li><a href="{page_link("cargo/" + c["slug"])}">{esc(c["title"])}</a> — {esc(c["name"])} hoje</li>'
+            for c in _cargos
+        )
+        cargos_block = (f'<section class="box"><h2>Vagas abertas nessa área</h2><ul class="plain">{_lis}</ul>'
+                        f'<p class="more"><a href="{page_link("vagas")}">Todas as vagas de hoje</a></p></section>')
     body = f"""
 <p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link('guias')}">Guias</a></p>
 <section class="hero small">
@@ -636,6 +645,7 @@ def build_guia(g, guias):
   {invite}
   <p><a class="btn" href="{GROUP}" data-goatcounter-click="grupo">Entrar no grupo</a></p>
 </section>
+{cargos_block}
 <section class="box">
   <h2>Outros guias</h2>
   <ul class="plain">{"".join(f'<li><a href="{page_link("guia/" + o["slug"])}">{esc(o["h1"])}</a></li>' for o in others)}</ul>
@@ -711,7 +721,7 @@ def build_noticias_index(noticias):
 """
     write(
         "noticias/index.html",
-        layout("noticias", f"Notícias de produto | {SITE}", "Notícias de produto e tecnologia com resumo próprio, data e link da fonte.", body, breadcrumb([("Início", ""), ("Notícias", "noticias")]), active="noticias"),
+        layout("noticias", f"Notícias de produto | {SITE}", "Notícias de produto e tecnologia com resumo próprio, data e link da fonte, atualizadas todo dia.", body, breadcrumb([("Início", ""), ("Notícias", "noticias")]), active="noticias"),
     )
 
 
