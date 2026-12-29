@@ -373,6 +373,18 @@ def invite_block():
 </section>"""
 
 
+def fontes_block(items, extra=""):
+    """items: lista de (rotulo, url). Renderiza bloco Fontes com links."""
+    if not items:
+        return ""
+    lis = "".join(
+        f'<li><a href="{u}" rel="nofollow noopener" target="_blank">{esc(l)}</a></li>'
+        for l, u in items
+    )
+    nota = f'<p class="note">{extra}</p>' if extra else ""
+    return f'<section class="box"><h2>Fontes</h2><ul class="plain">{lis}</ul>{nota}</section>'
+
+
 def share_row(path, title):
     from urllib.parse import quote
     url = canonical(path)
@@ -447,6 +459,7 @@ def build_home(jobs, guias, noticias):
   <p class="more"><a href="{page_link('guias')}">Todos os guias</a></p>
 </section>
 {news}
+{fontes_block([("Canal de vagas da comunidade (origem da lista de vagas)", JOBS_CH), ("Canal de notícias (origem das notícias)", NEWS_CH), ("Guias de carreira do site", canonical("guias"))])}
 {invite_block()}
 """
     ld = [
@@ -512,6 +525,7 @@ def build_cargo(cargo, jobs):
   {job_rows(listing, show_cargo=False)}
 </section>
 {"<section class='box'><h2>Guias que ajudam nesta área</h2><ul class='plain'>" + rel + "</ul></section>" if rel else ""}
+{fontes_block([("Canal de vagas da comunidade (origem das vagas desta página)", JOBS_CH)] + [(g["h1"], canonical("guia/" + g["slug"])) for g in guias], "Cada vaga tem o link do anúncio original na página dela.")}
 {invite_block()}
 """
     ld = [
@@ -557,7 +571,7 @@ def build_job(job, jobs):
 <section class="box">
   <dl class="facts">{facts_html}</dl>
   <p><a class="btn" href="{job["url"]}" rel="nofollow noopener" target="_blank">Ver a vaga na empresa</a></p>
-  <p class="note">A candidatura acontece no site da empresa. A vaga fica no ar enquanto o anúncio original estiver publicado.</p>
+  <p class="note">Fonte: <a href="{job.get("url", "")}" rel="nofollow noopener" target="_blank">anúncio original em {esc(job.get("company", ""))}</a>. A candidatura acontece no site da empresa, e a vaga fica no ar enquanto o anúncio estiver publicado.</p>
 </section>
 {blurb_html}
 <section class="box">
@@ -754,6 +768,7 @@ def build_sobre():
 <p>O grupo no Telegram é a comunidade. O site é a porta de entrada de quem ainda não está lá.</p>
 <p><a class="btn" href="{GROUP}" data-goatcounter-click="grupo">Entrar no grupo</a></p>
 </section>
+{fontes_block([("Canal de vagas da comunidade", JOBS_CH), ("Canal de notícias", NEWS_CH), ("Guias de carreira do site", canonical("guias"))])}
 """
     write("sobre/index.html", layout("sobre", f"Sobre o site | {SITE}", "Como o site do Produteiros de Plantão funciona, de onde vêm as vagas e como ele se atualiza.", body, None, active="sobre"))
 
@@ -856,6 +871,7 @@ def build_comecando(jobs, guias):
   {corpo_jr}
   <p class="more"><a href="{page_link('vagas')}">Ver todas as vagas de hoje</a></p>
 </section>
+{fontes_block([(g["h1"], canonical("guia/" + g["slug"])) for g in guias] + [("Canal de vagas da comunidade (origem das vagas júnior e de estágio)", JOBS_CH)], "Cada vaga tem o link do anúncio original na página dela.")}
 {share_row("comecando", "Começando em produto: vagas júnior e guias")}
 {invite_block()}
 """
@@ -894,6 +910,7 @@ def build_semana(jobs, guias):
   <p class="lead">As {len(semana)} vagas publicadas no canal de vagas da comunidade entre {ini} e {fim}, separadas por área. Cada uma com link direto para o anúncio na empresa.</p>
 </section>
 {''.join(blocos) if blocos else '<section class="box"><p>Nenhuma vaga nova nesta semana.</p></section>'}
+{fontes_block([("Canal de vagas da comunidade (origem das vagas desta semana)", JOBS_CH)], "Cada vaga tem o link do anúncio original na página dela.")}
 {share_row("semana", "Vagas da semana no Produteiros de Plantão")}
 {invite_block()}
 """
