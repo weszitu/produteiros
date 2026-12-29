@@ -22,7 +22,7 @@ CARGO_RULES = [
     ("estagio", ["estágio", "estagio", "estagi", "trainee", "aprendiz"]),
     ("sap", ["sap"]),
     ("design", ["product designer", "designer", "ux", "ui ", "design ops", "design system"]),
-    ("agile", ["scrum master", "agile coach", "agilista", "product owner", "po ", "kanban"]),
+    ("agile", ["scrum master", "agile coach", "agilista", "agile master", "product owner", "po ", "kanban"]),
     ("dados", ["dados", "data engineer", "data scientist", "analista de dados", "business intelligence", "bi "]),
     ("dev", ["engenheir", "desenvolvedor", "developer", "software", "full stack", "backend", "frontend", "front-end", "back-end", "qa "]),
     ("projetos", ["projetos", "project manager", "pmo", "gestor de projeto"]),

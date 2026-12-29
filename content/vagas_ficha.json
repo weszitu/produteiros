@@ -127,30 +127,44 @@
   "nivel": "Sênior"
  },
  "4775": {
-  "nivel": "Sênior (6+ anos)"
+  "nivel": "Sênior (6+ anos)",
+  "prazo": "12/02/2027"
  },
- "4776": {},
+ "4776": {
+  "prazo": "11/01/2027"
+ },
  "4777": {
-  "nivel": "Pleno"
+  "nivel": "Pleno",
+  "prazo": "31/12/2026"
  },
  "4778": {
-  "nivel": "Sênior"
+  "nivel": "Sênior",
+  "prazo": "25/01/2027"
  },
- "4779": {},
- "4781": {},
+ "4779": {
+  "prazo": "26/02/2027"
+ },
+ "4781": {
+  "prazo": "19/02/2027"
+ },
  "4782": {
-  "nivel": "Sênior"
+  "nivel": "Sênior",
+  "prazo": "28/02/2027"
  },
  "4783": {
-  "nivel": "Sênior"
+  "nivel": "Sênior",
+  "prazo": "29/01/2027"
  },
- "4784": {},
+ "4784": {
+  "prazo": "22/01/2027"
+ },
  "4785": {
   "contrato": "CLT",
   "prazo": "27/02/2027"
  },
  "4786": {
-  "nivel": "Pleno"
+  "nivel": "Pleno",
+  "prazo": "31/03/2027"
  },
  "4787": {
   "contrato": "PJ",
@@ -162,7 +176,8 @@
   "prazo": "10/01/2027"
  },
  "4789": {
-  "nivel": "Pleno"
+  "nivel": "Pleno",
+  "prazo": "13/01/2027"
  },
  "4790": {
   "nivel": "Sênior",
@@ -188,30 +203,39 @@
  },
  "4796": {
   "contrato": "CLT",
-  "afirmativa": "Afirmativa para pessoas negras (pretas e pardas)"
+  "afirmativa": "Afirmativa para pessoas negras (pretas e pardas)",
+  "prazo": "26/01/2027"
  },
  "4797": {
   "nivel": "Especialista (7+ anos)"
  },
- "4798": {},
+ "4798": {
+  "prazo": "31/12/2026"
+ },
  "4799": {
-  "nivel": "Pleno"
+  "nivel": "Pleno",
+  "prazo": "25/01/2027"
  },
  "4800": {
-  "nivel": "Especialista"
+  "nivel": "Especialista",
+  "prazo": "23/01/2027"
  },
  "4801": {
   "nivel": "Pleno",
-  "afirmativa": "Pessoas com deficiência são bem-vindas"
+  "afirmativa": "Pessoas com deficiência são bem-vindas",
+  "prazo": "25/01/2027"
  },
  "4802": {
-  "nivel": "Especialista"
+  "nivel": "Especialista",
+  "prazo": "12/02/2027"
  },
  "4803": {
-  "nivel": "Sênior"
+  "nivel": "Sênior",
+  "prazo": "12/02/2027"
  },
  "4804": {
-  "nivel": "Especialista"
+  "nivel": "Especialista",
+  "prazo": "12/02/2027"
  },
  "4805": {
   "nivel": "Júnior"
@@ -244,23 +268,27 @@
   "prazo": "16/02/2027"
  },
  "4816": {
-  "nivel": "Especialista"
+  "nivel": "Especialista",
+  "prazo": "15/02/2027"
  },
  "4817": {
   "nivel": "Sênior",
   "afirmativa": "Exclusiva para pessoas com deficiência"
  },
  "4818": {
-  "nivel": "Pleno"
+  "nivel": "Pleno",
+  "prazo": "15/01/2027"
  },
  "4819": {
   "nivel": "Especialista"
  },
  "4820": {
-  "nivel": "Sênior"
+  "nivel": "Sênior",
+  "prazo": "31/12/2026"
  },
  "4821": {
-  "nivel": "Especialista"
+  "nivel": "Especialista",
+  "prazo": "27/02/2027"
  },
  "4822": {
   "nivel": "Sênior",
@@ -268,10 +296,15 @@
   "prazo": "05/01/2027"
  },
  "4823": {
-  "nivel": "Especialista"
+  "nivel": "Especialista",
+  "prazo": "12/02/2027"
  },
- "4824": {},
- "4825": {},
+ "4824": {
+  "prazo": "31/01/2027"
+ },
+ "4825": {
+  "prazo": "27/02/2027"
+ },
  "4826": {
   "contrato": "CLT",
   "prazo": "27/02/2027"
@@ -291,10 +324,12 @@
   "prazo": "27/02/2027"
  },
  "4830": {
-  "nivel": "Especialista"
+  "nivel": "Especialista",
+  "prazo": "12/02/2027"
  },
  "4831": {
-  "contrato": "CLT"
+  "contrato": "CLT",
+  "prazo": "16/02/2027"
  },
  "4832": {
   "nivel": "Sênior",
@@ -305,7 +340,8 @@
   "nivel": "Estágio"
  },
  "4841": {
-  "nivel": "Estágio"
+  "nivel": "Estágio",
+  "prazo": "29/01/2027"
  },
  "4842": {
   "nivel": "Estágio",
@@ -325,7 +361,8 @@
   "nivel": "Estágio"
  },
  "4847": {
-  "nivel": "Estágio"
+  "nivel": "Estágio",
+  "prazo": "10/01/2027"
  },
  "4848": {
   "nivel": "Estágio"
