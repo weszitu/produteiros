@@ -378,5 +378,59 @@
  "4851": {
   "nivel": "Estágio",
   "afirmativa": "Afirmativa para pessoas com deficiência"
+ },
+ "4852": {
+  "prazo": "28/02/2027"
+ },
+ "4854": {},
+ "4856": {
+  "nivel": "Pleno",
+  "prazo": "31/12/2026"
+ },
+ "4857": {
+  "nivel": "Pleno"
+ },
+ "4858": {
+  "nivel": "Pleno",
+  "prazo": "15/01/2027"
+ },
+ "4860": {
+  "nivel": "Pleno",
+  "prazo": "31/12/2026"
+ },
+ "4861": {
+  "nivel": "Pleno (II)"
+ },
+ "4862": {},
+ "4863": {},
+ "4864": {
+  "nivel": "Gerência",
+  "contrato": "PJ",
+  "prazo": "31/01/2027"
+ },
+ "4866": {
+  "prazo": "21/02/2027"
+ },
+ "4867": {
+  "nivel": "Sênior"
+ },
+ "4868": {
+  "nivel": "Sênior"
+ },
+ "4869": {},
+ "4870": {
+  "nivel": "Júnior",
+  "afirmativa": "Exclusiva para pessoas com deficiência"
+ },
+ "4871": {
+  "nivel": "Estágio"
+ },
+ "4872": {
+  "nivel": "Júnior (trainee)",
+  "prazo": "15/01/2027",
+  "afirmativa": "Exclusiva para pessoas com deficiência"
+ },
+ "4873": {
+  "nivel": "Estágio"
  }
 }
