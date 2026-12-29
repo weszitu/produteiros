@@ -120,6 +120,7 @@ def anchor(text):
 def inline(text):
     t = esc(text)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"\[([^\]]+)\]\((/[^)\s]*)\)", lambda m: f'<a href="{page_link(m.group(2))}">{m.group(1)}</a>', t)
     t = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r"(?<![\"'>])(https?://[^\s<]+)", r'<a href="\1">\1</a>', t)
     return t
