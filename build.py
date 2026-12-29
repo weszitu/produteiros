@@ -561,6 +561,11 @@ def build_job(job, jobs):
         _post = NOW
     expira = (_post + timedelta(days=45)).strftime("%Y-%m-%d")
     expirada = expira < NOW.strftime("%Y-%m-%d")
+    # prazo real de candidatura, quando o anuncio informa (ficha.prazo em dd/mm/aaaa)
+    _prazo = ((job.get("ficha") or {}).get("prazo") or "").strip()
+    import re as _re
+    _m = _re.match(r"^(\d{2})/(\d{2})/(\d{4})$", _prazo)
+    valid_through = f"{_m.group(3)}-{_m.group(2)}-{_m.group(1)}" if _m else ""
     aviso_exp = ('<p class="note"><strong>Esta vaga pode ter encerrado.</strong> O anúncio foi publicado em '
                  + data_br(job.get("posted_at", "")) + ' e já passou do prazo usual de 45 dias. Confira no site da empresa antes de se candidatar; as vagas parecidas estão no fim da página.</p>') if expirada else ""
     _g = [g for g in GUIAS if job.get("cargo", "") in (g.get("cargos") or [])]
@@ -627,10 +632,11 @@ def build_job(job, jobs):
                     "address": {"@type": "PostalAddress", "addressCountry": "BR", "addressLocality": job.get("place", "").split("·")[-1].strip()},
                 },
                 "url": canonical("vaga/" + job["slug"]),
-                "validThrough": expira,
                 "directApply": False,
             }
         )
+        if valid_through:
+            ld[-1]["validThrough"] = valid_through
         if job.get("mode") == "remoto":
             ld[-1]["jobLocationType"] = "TELECOMMUTE"
     write(
