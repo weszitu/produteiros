@@ -90,6 +90,18 @@
       ],
       "seo_title": "Vagas de SAP hoje",
       "seo_desc": "Vagas de consultoria e análise SAP abertas hoje, com link direto para o anúncio original."
+    },
+    {
+      "slug": "estagio",
+      "name": "Estágio",
+      "title": "Programas de estágio e trainee abertos",
+      "desc": "Programas de estágio e trainee em empresas de tecnologia e produto no Brasil, com link direto para a inscrição no site oficial.",
+      "intro": [
+        "Programas de estágio e trainee abertos em empresas de tecnologia, produto e serviços. Cada programa tem o link da inscrição no site oficial da empresa, onde ficam as áreas, os requisitos e o calendário do processo.",
+        "Estágio é porta de entrada: a maioria dos programas aceita quem está no penúltimo ou último ano da graduação e não exige experiência anterior na área."
+      ],
+      "seo_title": "Programas de estágio e trainee abertos no Brasil",
+      "seo_desc": "Programas de estágio e trainee 2027 em empresas de tecnologia e produto, com link direto para a inscrição oficial."
     }
   ],
   "base_path": "/produteiros"

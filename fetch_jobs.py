@@ -19,6 +19,7 @@ UA = ("Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like 
       "Chrome/120.0 Mobile Safari/537.36")
 
 CARGO_RULES = [
+    ("estagio", ["estágio", "estagio", "estagi", "trainee", "aprendiz"]),
     ("sap", ["sap"]),
     ("design", ["product designer", "designer", "ux", "ui ", "design ops", "design system"]),
     ("agile", ["scrum master", "agile coach", "agilista", "product owner", "po ", "kanban"]),
