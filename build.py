@@ -547,6 +547,13 @@ def build_cargo(cargo, jobs):
 
 def build_job(job, jobs):
     cargo = CARGO_BY_SLUG.get(job.get("cargo", ""), {})
+    _g = [g for g in GUIAS if job.get("cargo", "") in (g.get("cargos") or [])]
+    guias_area = ""
+    if _g:
+        _lis = "".join(f'<li><a href="{page_link("guia/" + g["slug"])}">{esc(g["h1"])}</a></li>' for g in _g)
+        guias_area = (f'<section class="box"><h2>Entenda a função antes de se candidatar</h2>'
+                      f'<ul class="plain">{_lis}</ul>'
+                      f'<p class="more"><a href="{page_link("cargo/" + job.get("cargo", ""))}">Mais vagas em {esc(cargo.get("name", "").lower())}</a></p></section>')
     blurb = (job.get("blurb") or "").strip()
     indexed = bool(blurb)
     facts = [
@@ -578,6 +585,7 @@ def build_job(job, jobs):
   <h2>Outras vagas de {esc(cargo.get("name", "produto").lower())}</h2>
   {job_rows(related, show_cargo=False)}
 </section>
+{guias_area}
 {share_row("vaga/" + job["slug"], nice_title(job["title"]))}
 {invite_block()}
 """
