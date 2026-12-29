@@ -948,7 +948,7 @@ def build_creator():
 <section class="box article">
 <p>E aí! Sou engenheiro de computação de formação e PM por escolha (e teimosia). Comecei a trabalhar em 2012, em suporte comercial, e desde então são mais de 14 anos entre consultoria, startup e produto digital.</p>
 
-<p>Passei pelo iFood entre 2020 e 2022, cuidando de produto digital de experiência do cliente, e tô no Nubank desde julho de 2022. Lá entrei como Technical Product Manager, virei Senior Product Manager de AI Services e hoje sou Lead Product Manager da plataforma de AI Services, mexendo com IA, plataforma, dados e experiência do cliente.</p>
+<p>Tô no Nubank desde julho de 2022, hoje como Lead Product Manager da plataforma de AI Services, mexendo com IA, plataforma e dados. Antes disso passei por iFood, Sorte Online, Escale, Atos e por duas startups que ajudei a fundar.</p>
 
 <p>Meu rolê favorito é a descoberta: entender o problema antes de sair discutindo solução. E como venho de CX e dados, prefiro número na mesa a opinião gritada na sala.</p>
 
@@ -957,16 +957,33 @@ def build_creator():
 <p><strong>Da comunidade, pra comunidade.</strong></p>
 
 <h2>Trajetória</h2>
-<ul class="plain">
-  <li><strong>Nubank</strong> — desde julho de 2022, em produto técnico e de plataforma. Entrei como Technical Product Manager (jul/2022 a mai/2025), fui Senior Product Manager de AI Services (jun/2024 a mai/2025) e desde abril de 2025 sou Lead Product Manager da plataforma de AI Services.</li>
-  <li><strong>iFood</strong> — outubro de 2020 a junho de 2022, como Product Manager de produto digital de experiência do cliente.</li>
-  <li><strong>Produteiros de Plantão</strong> — desde abril de 2021, criador e curador da comunidade.</li>
-  <li><strong>Sorte Online (LottoCap)</strong> — agosto de 2019 a outubro de 2020, Product Manager do LottoCap, o título de capitalização digital do grupo.</li>
-  <li><strong>Escale</strong> — abril de 2018 a agosto de 2019: implementação de sistemas e processos e depois produto de dados.</li>
-  <li><strong>Atos</strong> — julho de 2015 a abril de 2018: trainee, analista de PMO e depois Bid Manager &amp; PMO na consultoria.</li>
-  <li><strong>BeAR Tech e plim</strong> — co-fundador das duas, entre 2017 e 2018, em soluções mobile e estratégia de negócio.</li>
-  <li><strong>Assist Card</strong> — junho de 2012 a julho de 2015, onde comecei, em suporte comercial e depois vendas diretas.</li>
-</ul>
+
+<h3>Nubank <span>jul/2022 até hoje · produto de plataforma e IA</span></h3>
+<p>Entrei em julho de 2022 como o primeiro PM da área de engenharia de TI do Nubank. Na prática, era criar a função do zero: montar a estratégia de produto de uma estrutura com mais de 200 pessoas, 14 produtos em estágios diferentes e 8 mil Nubankers do outro lado usando o que a gente entregava. A frente que mais me marcou nesse começo foi a plataforma que cuida do provisionamento de dispositivos no mundo inteiro, a base do Nu Anywhere: produto que ninguém vê, mas que decide se uma pessoa consegue trabalhar no primeiro dia.</p>
+<p>Hoje lidero duas squads e seis packs na plataforma de AI Services. O AskNu, assistente interno de IA que levei do conceito à escala, chegou a 5 mil pessoas e 280 mil mensagens em seis meses de operação, com 96% de deflexão de chamado e resposta em 9 segundos onde antes eram 30 minutos procurando no Confluence ou 8 horas esperando um ticket. O que me interessa de verdade nesse produto não é o número: é ter colocado governança de precisão e recall junto com a entrega, para a IA não virar caixa-preta que ninguém consegue auditar. Agora estou enfiado em protocolos MCP e comunicação entre agentes.</p>
+
+<h3>iFood <span>out/2020 a jun/2022 · produto digital de experiência do cliente</span></h3>
+<p>No iFood cuidei de produto de CX: a plataforma de métricas de NPS, CES, CR e CSAT que a empresa usa para saber se o atendimento funcionou, análise em data lake, evolução das plataformas de Zendesk e Salesforce, migração de operação de atendimento e testes A/B/C. Foi onde aprendi a tratar operação de atendimento como produto, com dono, roadmap e métrica, e não como centro de custo que só apaga incêndio.</p>
+
+<h3>Produteiros de Plantão <span>abr/2021 até hoje · comunidade</span></h3>
+<p>Comecei em 2021 para devolver o que a comunidade de produto me deu no início da carreira. Virou grupo, canal de vagas, canal de notícias e este site. O que faço aqui é curadoria: escolher o que entra, com que critério, e o que fica de fora. Vaga fantasma não passa, notícia sem fonte não passa, e número sem data não passa.</p>
+
+<h3>Sorte Online (LottoCap) <span>ago/2019 a out/2020 · PM do LottoCap</span></h3>
+<p>Fui o PM do LottoCap, o título de capitalização digital do grupo Sorte Online, no começo do produto. Era e-commerce com uma camada de regra legal em cima: o desafio era equilibrar ativação e retenção com o que a regulamentação de capitalização permitia. Trabalhei junto de desenvolvimento, marketing, design e fornecedores de tecnologia, definindo requisito de produto interno e de experiência de compra, e rodando A/B/C com Tag Manager, Optimize e Optimizely. Aprendi ali que produto regulado não é produto pior: é produto com menos espaço para improviso.</p>
+
+<h3>Escale <span>abr/2018 a ago/2019 · de implementação a produto de dados</span></h3>
+<p>Na Escale comecei implementando processos e sistemas e terminei como analista de produto de dados. Foi onde entendi que painel não é relatório, é produto: fiz o painel de operação com funil e quebra de KPI, o de pagamento de comissão usado por cerca de 250 pessoas por dia e o de TM que sustentava decisão de headcount da operação. Também fiz rollout de Zendesk e Twilio para centenas de usuários e treinamento para o time aprender a usar Looker.</p>
+
+<h3>Atos <span>jul/2015 a abr/2018 · de trainee a Bid Manager &amp; PMO</span></h3>
+<p>Entrei como trainee de PMO e saí como Bid Manager &amp; PMO. Estruturei o PMO de uma linha de serviço em três frentes (pessoas, finanças e pipeline), controlando mais de 120 profissionais, construindo ferramenta de controle de horas e de WIP/ReWIP e acompanhando propostas técnicas e comerciais. Foi a escola de transformar processo bagunçado em rotina que outra pessoa consegue seguir sem mim. Ganhei um Accolade Bronze no caminho.</p>
+
+<h3>BeAR Tech e plim <span>2017 a 2018 · co-fundador das duas</span></h3>
+<p>Em 2017 e 2018 fui co-fundador de duas startups ao mesmo tempo em que trabalhava: a BeAR Tech, de soluções mobile, e a plim, ainda em fase de conceito. Cuidei de estratégia de negócio, produto e gestão de projeto, incluindo cronograma, desenvolvimento e entrega. Foi a escola mais rápida e a mais desconfortável que tive.</p>
+
+<h3>Assist Card <span>jun/2012 a jul/2015 · onde comecei</span></h3>
+<p>Comecei em 2012 na Assist Card, em suporte comercial e depois em vendas diretas: planilha de acompanhamento diário de venda, relatório para a liderança, processo de chargeback e reembolso, e as primeiras parcerias da área. Foi onde aprendi a olhar o número antes de opinar, hábito que carrego até hoje.</p>
+
+<p class="note">A versão com cargo e data em cada linha está no <a href="https://www.linkedin.com/in/weszitu" rel="nofollow noopener" target="_blank">LinkedIn</a>. Aqui é a versão de como cada frente me formou.</p>
 
 <h2>Formação</h2>
 <ul class="plain">

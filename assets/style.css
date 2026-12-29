@@ -54,6 +54,8 @@ main{padding:22px 0 36px}
 .article h2{font-size:19px;line-height:1.3;letter-spacing:-.015em;text-transform:none;color:var(--ink);margin:26px 0 10px;font-weight:800}
 .article h2:before{display:none}
 .article h2:first-child{margin-top:0}
+.article h3{font-size:15.5px;line-height:1.35;letter-spacing:-.01em;color:var(--ink);margin:22px 0 8px;font-weight:800}
+.article h3 span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:3px;letter-spacing:0}
 .article ul,.article ol{margin:0 0 16px;padding-left:20px}
 .article li{margin:0 0 8px}
 .tbl{overflow-x:auto;margin:0 0 18px;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
