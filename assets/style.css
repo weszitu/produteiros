@@ -100,3 +100,32 @@ dl.facts{display:grid;margin:0 0 18px}
 
 /* tabela em guia/notícia: no celular, rola na horizontal em vez de espremer o texto */
 @media(max-width:560px){.article .tbl table{min-width:520px}}
+
+/* ---------- desktop: aproveita a largura sem mexer no celular ---------- */
+@media(min-width:1024px){
+  :root{--wide:1140px}
+  .wrap{max-width:var(--wide)}
+  .nav{gap:24px}
+  .hero h1{font-size:38px;max-width:920px}
+  .hero .lead{font-size:16.5px;max-width:840px}
+  main.home .hero h1{font-size:46px;line-height:1.06;max-width:880px}
+  main.home .hero .lead{font-size:17.5px;max-width:800px}
+  main.home .hero-meta{font-size:13.5px}
+  .cards2{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
+  main.split{display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:52px;align-items:start}
+  main.split > .col-main{min-width:0}
+  main.split > .col-side{position:sticky;top:80px}
+  main.split > .col-side .box{margin:0 0 24px}
+  main.split .article{max-width:768px}
+  main.split > .col-side .jobs{grid-template-columns:1fr;column-gap:0;border-bottom:none}
+  main.split > .col-side .jobs li{border-top:none;border-bottom:1px solid var(--line)}
+  main.split > .col-side .jobs li:first-child{border-top:1px solid var(--line)}
+  main.split dl.facts{max-width:640px}
+  main.split .article p,.article li{font-size:16.5px}
+  main.lista .jobs{grid-template-columns:1fr 1fr 1fr;column-gap:44px}
+  .foot .wrap{max-width:var(--wide)}
+}
+@media(min-width:1400px){
+  :root{--wide:1240px}
+  main.split{grid-template-columns:minmax(0,1fr) 360px;column-gap:60px}
+}

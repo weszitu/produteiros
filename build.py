@@ -251,7 +251,7 @@ def load_guias():
 
 
 # ---------------------------------------------------------------- layout
-def layout(path, title, desc, body, jsonld=None, noindex=False, active="", og_type="website", published=""):
+def layout(path, title, desc, body, jsonld=None, noindex=False, active="", og_type="website", published="", main_class=""):
     full_title = title if title.endswith(SITE) else f"{title} · {SITE}"
     robots = (
         '<meta name="robots" content="noindex,follow">'
@@ -323,7 +323,7 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active="", og_ty
     <nav class="nav" aria-label="Paginas">{nav}</nav>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap{(" " + main_class) if main_class else ""}">
 {body}
 </main>
 <footer class="foot">
@@ -451,6 +451,7 @@ def build_home(jobs, guias, noticias):
   {job_rows(jobs[:12])}
   <p class="more"><a href="{page_link('vagas')}">Ver a lista completa ({len(jobs)} vagas)</a> · <a href="{page_link('semana')}">Vagas da semana</a></p>
 </section>
+<div class="cards2">
 <section class="box">
   <h2>Salários em produto</h2>
   <p>Quanto ganha Product Manager, Product Owner e outros cargos, com a fonte e a data de cada número.</p>
@@ -467,6 +468,7 @@ def build_home(jobs, guias, noticias):
   <p class="more"><a href="{page_link('guias')}">Todos os guias</a></p>
 </section>
 {news}
+</div>
 {fontes_block([("Canal de vagas da comunidade (origem da lista de vagas)", JOBS_CH), ("Canal de notícias (origem das notícias)", NEWS_CH), ("Guias de carreira do site", canonical("guias"))])}
 {invite_block()}
 """
@@ -489,7 +491,7 @@ def build_home(jobs, guias, noticias):
     ]
     write(
         "index.html",
-        layout("", f"Vagas de produto hoje: Product Manager, PO, design e agile", "Vagas de Product Manager, Product Owner, Product Designer, Scrum Master e outras áreas de produto, atualizadas todo dia com link direto para o anúncio. Mais guias de carreira e notícias de produto.", body, ld, active="site"),
+        layout("", f"Vagas de produto hoje: Product Manager, PO, design e agile", "Vagas de Product Manager, Product Owner, Product Designer, Scrum Master e outras áreas de produto, atualizadas todo dia com link direto para o anúncio. Mais guias de carreira e notícias de produto.", body, ld, active="site", main_class="home"),
     )
 
 
@@ -508,7 +510,7 @@ def build_vagas(jobs):
 """
     write(
         "vagas/index.html",
-        layout("vagas", f"Todas as vagas · {SITE}", "Lista completa das vagas publicadas hoje no canal de vagas da comunidade.", body, None, noindex=True, active="vagas"),
+        layout("vagas", f"Todas as vagas · {SITE}", "Lista completa das vagas publicadas hoje no canal de vagas da comunidade.", body, None, noindex=True, active="vagas", main_class="lista"),
     )
 
 
@@ -596,6 +598,7 @@ def build_job(job, jobs):
     related = [j for j in jobs if j.get("cargo") == job.get("cargo") and j["slug"] != job["slug"]][:6]
     blurb_html = f'<section class="box"><h2>Sobre a vaga</h2><p>{esc(blurb)}</p></section>' if blurb else ""
     body = f"""
+<div class="col-main">
 <p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link('cargo/' + job.get('cargo', ''))}">{esc(cargo.get("name", "Vagas"))}</a> / vaga</p>
 <section class="hero small">
   <h1>{esc(nice_title(job["title"]))}</h1>
@@ -609,6 +612,8 @@ def build_job(job, jobs):
   <p class="note">Fonte: <a href="{job.get("url", "")}" rel="nofollow noopener" target="_blank">anúncio original em {esc(job.get("company", ""))}</a>. A candidatura acontece no site da empresa, e a vaga fica no ar enquanto o anúncio estiver publicado.</p>
 </section>
 {blurb_html}
+</div>
+<div class="col-side">
 <section class="box">
   <h2>Outras vagas de {esc(cargo.get("name", "produto").lower())}</h2>
   {job_rows(related, show_cargo=False)}
@@ -616,6 +621,7 @@ def build_job(job, jobs):
 {guias_area}
 {share_row("vaga/" + job["slug"], nice_title(job["title"]))}
 {invite_block()}
+</div>
 """
     ld = [breadcrumb([("Início", ""), (cargo.get("name", "Vagas"), "cargo/" + job.get("cargo", "")), (nice_title(job["title"]), "vaga/" + job["slug"])])]
     if indexed and not expirada:
@@ -642,7 +648,7 @@ def build_job(job, jobs):
             ld[-1]["jobLocationType"] = "TELECOMMUTE"
     write(
         f"vaga/{job['slug']}/index.html",
-        layout("vaga/" + job["slug"], f'Vaga: {nice_title(job["title"])} na {job.get("company", "")}', (blurb or f'Vaga de {nice_title(job["title"])} em {job.get("company", "")}. {job.get("place", "")}. Link direto para o anúncio original.')[:155], body, ld, noindex=not indexed),
+        layout("vaga/" + job["slug"], f'Vaga: {nice_title(job["title"])} na {job.get("company", "")}', (blurb or f'Vaga de {nice_title(job["title"])} em {job.get("company", "")}. {job.get("place", "")}. Link direto para o anúncio original.')[:155], body, ld, noindex=not indexed, main_class="split"),
     )
 
 
@@ -672,6 +678,7 @@ def build_guia(g, guias):
         cargos_block = (f'<section class="box"><h2>Vagas abertas nessa área</h2><ul class="plain">{_lis}</ul>'
                         f'<p class="more"><a href="{page_link("vagas")}">Todas as vagas de hoje</a></p></section>')
     body = f"""
+<div class="col-main">
 <p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link('guias')}">Guias</a></p>
 <section class="hero small">
   <h1>{esc(g["h1"])}</h1>
@@ -683,6 +690,8 @@ def build_guia(g, guias):
 {g["body_html"]}
 </section>
 {faq_html}
+</div>
+<div class="col-side">
 {comeco}
 {share_row("guia/" + g["slug"], g["h1"])}
 <section class="box invite">
@@ -695,6 +704,7 @@ def build_guia(g, guias):
   <h2>Outros guias</h2>
   <ul class="plain">{"".join(f'<li><a href="{page_link("guia/" + o["slug"])}">{esc(o["h1"])}</a></li>' for o in others)}</ul>
 </section>
+</div>
 """
     ld = [
         breadcrumb([("Início", ""), ("Guias", "guias"), (g["h1"], "guia/" + g["slug"])]),
@@ -724,7 +734,7 @@ def build_guia(g, guias):
         )
     write(
         f"guia/{g['slug']}/index.html",
-        layout("guia/" + g["slug"], g["title"], g["desc"], body, ld),
+        layout("guia/" + g["slug"], g["title"], g["desc"], body, ld, main_class="split"),
     )
 
 
@@ -786,6 +796,7 @@ def build_noticia(n, todas=None):
     post_btn = (f'<a class="btn-2" href="{n["channel_url"]}" target="_blank" rel="noopener" data-goatcounter-click="post-canal">Ver o post no canal</a>'
                 if n.get("channel_url") else "")
     body = f"""
+<div class="col-main">
 <p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link("noticias")}">Notícias</a></p>
 <section class="hero small">
   <h1>{esc(n["title"])}</h1>
@@ -796,14 +807,18 @@ def build_noticia(n, todas=None):
 <p class="note">Fonte: <a href="{n["url"]}" rel="nofollow noopener" target="_blank">{esc(n.get("source", ""))}</a>{(" · publicada em " + esc(n.get("date_br", ""))) if n.get("date_br") else ""}</p>
 <div class="noticia-acoes">{post_btn}<a class="btn-2" href="{NEWS_CH}" target="_blank" rel="noopener" data-goatcounter-click="canal-noticias">Seguir o canal de notícias</a></div>
 </section>
+</div>
+</div>
+<div class="col-side">
 {share_row("noticia/" + n["slug"], n["title"])}
 {leia_mais}
 {invite_block()}
+</div>
 """
     write(
         f"noticia/{n['slug']}/index.html",
         layout("noticia/" + n["slug"], n["title"], n.get("summary", "")[:155], body, None,
-               og_type="article", published=(n.get("date", "") + "T09:00:00-03:00") if n.get("date") else ""),
+               og_type="article", published=(n.get("date", "") + "T09:00:00-03:00") if n.get("date") else "", main_class="split"),
     )
 
 
