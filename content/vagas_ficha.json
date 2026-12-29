@@ -178,5 +178,63 @@
   "nivel": "Pleno",
   "contrato": "CLT",
   "prazo": "14/02/2027"
- }
+ },
+ "4793": {
+  "contrato": "CLT",
+  "prazo": "01/02/2027"
+ },
+ "4795": {
+  "nivel": "Especialista"
+ },
+ "4796": {
+  "contrato": "CLT",
+  "afirmativa": "Afirmativa para pessoas negras (pretas e pardas)"
+ },
+ "4797": {
+  "nivel": "Especialista (7+ anos)"
+ },
+ "4798": {},
+ "4799": {
+  "nivel": "Pleno"
+ },
+ "4800": {
+  "nivel": "Especialista"
+ },
+ "4801": {
+  "nivel": "Pleno",
+  "afirmativa": "Pessoas com deficiência são bem-vindas"
+ },
+ "4802": {
+  "nivel": "Especialista"
+ },
+ "4803": {
+  "nivel": "Sênior"
+ },
+ "4804": {
+  "nivel": "Especialista"
+ },
+ "4805": {
+  "nivel": "Júnior"
+ },
+ "4806": {
+  "nivel": "Sênior"
+ },
+ "4807": {
+  "contrato": "PJ",
+  "prazo": "27/02/2027"
+ },
+ "4809": {
+  "nivel": "Pleno",
+  "contrato": "PJ",
+  "prazo": "27/02/2027"
+ },
+ "4810": {
+  "nivel": "Pleno",
+  "contrato": "CLT",
+  "prazo": "25/03/2027"
+ },
+ "4811": {
+  "nivel": "Especialista"
+ },
+ "4812": {}
 }
