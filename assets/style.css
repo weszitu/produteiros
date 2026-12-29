@@ -97,3 +97,6 @@ dl.facts{display:grid;margin:0 0 18px}
 .tabela th,.tabela td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 .tabela th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .tabela td strong{color:#fff}
+
+/* tabela em guia/notícia: no celular, rola na horizontal em vez de espremer o texto */
+@media(max-width:560px){.article .tbl table{min-width:520px}}
