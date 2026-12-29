@@ -244,6 +244,7 @@ def load_guias():
         g["cargos"] = m.get("cargos", [])
         g["published"] = m.get("published", "")
         g["updated"] = m.get("updated", "") or g["published"]
+        g["principal"] = bool(m.get("principal"))
         guias.append(g)
     return guias
 
@@ -546,7 +547,16 @@ def build_cargo(cargo, jobs):
 
 
 def build_job(job, jobs):
+    from datetime import timedelta
     cargo = CARGO_BY_SLUG.get(job.get("cargo", ""), {})
+    try:
+        _post = datetime.fromisoformat((job.get("posted_at") or "").replace("Z", "+00:00"))
+    except Exception:
+        _post = NOW
+    expira = (_post + timedelta(days=45)).strftime("%Y-%m-%d")
+    expirada = expira < NOW.strftime("%Y-%m-%d")
+    aviso_exp = ('<p class="note"><strong>Esta vaga pode ter encerrado.</strong> O anúncio foi publicado em '
+                 + data_br(job.get("posted_at", "")) + ' e já passou do prazo usual de 45 dias. Confira no site da empresa antes de se candidatar; as vagas parecidas estão no fim da página.</p>') if expirada else ""
     _g = [g for g in GUIAS if job.get("cargo", "") in (g.get("cargos") or [])]
     guias_area = ""
     if _g:
@@ -576,6 +586,7 @@ def build_job(job, jobs):
   <p class="lead">{esc(job.get("company", ""))}{" · " + esc(job.get("place", "")) if job.get("place") else ""}</p>
 </section>
 <section class="box">
+  {aviso_exp}
   <dl class="facts">{facts_html}</dl>
   <p><a class="btn" href="{job["url"]}" rel="nofollow noopener" target="_blank">Ver a vaga na empresa</a></p>
   <p class="note">Fonte: <a href="{job.get("url", "")}" rel="nofollow noopener" target="_blank">anúncio original em {esc(job.get("company", ""))}</a>. A candidatura acontece no site da empresa, e a vaga fica no ar enquanto o anúncio estiver publicado.</p>
@@ -590,7 +601,7 @@ def build_job(job, jobs):
 {invite_block()}
 """
     ld = [breadcrumb([("Início", ""), (cargo.get("name", "Vagas"), "cargo/" + job.get("cargo", "")), (nice_title(job["title"]), "vaga/" + job["slug"])])]
-    if indexed:
+    if indexed and not expirada:
         ld.append(
             {
                 "@context": "https://schema.org",
@@ -605,6 +616,7 @@ def build_job(job, jobs):
                     "address": {"@type": "PostalAddress", "addressCountry": "BR", "addressLocality": job.get("place", "").split("·")[-1].strip()},
                 },
                 "url": canonical("vaga/" + job["slug"]),
+                "validThrough": expira,
                 "directApply": False,
             }
         )
@@ -626,6 +638,12 @@ def build_guia(g, guias):
             + "</dl></section>"
         )
     invite = g["invite_html"] or ""
+    principal = next((x for x in guias if x.get("principal")), None)
+    comeco = ""
+    if principal and principal["slug"] != g["slug"]:
+        comeco = (f'<section class="box"><h2>Comece por aqui</h2>'
+                  f'<p>Se você está chegando agora em produto, leia primeiro o guia do papel:</p>'
+                  f'<p class="more"><a href="{page_link("guia/" + principal["slug"])}">{esc(principal["h1"])}</a></p></section>')
     _cargos = [c for c in CFG["cargos"] if c["slug"] in (g.get("cargos") or [])]
     cargos_block = ""
     if _cargos:
@@ -647,6 +665,7 @@ def build_guia(g, guias):
 {g["body_html"]}
 </section>
 {faq_html}
+{comeco}
 {share_row("guia/" + g["slug"], g["h1"])}
 <section class="box invite">
   <h2>Para continuar</h2>
@@ -902,6 +921,72 @@ def build_comecando(jobs, guias):
     return len(jr)
 
 
+PUBLICAR_CREATOR = False
+
+
+def build_creator():
+    if not PUBLICAR_CREATOR:
+        return
+    body = f"""
+<p class="crumb"><a href="{page_link()}">Início</a> / Wesley Santos</p>
+<section class="hero small">
+  <h1>Wesley Santos</h1>
+  <div class="bar"></div>
+  <p class="lead">Lead Product Manager no Nubank. Criador do Produteiros de Plantão.</p>
+</section>
+<section class="box article">
+<h2>Quem sou</h2>
+<p>Engenheiro de computação de formação, product manager por escolha. São 14 anos de estrada entre consultoria, startups e produto digital. Hoje trabalho com produto técnico: IA, plataforma, dados e experiência do cliente. É o tipo de produto em que a decisão boa depende de entender ao mesmo tempo o que a tecnologia permite e o que faz sentido para quem usa.</p>
+
+<h2>O que eu faço no dia a dia</h2>
+<p>Trabalho com times técnicos em produtos que usam IA e modelos de linguagem para resolver problema de gente de verdade. Meu chão é a descoberta: entender o problema antes de discutir solução. O resto é costurar o que o negócio quer, o que a engenharia consegue entregar e o que o cliente aguenta de mudança.</p>
+<p>Venho de CX e de dados, então gosto de decisão com número na mesa, não com opinião mais alta na sala.</p>
+
+<h2>De onde vim</h2>
+<ul class="plain">
+  <li><strong>Nubank</strong> — desde 2022, de Technical Product Manager a Lead Product Manager, em produto técnico e de plataforma.</li>
+  <li><strong>iFood</strong> — produto digital de experiência do cliente, de 2020 a 2022.</li>
+  <li><strong>Antes disso</strong> — consultoria, startups e iniciativas de negócio novo, sempre em transformação digital.</li>
+</ul>
+
+<h2>A comunidade</h2>
+<p>Criei o Produteiros de Plantão em 2021 por um motivo simples: a comunidade me ajudou muito quando eu estava começando, e eu queria devolver do mesmo jeito. Hoje é grupo no Telegram, canal de vagas, canal de notícias e este site. A ideia segue a mesma: um espaço aberto para quem trabalha com produto trocar, perguntar e achar oportunidade.</p>
+<p>Da comunidade, pra comunidade.</p>
+
+<h2>O que você encontra aqui</h2>
+<ul class="plain">
+  <li><strong>Vagas</strong> — conferidas no anúncio original, com link direto para a empresa. Sem vaga fantasma.</li>
+  <li><strong>Guias de carreira</strong> — o que cada papel faz, quanto paga e como entrar na área, com fonte em cada número.</li>
+  <li><strong>Notícias de produto</strong> — resumo próprio, com data e link para a matéria.</li>
+</ul>
+
+<h2>Onde me achar</h2>
+<ul class="plain">
+  <li><a href="https://www.linkedin.com/in/weszitu" rel="nofollow noopener" target="_blank">LinkedIn</a></li>
+  <li><a href="{GROUP}" target="_blank" rel="noopener" data-goatcounter-click="grupo">Grupo no Telegram</a></li>
+  <li><a href="{JOBS_CH}" target="_blank" rel="noopener" data-goatcounter-click="canal-vagas">Canal de vagas</a></li>
+  <li><a href="{NEWS_CH}" target="_blank" rel="noopener" data-goatcounter-click="canal-noticias">Canal de notícias</a></li>
+</ul>
+</section>
+{fontes_block([("Perfil público no LinkedIn (consultado em 28/12/2026)", "https://www.linkedin.com/in/weszitu")], "Trajetória e formação vêm do perfil público. Números de salário e de mercado ficam nos guias, cada um com a fonte.")}
+{share_row("wesley", "Wesley Santos, criador do Produteiros de Plantão")}
+{invite_block()}
+"""
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Wesley Santos",
+        "jobTitle": "Lead Product Manager",
+        "worksFor": {"@type": "Organization", "name": "Nubank"},
+        "url": canonical("wesley"),
+        "sameAs": ["https://www.linkedin.com/in/weszitu", GROUP],
+    }
+    write(
+        "wesley/index.html",
+        layout("wesley", "Wesley Santos: quem faz o Produteiros de Plantão", "Wesley Santos, Lead Product Manager no Nubank e criador do Produteiros de Plantão: trajetória, o que faz no dia a dia e o que tem no site.", body, ld, noindex=True),
+    )
+
+
 def build_semana(jobs, guias):
     from datetime import timedelta
     corte = (NOW - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -973,6 +1058,7 @@ def main():
             j["blurb"] = b
         j["place"] = (j.get("place") or "").replace("\n🔗", "").replace("🔗", "").strip().replace("Brazil", "Brasil")
     guias = load_guias()
+    guias.sort(key=lambda g: (0 if g.get("principal") else 1, g.get("published", ""), g["slug"]))
     GUIAS = guias
     noticias = []
     npath = ROOT / "content" / "noticias.json"
@@ -1001,6 +1087,7 @@ def main():
     build_vagas(jobs)
     n_semana = build_semana(jobs, guias)
     n_jr = build_comecando(jobs, guias)
+    build_creator()
     for c in CFG["cargos"]:
         build_cargo(c, jobs)
     for j in jobs:

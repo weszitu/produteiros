@@ -28,5 +28,13 @@
     ],
     "published": "2026-12-28",
     "updated": "2026-12-28"
+  },
+  "o-que-e-product-manager": {
+    "cargos": [
+      "produto"
+    ],
+    "published": "2026-12-28",
+    "updated": "2026-12-28",
+    "principal": true
   }
 }
