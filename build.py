@@ -331,6 +331,7 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active="", og_ty
       <a href="{GROUP}" data-goatcounter-click="grupo-rodape">Grupo no Telegram</a>
       <a href="{JOBS_CH}" data-goatcounter-click="canal-vagas">Canal de vagas</a>
       <a href="{NEWS_CH}" data-goatcounter-click="canal-noticias">Canal de notícias</a>
+      <a href="{page_link('weszitu')}" data-goatcounter-click="quem-faz">Quem faz</a>
     </p>
     <p class="foot-note">{esc(SITE)} · vagas e guias de carreira em produto. Atualizado em {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year}.</p>
   </div>
@@ -1042,7 +1043,7 @@ def build_creator():
 </ul>
 </section>
 {fontes_block([("Perfil no LinkedIn (consultado em 28/12/2026)", "https://www.linkedin.com/in/weszitu")], "Trajetória, formação, certificações, ferramentas e números vêm do perfil no LinkedIn, consultado em 28/12/2026. Números de salário e de mercado ficam nos guias e na página de salários, cada um com a fonte.")}
-{share_row("wesley", "Wesley Santos, criador do Produteiros de Plantão")}
+{share_row("weszitu", "Wesley Santos, criador do Produteiros de Plantão")}
 {invite_block()}
 """
     ld = {
@@ -1052,14 +1053,29 @@ def build_creator():
         "jobTitle": "Lead Product Manager, AI Services Platform",
         "worksFor": {"@type": "Organization", "name": "Nubank"},
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "FIAP"},
-        "url": canonical("wesley"),
+        "url": canonical("weszitu"),
         "sameAs": ["https://www.linkedin.com/in/weszitu", "https://www.instagram.com/weszitu", "https://t.me/weszitu", GROUP],
     }
     write(
-        "wesley/index.html",
-        layout("wesley", "Wesley Santos: quem faz o Produteiros de Plantão", "Wesley Santos, Lead Product Manager no Nubank e criador do Produteiros de Plantão: trajetória, formação, certificações, temas, ferramentas e contato.", body, ld),
+        "weszitu/index.html",
+        layout("weszitu", "Wesley Santos: quem faz o Produteiros de Plantão", "Wesley Santos, Lead Product Manager no Nubank e criador do Produteiros de Plantão: trajetória, formação, certificações, temas, ferramentas e contato.", body, ld),
     )
 
+
+    # redirect da URL antiga /wesley/ para a nova /weszitu/
+    _dest = canonical("weszitu")
+    write(
+        "wesley/index.html",
+        '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
+        '<title>Wesley Santos</title>'
+        f'<link rel="canonical" href="{_dest}">'
+        '<meta name="robots" content="noindex,follow">'
+        f'<meta http-equiv="refresh" content="0; url={_dest}">'
+        f'<script>location.replace("{_dest}")</script>'
+        '</head><body>'
+        f'<p>Esta pagina mudou de endereco. <a href="{_dest}">Ir para a pagina do Wesley Santos</a>.</p>'
+        '</body></html>',
+    )
 
 MODOS = {
     "remoto": ("Vagas remotas de produto e tecnologia hoje", "Vagas de produto, design, agile e dados para trabalho remoto, com link direto para o anúncio na empresa."),
@@ -1198,7 +1214,7 @@ def build_semana(jobs, guias):
 
 def build_sitemap(guias, jobs, noticias):
     today = NOW.strftime("%Y-%m-%d")
-    urls = [("", "1.0", "daily", today), ("salarios", "0.9", "weekly", today), ("vagas/remoto", "0.8", "daily", today), ("vagas/presencial", "0.8", "daily", today), ("vagas/hibrido", "0.8", "daily", today), ("semana", "0.9", "weekly", today), ("comecando", "0.9", "weekly", today), ("guias", "0.8", "weekly", today), ("noticias", "0.7", "daily", today), ("sobre", "0.3", "monthly", today), ("wesley", "0.6", "monthly", today)]
+    urls = [("", "1.0", "daily", today), ("salarios", "0.9", "weekly", today), ("vagas/remoto", "0.8", "daily", today), ("vagas/presencial", "0.8", "daily", today), ("vagas/hibrido", "0.8", "daily", today), ("semana", "0.9", "weekly", today), ("comecando", "0.9", "weekly", today), ("guias", "0.8", "weekly", today), ("noticias", "0.7", "daily", today), ("sobre", "0.3", "monthly", today), ("weszitu", "0.6", "monthly", today)]
     urls += [(f"guia/{g['slug']}", "0.9", "monthly", (g.get("updated") or g.get("published") or today)) for g in guias]
     urls += [(f"cargo/{c['slug']}", "0.7", "daily", today) for c in CFG["cargos"]]
     urls += [(f"noticia/{n['slug']}", "0.6", "monthly", n.get("date", today)[:10]) for n in noticias]
