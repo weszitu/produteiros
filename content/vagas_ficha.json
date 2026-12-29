@@ -260,7 +260,9 @@
  "4811": {
   "nivel": "Especialista"
  },
- "4812": {},
+ "4812": {
+  "nivel": "Júnior/Pleno"
+ },
  "4813": {},
  "4815": {
   "nivel": "Coordenação",
