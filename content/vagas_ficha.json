@@ -236,5 +236,69 @@
  "4811": {
   "nivel": "Especialista"
  },
- "4812": {}
+ "4812": {},
+ "4813": {},
+ "4815": {
+  "nivel": "Coordenação",
+  "contrato": "CLT",
+  "prazo": "16/02/2027"
+ },
+ "4816": {
+  "nivel": "Especialista"
+ },
+ "4817": {
+  "nivel": "Sênior",
+  "afirmativa": "Exclusiva para pessoas com deficiência"
+ },
+ "4818": {
+  "nivel": "Pleno"
+ },
+ "4819": {
+  "nivel": "Especialista"
+ },
+ "4820": {
+  "nivel": "Sênior"
+ },
+ "4821": {
+  "nivel": "Especialista"
+ },
+ "4822": {
+  "nivel": "Sênior",
+  "contrato": "CLT",
+  "prazo": "05/01/2027"
+ },
+ "4823": {
+  "nivel": "Especialista"
+ },
+ "4824": {},
+ "4825": {},
+ "4826": {
+  "contrato": "CLT",
+  "prazo": "27/02/2027"
+ },
+ "4827": {
+  "contrato": "CLT",
+  "prazo": "27/02/2027"
+ },
+ "4828": {
+  "nivel": "Sênior",
+  "contrato": "PJ",
+  "prazo": "19/02/2027"
+ },
+ "4829": {
+  "nivel": "Sênior",
+  "contrato": "PJ",
+  "prazo": "27/02/2027"
+ },
+ "4830": {
+  "nivel": "Especialista"
+ },
+ "4831": {
+  "contrato": "CLT"
+ },
+ "4832": {
+  "nivel": "Sênior",
+  "contrato": "PJ",
+  "prazo": "28/02/2027"
+ }
 }
