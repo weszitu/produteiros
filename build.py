@@ -24,6 +24,7 @@ TAGLINE = CFG["tagline"]
 GROUP = CFG["telegram_group"]
 JOBS_CH = CFG["telegram_jobs"]
 NEWS_CH = CFG["telegram_news"]
+INSTAGRAM = CFG.get("instagram", "")
 TZ = timezone(timedelta(hours=-3))
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 NOW = datetime.now(TZ)
@@ -332,6 +333,7 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active="", og_ty
       <a href="{GROUP}" data-goatcounter-click="grupo-rodape">Grupo no Telegram</a>
       <a href="{JOBS_CH}" data-goatcounter-click="canal-vagas">Canal de vagas</a>
       <a href="{NEWS_CH}" data-goatcounter-click="canal-noticias">Canal de notícias</a>
+      <a href="{INSTAGRAM}" target="_blank" rel="noopener" data-goatcounter-click="instagram">Instagram</a>
       <a href="{page_link('weszitu')}" data-goatcounter-click="quem-faz">Quem faz</a>
     </p>
     <p class="foot-note">{esc(SITE)} · vagas e guias de carreira em produto. Atualizado em {NOW.day:02d} {MESES[NOW.month - 1]} {NOW.year}.</p>
@@ -370,7 +372,7 @@ def invite_block():
   <img class="mascot" src="{asset_link('assets/brand/produtezinho.webp')}" alt="" width="68" height="68" decoding="async">
   <div class="invite-body">
     <h2>Para continuar</h2>
-    <p>O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.</p>
+    <p>O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas, e o dia a dia também aparece no <a href="{INSTAGRAM}" target="_blank" rel="noopener" data-goatcounter-click="instagram">Instagram</a>.</p>
     <p><a class="btn" href="{GROUP}" data-goatcounter-click="grupo-convite">Entrar no grupo</a></p>
   </div>
 </section>"""
@@ -486,7 +488,7 @@ def build_home(jobs, guias, noticias):
             "@type": "Organization",
             "name": SITE,
             "url": canonical(""),
-            "sameAs": [GROUP, JOBS_CH, NEWS_CH],
+            "sameAs": [GROUP, JOBS_CH, NEWS_CH, INSTAGRAM],
         },
     ]
     write(
@@ -837,6 +839,7 @@ def build_sobre():
 <p>A lista de vagas é gerada automaticamente a partir do canal, várias vezes por dia. Guias entram quando ficam prontos. Não existe cobrança, assinatura ou anúncio: o site roda em hospedagem gratuita e o código é público.</p>
 <h2>Onde fica a comunidade</h2>
 <p>O grupo no Telegram é a comunidade. O site é a porta de entrada de quem ainda não está lá.</p>
+<p>O dia a dia também sai no Instagram: <a href="{INSTAGRAM}" target="_blank" rel="noopener" data-goatcounter-click="instagram">@produteirosdeplantao</a>.</p>
 <p><a class="btn" href="{GROUP}" data-goatcounter-click="grupo">Entrar no grupo</a></p>
 </section>
 {fontes_block([("Canal de vagas da comunidade", JOBS_CH), ("Canal de notícias", NEWS_CH), ("Guias de carreira do site", canonical("guias"))])}
