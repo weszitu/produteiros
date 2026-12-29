@@ -941,13 +941,45 @@ def build_creator():
   <p class="lead">Lead PM no Nubank de dia, produteiro de plantão sempre.</p>
 </section>
 <section class="box article">
-<p>E aí! Sou engenheiro de computação de formação e PM por escolha (e teimosia). Tenho mais de 10 anos de estrada entre consultoria, startup e produto digital. Passei pelo iFood (2020 a 2022) e tô no Nubank desde 2022, mexendo com IA, plataforma, dados e experiência do cliente.</p>
+<p>E aí! Sou engenheiro de computação de formação e PM por escolha (e teimosia). Tenho mais de 10 anos de estrada entre consultoria, startup e produto digital — 14 anos e 4 meses de carreira, se você contar desde o primeiro crachá.</p>
+
+<p>Passei pelo iFood entre 2020 e 2022, cuidando de produto digital de experiência do cliente, e tô no Nubank desde 2022. Lá virei Technical Product Manager, depois Senior Technical Product Manager e hoje sou Lead Technical Product Manager, mexendo com IA, plataforma, dados e experiência do cliente.</p>
 
 <p>Meu rolê favorito é a descoberta: entender o problema antes de sair discutindo solução. E como venho de CX e dados, prefiro número na mesa a opinião gritada na sala.</p>
 
 <p>O Produteiros nasceu em 2021 porque comunidade me ajudou muito no começo, e eu quis devolver. Hoje é grupo, canal de vagas, canal de notícias e este site. Chega mais, pergunta, compartilha, acha sua vaga.</p>
 
 <p><strong>Da comunidade, pra comunidade.</strong></p>
+
+<h2>Trajetória</h2>
+<ul class="plain">
+  <li><strong>Nubank</strong> — desde 2022. Technical Product Manager, depois Senior Technical Product Manager e hoje Lead Technical Product Manager, em produto técnico e de plataforma.</li>
+  <li><strong>iFood</strong> — 2020 a 2022, produto digital de experiência do cliente.</li>
+  <li><strong>Produteiros de Plantão</strong> — desde abril de 2021, criador e curador da comunidade.</li>
+  <li><strong>Antes disso</strong> — consultoria, startups e negócios novos, em transformação digital e melhoria contínua.</li>
+</ul>
+
+<h2>O que eu faço hoje</h2>
+<p>Produto técnico com IA e plataforma: times que constroem soluções em cima de modelos de linguagem, infraestrutura e dados. O trabalho é decidir o que vale a pena construir, traduzir isso para a engenharia e garantir que a entrega resolva o problema de quem usa — sem prometer o que a tecnologia não entrega.</p>
+
+<h2>Temas que eu persigo</h2>
+<ul class="plain">
+  <li><strong>IA e LLM em produto</strong> — do caso de uso ao custo por resposta.</li>
+  <li><strong>Plataforma</strong> — produto que outros times usam para construir.</li>
+  <li><strong>Dados</strong> — decisão com número, não com opinião.</li>
+  <li><strong>CX</strong> — experiência do cliente como ponto de partida, não como acabamento.</li>
+  <li><strong>Descoberta</strong> — entender o problema antes da solução.</li>
+</ul>
+
+<h2>Com o que eu trabalho</h2>
+<p>SQL, BigQuery, Looker, Tableau, Amplitude, Google Analytics e Google Tag Manager. Ferramenta é meio; o que importa é a pergunta que você faz para o dado.</p>
+
+<h2>Números</h2>
+<ul class="plain">
+  <li><strong>14 anos e 4 meses</strong> de carreira, somando consultoria, startups e produto.</li>
+  <li><strong>Desde abril de 2021</strong> à frente do Produteiros de Plantão.</li>
+  <li><strong>4 mil seguidores</strong> no LinkedIn.</li>
+</ul>
 
 <h2>O que tem aqui no site</h2>
 <ul class="plain">
@@ -959,13 +991,15 @@ def build_creator():
 
 <h2>Onde me achar</h2>
 <ul class="plain">
-  <li><a href="https://www.linkedin.com/in/weszitu" rel="nofollow noopener" target="_blank">LinkedIn</a></li>
-  <li><a href="{GROUP}" target="_blank" rel="noopener" data-goatcounter-click="grupo">Grupo no Telegram</a></li>
+  <li><a href="https://www.linkedin.com/in/weszitu" rel="nofollow noopener" target="_blank">LinkedIn — /in/weszitu</a></li>
+  <li><a href="https://www.instagram.com/weszitu" rel="nofollow noopener" target="_blank">Instagram — @weszitu</a></li>
+  <li><a href="https://t.me/weszitu" rel="nofollow noopener" target="_blank">Telegram — @weszitu</a></li>
+  <li><a href="{GROUP}" target="_blank" rel="noopener" data-goatcounter-click="grupo">Grupo Produteiros de Plantão</a></li>
   <li><a href="{JOBS_CH}" target="_blank" rel="noopener" data-goatcounter-click="canal-vagas">Canal de vagas</a></li>
   <li><a href="{NEWS_CH}" target="_blank" rel="noopener" data-goatcounter-click="canal-noticias">Canal de notícias</a></li>
 </ul>
 </section>
-{fontes_block([("Perfil público no LinkedIn (consultado em 28/12/2026)", "https://www.linkedin.com/in/weszitu")], "Trajetória e formação vêm do perfil público. Números de salário e de mercado ficam nos guias e na página de salários, cada um com a fonte.")}
+{fontes_block([("Perfil público no LinkedIn (consultado em 28/12/2026)", "https://www.linkedin.com/in/weszitu")], "Trajetória, ferramentas e números vêm do perfil público. Números de salário e de mercado ficam nos guias e na página de salários, cada um com a fonte.")}
 {share_row("wesley", "Wesley Santos, criador do Produteiros de Plantão")}
 {invite_block()}
 """
@@ -973,14 +1007,14 @@ def build_creator():
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Wesley Santos",
-        "jobTitle": "Lead Product Manager",
+        "jobTitle": "Lead Technical Product Manager",
         "worksFor": {"@type": "Organization", "name": "Nubank"},
         "url": canonical("wesley"),
-        "sameAs": ["https://www.linkedin.com/in/weszitu", GROUP],
+        "sameAs": ["https://www.linkedin.com/in/weszitu", "https://www.instagram.com/weszitu", "https://t.me/weszitu", GROUP],
     }
     write(
         "wesley/index.html",
-        layout("wesley", "Wesley Santos: quem faz o Produteiros de Plantão", "Wesley Santos, Lead Product Manager no Nubank e criador do Produteiros de Plantão: trajetória, o que faz no dia a dia e o que tem no site.", body, ld, noindex=True),
+        layout("wesley", "Wesley Santos: quem faz o Produteiros de Plantão", "Wesley Santos, Lead Technical Product Manager no Nubank e criador do Produteiros de Plantão: trajetória, temas, ferramentas e contato.", body, ld, noindex=True),
     )
 
 
