@@ -266,7 +266,6 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active="", og_ty
                 + "</script>\n"
             )
     nav_items = [
-        ("Site", "", "site"),
         ("Vagas", "vagas", "vagas"),
         ("Guias", "guias", "guias"),
         ("Começando", "comecando", "comecando"),
