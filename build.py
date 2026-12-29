@@ -450,6 +450,11 @@ def build_home(jobs, guias, noticias):
   <p class="more"><a href="{page_link('vagas')}">Ver a lista completa ({len(jobs)} vagas)</a> · <a href="{page_link('semana')}">Vagas da semana</a></p>
 </section>
 <section class="box">
+  <h2>Salários em produto</h2>
+  <p>Quanto ganha Product Manager, Product Owner e outros cargos, com a fonte e a data de cada número.</p>
+  <p class="more"><a href="{page_link('salarios')}">Salários em produto</a></p>
+</section>
+<section class="box">
   <h2>Começando em produto</h2>
   <p>Quer entrar na área? Veja o que cada papel faz, os guias de entrada e as vagas júnior e de estágio.</p>
   <p class="more"><a href="{page_link('comecando')}">Começando em produto</a></p>
@@ -721,6 +726,7 @@ def build_guias_index(guias):
   <h1>Guias de carreira em produto</h1>
   <div class="bar"></div>
   <p class="lead">O que cada papel faz na prática, quanto paga e como entrar na área. Um guia novo por semana.</p>
+  <p class="more"><a href="{page_link('salarios')}">Ver todos os salários com fonte</a></p>
 </section>
 <section class="box"><ul class="jobs">{items}</ul></section>
 {invite_block()}
@@ -932,32 +938,23 @@ def build_creator():
 <section class="hero small">
   <h1>Wesley Santos</h1>
   <div class="bar"></div>
-  <p class="lead">Lead Product Manager no Nubank. Criador do Produteiros de Plantão.</p>
+  <p class="lead">Lead PM no Nubank de dia, produteiro de plantão sempre.</p>
 </section>
 <section class="box article">
-<h2>Quem sou</h2>
-<p>Engenheiro de computação de formação, product manager por escolha. São 14 anos de estrada entre consultoria, startups e produto digital. Hoje trabalho com produto técnico: IA, plataforma, dados e experiência do cliente. É o tipo de produto em que a decisão boa depende de entender ao mesmo tempo o que a tecnologia permite e o que faz sentido para quem usa.</p>
+<p>E aí! Sou engenheiro de computação de formação e PM por escolha (e teimosia). Tenho mais de 10 anos de estrada entre consultoria, startup e produto digital. Passei pelo iFood (2020 a 2022) e tô no Nubank desde 2022, mexendo com IA, plataforma, dados e experiência do cliente.</p>
 
-<h2>O que eu faço no dia a dia</h2>
-<p>Trabalho com times técnicos em produtos que usam IA e modelos de linguagem para resolver problema de gente de verdade. Meu chão é a descoberta: entender o problema antes de discutir solução. O resto é costurar o que o negócio quer, o que a engenharia consegue entregar e o que o cliente aguenta de mudança.</p>
-<p>Venho de CX e de dados, então gosto de decisão com número na mesa, não com opinião mais alta na sala.</p>
+<p>Meu rolê favorito é a descoberta: entender o problema antes de sair discutindo solução. E como venho de CX e dados, prefiro número na mesa a opinião gritada na sala.</p>
 
-<h2>De onde vim</h2>
-<ul class="plain">
-  <li><strong>Nubank</strong> — desde 2022, de Technical Product Manager a Lead Product Manager, em produto técnico e de plataforma.</li>
-  <li><strong>iFood</strong> — produto digital de experiência do cliente, de 2020 a 2022.</li>
-  <li><strong>Antes disso</strong> — consultoria, startups e iniciativas de negócio novo, sempre em transformação digital.</li>
-</ul>
+<p>O Produteiros nasceu em 2021 porque comunidade me ajudou muito no começo, e eu quis devolver. Hoje é grupo, canal de vagas, canal de notícias e este site. Chega mais, pergunta, compartilha, acha sua vaga.</p>
 
-<h2>A comunidade</h2>
-<p>Criei o Produteiros de Plantão em 2021 por um motivo simples: a comunidade me ajudou muito quando eu estava começando, e eu queria devolver do mesmo jeito. Hoje é grupo no Telegram, canal de vagas, canal de notícias e este site. A ideia segue a mesma: um espaço aberto para quem trabalha com produto trocar, perguntar e achar oportunidade.</p>
-<p>Da comunidade, pra comunidade.</p>
+<p><strong>Da comunidade, pra comunidade.</strong></p>
 
-<h2>O que você encontra aqui</h2>
+<h2>O que tem aqui no site</h2>
 <ul class="plain">
   <li><strong>Vagas</strong> — conferidas no anúncio original, com link direto para a empresa. Sem vaga fantasma.</li>
   <li><strong>Guias de carreira</strong> — o que cada papel faz, quanto paga e como entrar na área, com fonte em cada número.</li>
   <li><strong>Notícias de produto</strong> — resumo próprio, com data e link para a matéria.</li>
+  <li><strong>Salários</strong> — quanto ganha cada cargo, com a fonte e a data de cada número.</li>
 </ul>
 
 <h2>Onde me achar</h2>
@@ -968,7 +965,7 @@ def build_creator():
   <li><a href="{NEWS_CH}" target="_blank" rel="noopener" data-goatcounter-click="canal-noticias">Canal de notícias</a></li>
 </ul>
 </section>
-{fontes_block([("Perfil público no LinkedIn (consultado em 28/12/2026)", "https://www.linkedin.com/in/weszitu")], "Trajetória e formação vêm do perfil público. Números de salário e de mercado ficam nos guias, cada um com a fonte.")}
+{fontes_block([("Perfil público no LinkedIn (consultado em 28/12/2026)", "https://www.linkedin.com/in/weszitu")], "Trajetória e formação vêm do perfil público. Números de salário e de mercado ficam nos guias e na página de salários, cada um com a fonte.")}
 {share_row("wesley", "Wesley Santos, criador do Produteiros de Plantão")}
 {invite_block()}
 """
@@ -984,6 +981,102 @@ def build_creator():
     write(
         "wesley/index.html",
         layout("wesley", "Wesley Santos: quem faz o Produteiros de Plantão", "Wesley Santos, Lead Product Manager no Nubank e criador do Produteiros de Plantão: trajetória, o que faz no dia a dia e o que tem no site.", body, ld, noindex=True),
+    )
+
+
+MODOS = {
+    "remoto": ("Vagas remotas de produto e tecnologia hoje", "Vagas de produto, design, agile e dados para trabalho remoto, com link direto para o anúncio na empresa."),
+    "presencial": ("Vagas presenciais de produto e tecnologia hoje", "Vagas de produto, design, agile e dados presenciais, por cidade, com link direto para o anúncio."),
+    "hibrido": ("Vagas híbridas de produto e tecnologia hoje", "Vagas de produto, design, agile e dados em modelo híbrido, com link direto para o anúncio."),
+}
+
+
+def build_modo_pages(jobs):
+    feitas = 0
+    for modo, (titulo, desc) in MODOS.items():
+        lista = [j for j in jobs if (j.get("mode") or "").lower() == modo]
+        if len(lista) < 5:
+            continue
+        linhas = "".join(
+            f'<li><a class="job" href="{page_link("vaga/" + j["slug"])}">'
+            f'<span class="job-title">{esc(nice_title(j["title"]))}</span>'
+            f'<span class="job-meta">{esc(" · ".join(x for x in [j.get("company",""), j.get("place",""), data_br(j.get("posted_at",""))] if x))}</span></a></li>'
+            for j in lista
+        )
+        body = f"""
+<p class="crumb"><a href="{page_link()}">Início</a> / <a href="{page_link('vagas')}">Vagas</a> / {esc(modo)}</p>
+<section class="hero small">
+  <h1>{esc(titulo)}</h1>
+  <div class="bar"></div>
+  <p class="lead">{esc(desc)} São {len(lista)} vagas hoje.</p>
+</section>
+<section class="box"><ul class="jobs">{linhas}</ul>
+<p class="more"><a href="{page_link('vagas')}">Todas as vagas de hoje</a> · <a href="{page_link('semana')}">Vagas da semana</a></p></section>
+{fontes_block([("Canal de vagas da comunidade (origem das vagas)", JOBS_CH)], "Cada vaga tem o link do anúncio original na página dela.")}
+{share_row("vagas/" + modo, titulo)}
+{invite_block()}
+"""
+        write(
+            f"vagas/{modo}/index.html",
+            layout("vagas/" + modo, f"{titulo} ({len(lista)})", desc, body,
+                   breadcrumb([("Início", ""), ("Vagas", "vagas"), (modo, "vagas/" + modo)]), active="vagas"),
+        )
+        feitas += 1
+    return feitas
+
+
+SALARIOS = [
+    ("Product Manager (geral)", "R$ 17.885", "mediana, 371 salários informados", "https://salariotransparente.com.br/salarios/product-manager"),
+    ("Product Manager sênior (CLT)", "R$ 18.885", "mediana", "https://salariotransparente.com.br/salarios/product-manager"),
+    ("Product Manager sênior (PJ)", "R$ 13.000", "mediana, 31% abaixo do CLT", "https://salariotransparente.com.br/salarios/product-manager"),
+    ("Product Manager júnior", "R$ 6.422 a R$ 8.901", "25 registros, 2 a 3 anos de experiência", "https://salariotransparente.com.br/salarios/product-manager"),
+    ("Product Owner", "R$ 10.553", "mediana, 130 salários", "https://salariotransparente.com.br/salarios/product-owner"),
+    ("Product Owner sênior (CLT)", "R$ 13.995", "mediana", "https://salariotransparente.com.br/salarios/product-owner"),
+    ("Média oficial de PM (CAGED)", "R$ 11.207", "21.026 vínculos CLT, mediana R$ 7.430", "https://www.salario.com.br/profissao/product-manager-cbo-142315/"),
+    ("Média do Panorama PM3", "R$ 13.011", "pesquisa com mais de 2 mil respostas", "https://panoramas.pm3.com.br/"),
+]
+
+
+def build_salarios(guias):
+    linhas = "".join(
+        f'<tr><td>{esc(c)}</td><td><strong>{esc(v)}</strong></td><td>{esc(n)}</td>'
+        f'<td><a href="{u}" rel="nofollow noopener" target="_blank">fonte</a></td></tr>'
+        for c, v, n, u in SALARIOS
+    )
+    guia_pm = next((g for g in guias if g["slug"] == "salario-product-manager"), None)
+    link_guia = (f'<p class="more"><a href="{page_link("guia/salario-product-manager")}">O guia completo do salário de Product Manager</a></p>'
+                 if guia_pm else "")
+    body = f"""
+<p class="crumb"><a href="{page_link()}">Início</a> / Salários</p>
+<section class="hero small">
+  <h1>Salários em produto</h1>
+  <div class="bar"></div>
+  <p class="lead">Quanto ganha quem trabalha com produto no Brasil, com a fonte de cada número e a data da coleta. Todos os valores são de dezembro de 2026.</p>
+</section>
+<section class="box">
+  <h2>Os números, com fonte</h2>
+  <table class="tabela">
+    <thead><tr><th>Cargo e nível</th><th>Valor por mês</th><th>O que é</th><th>Fonte</th></tr></thead>
+    <tbody>{linhas}</tbody>
+  </table>
+  {link_guia}
+</section>
+<section class="box">
+  <h2>Por que os números divergem tanto</h2>
+  <p>São três bases diferentes. O CAGED é registro oficial de vínculo CLT: entra todo mundo com aquele CBO, inclusive quem tem o título de PM e faz outra coisa, e por isso a mediana fica baixa. O Panorama da PM3 é pesquisa com profissionais de produto, com viés de quem responde. O Salário Transparente é autodeclarado e pesa mais para empresa grande de tecnologia, então é o mais alto dos três.</p>
+  <p>Nenhum deles é o salário certo. Servem para ordem de grandeza e para você chegar numa negociação com faixa, não com número solto.</p>
+</section>
+<section class="box">
+  <h2>O que ainda não tem número aqui</h2>
+  <p>Product Designer, analista de produto e cargos de agile entram nesta página quando eu tiver fonte com data para eles. Preferi deixar de fora a chutar faixa.</p>
+</section>
+{fontes_block([("Salário Transparente, Product Manager (recalculado em 27/12/2026)", "https://salariotransparente.com.br/salarios/product-manager"), ("Salário Transparente, Product Owner (recalculado em 25/12/2026)", "https://salariotransparente.com.br/salarios/product-owner"), ("Portal Salário, dados do CAGED, página de 03/12/2026", "https://www.salario.com.br/profissao/product-manager-cbo-142315/"), ("PM3, Panorama do Mercado de Produto 2026-2027", "https://panoramas.pm3.com.br/")], "Números conferidos em 28/12/2026. Salário muda: confira a data antes de usar.")}
+{share_row("salarios", "Salários em produto no Brasil, com fonte")}
+{invite_block()}
+"""
+    write(
+        "salarios/index.html",
+        layout("salarios", "Salários em produto no Brasil (2026), com fonte", "Quanto ganha Product Manager, Product Owner e outros cargos de produto no Brasil em 2026, com a fonte e a data de cada número.", body, breadcrumb([("Início", ""), ("Salários", "salarios")])),
     )
 
 
@@ -1028,7 +1121,7 @@ def build_semana(jobs, guias):
 
 def build_sitemap(guias, jobs, noticias):
     today = NOW.strftime("%Y-%m-%d")
-    urls = [("", "1.0", "daily", today), ("semana", "0.9", "weekly", today), ("comecando", "0.9", "weekly", today), ("guias", "0.8", "weekly", today), ("noticias", "0.7", "daily", today), ("sobre", "0.3", "monthly", today)]
+    urls = [("", "1.0", "daily", today), ("salarios", "0.9", "weekly", today), ("vagas/remoto", "0.8", "daily", today), ("vagas/presencial", "0.8", "daily", today), ("vagas/hibrido", "0.8", "daily", today), ("semana", "0.9", "weekly", today), ("comecando", "0.9", "weekly", today), ("guias", "0.8", "weekly", today), ("noticias", "0.7", "daily", today), ("sobre", "0.3", "monthly", today)]
     urls += [(f"guia/{g['slug']}", "0.9", "monthly", (g.get("updated") or g.get("published") or today)) for g in guias]
     urls += [(f"cargo/{c['slug']}", "0.7", "daily", today) for c in CFG["cargos"]]
     urls += [(f"noticia/{n['slug']}", "0.6", "monthly", n.get("date", today)[:10]) for n in noticias]
@@ -1087,6 +1180,8 @@ def main():
     build_vagas(jobs)
     n_semana = build_semana(jobs, guias)
     n_jr = build_comecando(jobs, guias)
+    n_modo = build_modo_pages(jobs)
+    build_salarios(guias)
     build_creator()
     for c in CFG["cargos"]:
         build_cargo(c, jobs)
