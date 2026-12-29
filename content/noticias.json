@@ -1,112 +1,122 @@
 [
-  {
-    "slug": "caveo-conta-pj-no-chatgpt-via-mcp",
-    "title": "Sua conta PJ já pode ser consultada dentro do ChatGPT, via MCP",
-    "source": "Startupz",
-    "date": "2026-12-28",
-    "url": "https://www.startupz.com.br/artigo/caveo-abre-saldo-impostos-e-dre-de-profissionais-pj-a-consultas-por-ia-via-protocolo-mcp",
-    "channel_url": "https://t.me/produteirozinho/480",
-    "summary": "A Caveo liberou para beta testers uma integração que deixa o cliente perguntar saldo, guias em aberto e DRE direto no ChatGPT, no Claude, no Gemini ou no Muse, usando o padrão aberto MCP.",
-    "body_md": "A Caveo, fintech de gestão financeira e contábil para profissionais PJ, passou a permitir que clientes conectem a conta PJ a assistentes de inteligência artificial. A função está disponível para uma parte da base, formada por beta testers, e a empresa afirmou que liberaria todos os recursos para toda a base e para novos clientes na semana seguinte, depois dos testes.\n\nA integração funciona com ChatGPT, Claude, Gemini e Muse. Pelo assistente, o profissional consulta dados da empresa e executa tarefas sem abrir outras plataformas: saldo da conta digital PJ, notas fiscais de serviço, guias de DAS, INSS, DARF, ISS e TFE, parcelamentos e documentos contábeis como DRE e balanço.\n\nA conexão usa o Model Context Protocol (MCP), padrão aberto que liga ferramentas de IA a sistemas externos. Em vez de uma integração específica para cada assistente, a empresa expõe os serviços uma vez e diferentes assistentes compatíveis acessam pela mesma estrutura.\n\nA autorização parte do próprio cliente, que pode revogar o acesso quando quiser. Segundo a Caveo, nenhum comando é executado sem consentimento, tanto para emitir nota fiscal quanto para consultar DRE e balanço.\n\n## Por que isso importa para produto\n\nO ponto interessante não é \"banco no chat\", é onde a interface passa a morar. Quando a conta é acessível por MCP, o produto deixa de ser um app com telas e vira um conjunto de operações que outra interface chama. Isso muda o que o time de produto precisa desenhar: permissão e consentimento viram parte da experiência (o usuário precisa entender e poder revogar o que autorizou), e a qualidade passa a ser medida pela resposta que o assistente consegue dar, não pela tela que a empresa construiu.\n\nPara quem trabalha em produto financeiro, vale acompanhar dois efeitos práticos: a disputa deixa de ser por download do app e passa a ser por estar disponível dentro do assistente que a pessoa já usa, e o suporte precisa lidar com erro que aconteceu numa conversa, não num formulário."
-  },
-  {
-    "slug": "android-verificacao-desenvolvedor-janeiro-2027",
-    "title": "Google amplia verificação de desenvolvedor no Android a partir de janeiro",
-    "source": "TecStudio",
-    "date": "2026-12-28",
-    "url": "https://www.tecstudio.com.br/google-android/android-vai-exigir-mais-etapas-para-instalar-apps-de-fora-da-play-store-em-janeiro/",
-    "summary": "A partir de janeiro de 2027, instalar app de desenvolvedor não verificado no Android passa por um fluxo com espera de 24 horas, e a verificação vale para o mundo todo.",
-    "body_md": "O Google vai ampliar globalmente em janeiro de 2027 a verificação de desenvolvedores no Android. O sideload continua existindo, mas quem quiser instalar um aplicativo de criador não verificado passa por um fluxo de segurança com espera obrigatória de 24 horas. Ao fim da espera, a pessoa escolhe se a permissão vale sete dias ou fica indefinida.\n\nNo Brasil a exigência já está ativa desde 30 de setembro de 2026 para instalações feitas em lojas participantes (Google Play, Galaxy Store, HONOR App Market, OPPO App Market, Palm Store, V-Appstore e GetApps) em aparelhos certificados com Android 8 ou superior. A fase atual ainda não cobre a instalação direta de APK por sideload; a expansão para o resto do mundo é o que entra em janeiro.\n\nNa prática, distribuir fora da loja fica mais lento e mais burocrático, e o usuário precisa mexer em opções de desenvolvedor para liberar o app.\n\n## Por que isso importa para produto\n\nBeta fechado, app interno e atualização por APK dependem de sideload, e agora esse caminho tem atrito. Se o produto usa distribuição fora da loja, o cadastro de verificação do desenvolvedor precisa entrar no plano antes de janeiro, não depois do primeiro usuário travar na instalação."
-  },
-  {
-    "slug": "muse-meta-compras-brasil-24-marcas",
-    "title": "Muse, da Meta, começa a fechar compras no Brasil com 24 marcas",
-    "source": "UOL Economia",
-    "date": "2026-12-24",
-    "url": "https://economia.uol.com.br/noticias/redacao/2026/12/24/muse-o-agente-de-ia-da-meta-promete-mudar-o-jeito-de-comprar-no-brasil.ghtm",
-    "summary": "O agente de IA da Meta chegou ao Brasil conectado ao WhatsApp com 24 marcas parceiras e passa a pesquisar, reservar e fechar compras com um ok do usuário.",
-    "body_md": "A Meta lançou no Brasil o Muse, seu agente pessoal de inteligência artificial, que vem conectado ao WhatsApp e também funciona em app e web. Para o varejo, o ponto central é que o Muse pesquisa opções e preços e pode concluir a compra ou a reserva depois que a pessoa responde \"ok\". Para executar o comando, ele abre os aplicativos das lojas.\n\nA empresa fechou parceria com 24 marcas, entre elas Magazine Luiza, Shopee, Renner, Boticário, Natura, Carrefour, RD Saúde, Decolar e Movida. O usuário escolhe quais marcas conectar, e pode desconectar depois. A Meta afirma que o agente não vê senhas nem dados de pagamento e sempre pede aprovação antes de concluir a compra.\n\nEspecialistas ouvidos pela reportagem dizem que a lógica do marketing muda: para ser escolhida pelo algoritmo, a marca precisa de descrição de produto precisa, imagens fiéis e boa reputação nas redes.\n\n## Por que isso importa para produto\n\nQuando a compra começa dentro de uma conversa e o agente escolhe entre lojas, catálogo, ficha de produto e integração deixam de ser cadastro e passam a ser produto. Quem trabalha em e-commerce ou marketplace precisa saber como o próprio item aparece para esse tipo de agente, porque a decisão de compra pode acontecer sem abrir o app."
-  },
-  {
-    "slug": "muse-9-milhoes-usuarios-diarios",
-    "title": "Muse chega a 9,2 milhões de usuários por dia, três meses após o lançamento",
-    "source": "Exame",
-    "date": "2026-12-26",
-    "url": "https://exame.com/inteligencia-artificial/muse-meta-usuarios-diarios-citi/",
-    "summary": "Estimativa do Citi com dados da Sensor Tower mostra o agente de IA da Meta com 9,17 milhões de usuários ativos por dia em dezembro, mais que o triplo de outubro.",
-    "body_md": "O Muse, agente pessoal de IA da Meta, chegou a uma média de 9,17 milhões de usuários ativos por dia no mundo na parcial de dezembro, segundo estimativa do Citi com dados da Sensor Tower. A média diária passou de 2,74 milhões em outubro para 5,34 milhões em novembro e ficou 72% acima em dezembro.\n\nCerca de 70% dos downloads desde 1º de novembro vieram de fora dos Estados Unidos. No mercado americano, o tempo médio de uso por dia foi de 16 minutos no Muse, 20 no ChatGPT e 15 no Grok. O Muse chegou ao Brasil em 3 de dezembro, e a Meta começou a liberar 19 vozes em português no aplicativo no dia 16.\n\nA estimativa do Citi é de que a receita anual do Muse possa chegar a US$ 27 bilhões em 2030.\n\n## Por que isso importa para produto\n\nÉ o primeiro número público de uso diário de um agente de IA que já nasce dentro de um mensageiro, sem passar por loja de aplicativos. Se o padrão se sustentar, boa parte da aquisição de usuário deixa de acontecer na loja e passa a acontecer na conversa, o que muda o desenho de onboarding e de retenção."
-  },
-  {
-    "slug": "empresas-que-cortaram-time-por-ia-voltam-a-contratar",
-    "title": "Empresas que cortaram time por causa da IA voltam a contratar",
-    "source": "iMasters",
-    "date": "2026-12-24",
-    "url": "https://imasters.com.br/tecnologia/empresas-descobrem-que-demitir-por-ia-sai-mais-caro-do-que-manter-a-equipe",
-    "summary": "Coluna reúne casos de empresas que reduziram equipe justificando IA e precisaram recontratar, com a Ford trazendo de volta 350 engenheiros experientes.",
-    "body_md": "A coluna de Vanessa Guerra, no iMasters, reúne casos de empresas que cortaram equipe com a justificativa de que a IA faria o trabalho e depois voltaram atrás. O exemplo principal é a Ford. Em junho de 2025, o CEO Jim Farley disse publicamente que a IA substituiria metade dos empregos de colarinho branco nos Estados Unidos. Quase um ano depois, Charles Poon, vice-presidente de engenharia de hardware veicular, contou a jornalistas que a montadora precisou contratar 350 engenheiros experientes, os chamados \"gray beards\", que antes trabalhavam na Ford ou em fornecedores, segundo a Bloomberg citada pela CIO.com.\n\nA coluna cita ainda a consultoria West Monroe e um levantamento com 600 profissionais de RH para sustentar o argumento de que o corte aparece barato no orçamento e caro depois, na recontratação e no conhecimento que se perde pelo caminho.\n\n## Por que isso importa para produto\n\nSe o corte por IA vira recontratação, o ganho de eficiência que entra no business case precisa ser medido junto com o custo de aprender tudo de novo. É a conta que o time de produto consegue ajudar a montar antes da decisão, com métrica de qualidade e de retrabalho, e não só com economia de folha."
-  },
-  {
-    "slug": "india-investiga-whatsapp-bloqueio-agentes-ia",
-    "title": "Índia investiga WhatsApp por bloquear agentes de IA rivais",
-    "source": "Estadão",
-    "date": "2026-12-23",
-    "url": "https://www.estadao.com.br/tecmundo/big-techs/whatsapp-e-investigado-na-india-por-bloquear-agentes-de-ia-rivais-do-muse/",
-    "summary": "A autoridade de concorrência da Índia vai investigar o WhatsApp por abuso de posição dominante ao bloquear agentes de IA de terceiros, movimento que também foi barrado no Reino Unido.",
-    "body_md": "A Comissão de Concorrência da Índia (CCI) vai investigar o WhatsApp por suposto abuso de posição dominante ao bloquear agentes de inteligência artificial de terceiros no aplicativo, segundo noticiou a Reuters. O bloqueio foi implementado pela Meta na semana anterior e afetou vários mercados.\n\nNo Reino Unido, a Autoridade de Concorrência e Mercado (CMA) obrigou a empresa a manter os bots rivais no mensageiro enquanto analisa o caso. A denúncia à CCI é da organização Together We Fight Society, que acusa a Meta de usar a dominância de mercado para impor seus próprios produtos e dificultar a concorrência.\n\nProcurada, a Meta não se manifestou sobre a denúncia. À autoridade britânica, a empresa argumentou que os agentes podem ser usados por outros meios fora do WhatsApp.\n\n## Por que isso importa para produto\n\nQuem constrói em cima de uma plataforma que também tem produto próprio está exposto a uma decisão de produto do dono da plataforma, não a uma mudança de mercado. Para produto, o desenho precisa prever canal alternativo e o custo de migrar, porque a regra pode mudar sem aviso e a briga judicial leva meses."
-  },
-  {
-    "slug": "norma-us-2-milhoes-ia-reforma-tributaria",
-    "title": "Norma levanta US$ 2 milhões para conferir tributos da reforma com IA",
-    "source": "PEGN",
-    "date": "2026-12-22",
-    "url": "https://revistapegn.globo.com/startups/noticia/2026/12/norma-levanta-r-1135-milhoes-para-desenvolver-ia-voltada-a-reforma-tributaria.ghtml",
-    "summary": "Startup fundada em 2025 sai do modo stealth com rodada liderada pela Canary para automatizar a conferência de tributos e créditos na transição para a reforma tributária.",
-    "body_md": "A Norma, startup brasileira que desenvolve IA para a gestão tributária de grandes empresas, levantou US$ 2 milhões, cerca de R$ 11,35 milhões, em rodada liderada pela Canary com participação da Norte Ventures. Fundada em 2025 por Renato Sanabria, André Corrêa e Bruno Assis, a empresa vinha atuando em modo stealth.\n\nCom o início da Reforma Tributária previsto para 2027, o produto automatiza a conferência de tributos e de créditos fiscais durante a transição, para reduzir o risco de pagamento indevido e preservar margem. A reforma substitui gradualmente cinco tributos sobre o consumo por dois novos, a CBS, federal, e o IBS, estadual e municipal.\n\nA aposta da startup é a chamada apuração assistida, em que a Receita Federal disponibiliza cálculos dos tributos a partir das informações do contribuinte.\n\n## Por que isso importa para produto\n\nMudança regulatória grande abre janela de produto com prazo duro, e 2027 é logo ali. Para quem constrói software de finanças ou contabilidade, o caso de uso de IA aqui é conferir cálculo em volume e apontar divergência, que é diferente de responder pergunta solta num chat."
-  },
-  {
-    "slug": "saldo-vagas-desenvolvimento-cai-96-por-cento",
-    "title": "Saldo de vagas CLT em desenvolvimento cai 96% desde 2021",
-    "source": "Mercado de TI",
-    "date": "2026-12-22",
-    "url": "https://mercadodeti.com.br/carreira/saldo-vagas-desenvolvimento-caged-queda-2021",
-    "summary": "Análise do Novo Caged mostra saldo de 1.611 vagas CLT em desenvolvimento de janeiro a setembro de 2026, contra 36.329 no mesmo período de 2021, com admissões ainda em 78 mil.",
-    "body_md": "O saldo de vagas com carteira assinada em desenvolvimento caiu de 36.329, de janeiro a setembro de 2021, para 1.611 no mesmo período de 2026, uma queda de 96%. O dado vem de uma análise dos microdados do Novo Caged feita por Daniel Camucatto e publicada pelo Mercado de TI.\n\nO detalhe que muda a leitura é que as empresas ainda fizeram 78.076 admissões em nove meses de 2026. Em 2021, o saldo equivalia a 30% das admissões; em 2026, a cerca de 2%. Na prática, para cada 100 contratações houve 98 desligamentos, ou seja, a vaga que abre hoje repõe quem saiu em vez de ampliar o time.\n\nA análise também aponta que a saída deixou de ser escolha de quem tinha outra oferta e passou a ser decisão da empresa em quase metade dos casos.\n\n## Por que isso importa para produto\n\nMercado que contrata em ritmo de reposição muda a conversa de carreira: menos vaga nova, mais disputa pela vaga que existe. Para quem trabalha com produto, o argumento que abre porta deixa de ser escopo e vira impacto medido, com número e resultado."
-  },
-  {
-    "slug": "marco-legal-ia-votacao-fevereiro-2027",
-    "title": "Votação do marco legal da IA fica para fevereiro de 2027",
-    "source": "g1",
-    "date": "2026-12-21",
-    "url": "https://g1.globo.com/politica/noticia/2026/12/21/regulamentacao-da-ia-votacao-na-camara-e-adiada-para-fevereiro-de-2027.ghtml",
-    "summary": "Relator fechou acordo para votar o projeto que regulamenta a IA na Câmara na primeira semana de fevereiro de 2027, com novas alterações negociadas até lá.",
-    "body_md": "O relator do projeto que regulamenta o uso de inteligência artificial no Brasil, deputado Aguinaldo Ribeiro (PP-PB), disse que foi feito um acordo para votar a proposta na Câmara na primeira semana de fevereiro de 2027, já na próxima legislatura, com os deputados eleitos em 2026. Até lá, novas alterações serão negociadas.\n\nNo parecer divulgado na semana anterior, o relator afirma que a regulamentação é necessária para proteger a sociedade e também os desenvolvedores que atuam de forma ética, e defende um nivelamento mínimo de competição em ética e segurança.\n\nUm dos pontos centrais é o treinamento: conteúdo artístico, intelectual, científico ou jornalístico poderá ser usado para treinar IA desde que não tenha fins comerciais e que o desenvolvedor pague pelo uso. Os sistemas não poderão exibir ou disseminar obras protegidas por direitos autorais, e os detentores dos direitos poderão proibir o uso.\n\n## Por que isso importa para produto\n\nRegra de treinamento e de exibição de conteúdo define o que um produto de IA pode fazer e quanto custa licenciar material de terceiros. O adiamento dá tempo de planejar, mas o texto em discussão já aponta para pagamento pelo uso, o que entra no modelo de custo do produto."
-  },
-  {
-    "slug": "tractian-us-40-milhoes-fundo-catar",
-    "title": "Tractian recebe US$ 40 milhões do fundo soberano do Catar",
-    "source": "Pipeline Valor",
-    "date": "2026-12-21",
-    "url": "https://pipelinevalor.globo.com/startups/noticia/tractian-capta-us-40-milhoes-com-fundo-soberano-do-catar.ghtml",
-    "summary": "Aporte do Qatar Investment Authority estende a série D para US$ 145 milhões e mantém o valuation em US$ 1,4 bilhão, maior unicórnio de IA da América Latina.",
-    "body_md": "Dois meses depois de levantar US$ 130 milhões, a Tractian fechou um aporte adicional de US$ 40 milhões com o Qatar Investment Authority, o fundo soberano do Catar. As duas partes não confirmam a cifra, mas confirmam a transação, segundo o Pipeline. Com isso, a série D de outubro sobe para US$ 145 milhões.\n\nPara acomodar o fundo sem diluir todos os investidores, a empresa recomprou o equivalente a US$ 25 milhões de participação de investidores-anjos e de pequenos institucionais. O valuation foi mantido em US$ 1,4 bilhão, patamar que fez da Tractian o maior unicórnio de inteligência artificial da América Latina.\n\nÉ o primeiro investimento conhecido do Catar em uma empresa brasileira de tecnologia. A Tractian faz monitoramento inteligente para indústrias.\n\n## Por que isso importa para produto\n\nRodada de IA industrial com fundo soberano mostra que o capital de IA não está só em modelo de linguagem e chatbot. Para produto, o sinal é de disposição a pagar por software que resolve operação física e gera dado de máquina, onde o ganho é medido em parada evitada."
-  },
-  {
-    "slug": "galaxies-r-23-milhoes-personas-sinteticas",
-    "title": "Galaxies capta R$ 23 milhões com fundo do Google para personas sintéticas",
-    "source": "PEGN",
-    "date": "2026-12-21",
-    "url": "https://revistapegn.globo.com/startups/noticia/2026/12/galaxies-levanta-r-23-milhoes-em-rodada-seed-com-google-e-fundos-nacionais-e-internacionais.ghtml",
-    "summary": "Startup de personas sintéticas para anunciantes levanta seed coliderada pelo Google AI Futures Fund e Monashees, com planos de entrar nos EUA e dobrar receita em 2027.",
-    "body_md": "A Galaxies, startup que cria personas sintéticas com inteligência artificial para auxiliar anunciantes, captou R$ 23 milhões em rodada seed coliderada pelo Google AI Futures Fund e pela Monashees, por meio do Gama Fund, e pela DGF. Participaram também investidores dos Estados Unidos, do Brasil e do México: Mexagono, Mago, Paros, Hiker, Canastra e Link.\n\nEm maio a empresa foi selecionada para um programa de aceleração do Google Cloud com foco em IA. No início de dezembro, ficou entre as quatro brasileiras escolhidas pela big tech para receber os primeiros investimentos em IA, ao lado de Gaidly, KonaSense e Nimbe.\n\nO dinheiro vai para construir e escalar o go-to-market, acelerar a entrada no mercado americano e fortalecer integrações com plataformas de mídia. A empresa já está integrada a Google Ads e TikTok Ads e faz os primeiros pilotos com a Meta. A meta é dobrar a receita em 2027.\n\n## Por que isso importa para produto\n\nPersona sintética para testar anúncio e mensagem encosta direto no trabalho de descoberta e de pesquisa com usuário. Vale acompanhar o que essas ferramentas entregam de verdade e onde erram, porque a tentação de trocar entrevista por simulação é grande, e o custo do erro é decidir com dado inventado."
-  },
-  {
-    "slug": "jeitto-ia-dados-atrito-no-acesso",
-    "title": "Jeitto usou IA e dados para achar o atrito na porta de entrada",
-    "source": "TI Inside",
-    "date": "2026-12-28",
-    "url": "https://tiinside.com.br/28/12/2026/como-o-jeitto-utilizou-ia-e-dados-para-reduzir-em-96-as-reclamacoes-relacionadas-ao-acesso-ao-aplicativo/",
-    "channel_url": "https://t.me/produteirozinho/485",
-    "summary": "A fintech analisou mais de 504 mil manifestações de clientes, achou o atrito na jornada de acesso e reduziu em 96% as reclamações ligadas a instabilidade.",
-    "body_md": "A Jeitto, fintech de crédito, usou análise com IA sobre mais de 504 mil manifestações espontâneas de clientes para descobrir onde estava o atrito. O padrão não estava espalhado: concentrava-se na jornada de acesso, em validação de dispositivo, recuperação de senha e troca de aparelho.\n\nCom o diagnóstico na mão, o time revisou cadastro e onboarding. Segundo a empresa, as reclamações ligadas a instabilidade de acesso caíram 96%, e o tempo médio de cadastro saiu de 2 minutos para menos de 50 segundos.\n\nA operação combinou IA generativa, análise comportamental e monitoramento de incidentes, e veio junto com capacitação dos times de Produto, Tecnologia e Design para transformar o dado em melhoria. Para Mirelle Hampel, Chief Customer Officer da fintech, o diferencial não foi a ferramenta, e sim a capacidade de interpretar o dado e virar solução.\n\n## Por que isso importa para produto\n\nReclamação de atendimento é a pesquisa com usuário mais barata que a maioria das empresas já tem e quase nunca usa. Quando esse dado vira fila de prioridade do produto, o ganho aparece rápido: aqui, o problema era a porta de entrada, não o produto em si."
-  }
+ {
+  "slug": "jota-ai-agente-whatsapp-500-mil-usuarios",
+  "title": "Jota.ai chega a quase 500 mil pessoas com um agente que mora no WhatsApp",
+  "source": "Startupi",
+  "date": "2026-12-29",
+  "url": "https://startupi.com.br/jota-ai-movimenta-8-4-bilhoes-agente-ia-whatsapp/",
+  "channel_url": "https://t.me/produteirozinho/487",
+  "summary": "O agente de IA brasileiro encerra 2026 com quase 500 mil usuários, R$ 8,4 bilhões em volume anualizado e 1 milhão de tarefas agendadas em um único mês, tudo por texto ou áudio no WhatsApp.",
+  "body_md": "O Jota.ai, agente de inteligência artificial feito no Brasil, encerra 2026 com quase 500 mil usuários, R$ 8,4 bilhões em volume anualizado e 1 milhão de tarefas agendadas executadas em um único mês, segundo números informados pela própria empresa à imprensa. O acesso é por texto ou áudio no WhatsApp, sem app próprio.\n\nLançado em 24 de janeiro de 2025, o produto começou como assistente financeiro e hoje cobre e-mail, agenda, investimentos, compras, emissão de guias e criação de sites. A empresa captou R$ 150 milhões em rodada Série A liderada pela Haun Ventures e alcançou 100 mil clientes em dez meses.\n\n## O que o agente faz hoje\n\n- **E-mail, agenda e golpe:** resume a caixa de entrada, prepara respostas e marca compromisso por áudio; mensagens com indício de fraude são sinalizadas e bloqueiam boleto originado delas.\n- **Open Finance:** consolida saldo, fatura e aplicação de todos os bancos, aponta taxa de administração alta e cobrança indevida. O próximo lançamento, Cofrinhos, separa dinheiro por objetivo com aporte semanal calculado.\n- **Compra e burocracia:** navega por site no lugar do usuário para comparar preço e fechar compra com confirmação; emite guia do MEI, consulta multa no Detran e busca segunda via de conta.\n- **Sites sob demanda:** recebe imagens no WhatsApp e monta página com link de pagamento, para evento, negócio ou painel de gastos.\n- **Cobrança:** emite boleto e link de pagamento, aceita cartão por aproximação no celular e paga conta à vista ou parcelada.\n\nEm toda operação a execução final depende de confirmação explícita do usuário com senha, e credencial de site fica criptografada no cofre do produto.\n\n## Por que isso importa para produto\n\nQuando o produto mora dentro do WhatsApp, o desenho muda de lugar. Não existe tela para ensinar: onboarding é a primeira resposta, e ela precisa resolver algo de verdade em uma frase. Confiança vira funcionalidade, porque o usuário está autorizando dinheiro e dado pessoal a um agente que ele não vê; daí a confirmação por senha e o bloqueio de boleto suspeito não serem detalhe de segurança, e sim parte da experiência.\n\nProatividade também deixa de ser bônus. Um agente que avisa antes de a fatura fechar ou de o horário conflitar só funciona se souber a hora certa de interromper, e isso é decisão de produto: frequência, canal e critério do que merece notificação. Quem trabalha com produto conversacional precisa resolver, junto, três coisas que o app escondia: o que o agente faz sozinho, o que ele pergunta antes, e o que ele faz quando erra.\n\n## Fontes\n\n- [Startupi: Jota.ai movimenta R$ 8,4 bi e resolve rotina de meio milhão no WhatsApp](https://startupi.com.br/jota-ai-movimenta-8-4-bilhoes-agente-ia-whatsapp/) (publicado em 29/12/2026)\n- [Post no canal de notícias da comunidade](https://t.me/produteirozinho/487) (29/12/2026)"
+ },
+ {
+  "slug": "caveo-conta-pj-no-chatgpt-via-mcp",
+  "title": "Sua conta PJ já pode ser consultada dentro do ChatGPT, via MCP",
+  "source": "Startupz",
+  "date": "2026-12-28",
+  "url": "https://www.startupz.com.br/artigo/caveo-abre-saldo-impostos-e-dre-de-profissionais-pj-a-consultas-por-ia-via-protocolo-mcp",
+  "channel_url": "https://t.me/produteirozinho/480",
+  "summary": "A Caveo liberou para beta testers uma integração que deixa o cliente perguntar saldo, guias em aberto e DRE direto no ChatGPT, no Claude, no Gemini ou no Muse, usando o padrão aberto MCP.",
+  "body_md": "A Caveo, fintech de gestão financeira e contábil para profissionais PJ, passou a permitir que clientes conectem a conta PJ a assistentes de inteligência artificial. A função está disponível para uma parte da base, formada por beta testers, e a empresa afirmou que liberaria todos os recursos para toda a base e para novos clientes na semana seguinte, depois dos testes.\n\nA integração funciona com ChatGPT, Claude, Gemini e Muse. Pelo assistente, o profissional consulta dados da empresa e executa tarefas sem abrir outras plataformas: saldo da conta digital PJ, notas fiscais de serviço, guias de DAS, INSS, DARF, ISS e TFE, parcelamentos e documentos contábeis como DRE e balanço.\n\nA conexão usa o Model Context Protocol (MCP), padrão aberto que liga ferramentas de IA a sistemas externos. Em vez de uma integração específica para cada assistente, a empresa expõe os serviços uma vez e diferentes assistentes compatíveis acessam pela mesma estrutura.\n\nA autorização parte do próprio cliente, que pode revogar o acesso quando quiser. Segundo a Caveo, nenhum comando é executado sem consentimento, tanto para emitir nota fiscal quanto para consultar DRE e balanço.\n\n## Por que isso importa para produto\n\nO ponto interessante não é \"banco no chat\", é onde a interface passa a morar. Quando a conta é acessível por MCP, o produto deixa de ser um app com telas e vira um conjunto de operações que outra interface chama. Isso muda o que o time de produto precisa desenhar: permissão e consentimento viram parte da experiência (o usuário precisa entender e poder revogar o que autorizou), e a qualidade passa a ser medida pela resposta que o assistente consegue dar, não pela tela que a empresa construiu.\n\nPara quem trabalha em produto financeiro, vale acompanhar dois efeitos práticos: a disputa deixa de ser por download do app e passa a ser por estar disponível dentro do assistente que a pessoa já usa, e o suporte precisa lidar com erro que aconteceu numa conversa, não num formulário."
+ },
+ {
+  "slug": "android-verificacao-desenvolvedor-janeiro-2027",
+  "title": "Google amplia verificação de desenvolvedor no Android a partir de janeiro",
+  "source": "TecStudio",
+  "date": "2026-12-28",
+  "url": "https://www.tecstudio.com.br/google-android/android-vai-exigir-mais-etapas-para-instalar-apps-de-fora-da-play-store-em-janeiro/",
+  "summary": "A partir de janeiro de 2027, instalar app de desenvolvedor não verificado no Android passa por um fluxo com espera de 24 horas, e a verificação vale para o mundo todo.",
+  "body_md": "O Google vai ampliar globalmente em janeiro de 2027 a verificação de desenvolvedores no Android. O sideload continua existindo, mas quem quiser instalar um aplicativo de criador não verificado passa por um fluxo de segurança com espera obrigatória de 24 horas. Ao fim da espera, a pessoa escolhe se a permissão vale sete dias ou fica indefinida.\n\nNo Brasil a exigência já está ativa desde 30 de setembro de 2026 para instalações feitas em lojas participantes (Google Play, Galaxy Store, HONOR App Market, OPPO App Market, Palm Store, V-Appstore e GetApps) em aparelhos certificados com Android 8 ou superior. A fase atual ainda não cobre a instalação direta de APK por sideload; a expansão para o resto do mundo é o que entra em janeiro.\n\nNa prática, distribuir fora da loja fica mais lento e mais burocrático, e o usuário precisa mexer em opções de desenvolvedor para liberar o app.\n\n## Por que isso importa para produto\n\nBeta fechado, app interno e atualização por APK dependem de sideload, e agora esse caminho tem atrito. Se o produto usa distribuição fora da loja, o cadastro de verificação do desenvolvedor precisa entrar no plano antes de janeiro, não depois do primeiro usuário travar na instalação."
+ },
+ {
+  "slug": "muse-meta-compras-brasil-24-marcas",
+  "title": "Muse, da Meta, começa a fechar compras no Brasil com 24 marcas",
+  "source": "UOL Economia",
+  "date": "2026-12-24",
+  "url": "https://economia.uol.com.br/noticias/redacao/2026/12/24/muse-o-agente-de-ia-da-meta-promete-mudar-o-jeito-de-comprar-no-brasil.ghtm",
+  "summary": "O agente de IA da Meta chegou ao Brasil conectado ao WhatsApp com 24 marcas parceiras e passa a pesquisar, reservar e fechar compras com um ok do usuário.",
+  "body_md": "A Meta lançou no Brasil o Muse, seu agente pessoal de inteligência artificial, que vem conectado ao WhatsApp e também funciona em app e web. Para o varejo, o ponto central é que o Muse pesquisa opções e preços e pode concluir a compra ou a reserva depois que a pessoa responde \"ok\". Para executar o comando, ele abre os aplicativos das lojas.\n\nA empresa fechou parceria com 24 marcas, entre elas Magazine Luiza, Shopee, Renner, Boticário, Natura, Carrefour, RD Saúde, Decolar e Movida. O usuário escolhe quais marcas conectar, e pode desconectar depois. A Meta afirma que o agente não vê senhas nem dados de pagamento e sempre pede aprovação antes de concluir a compra.\n\nEspecialistas ouvidos pela reportagem dizem que a lógica do marketing muda: para ser escolhida pelo algoritmo, a marca precisa de descrição de produto precisa, imagens fiéis e boa reputação nas redes.\n\n## Por que isso importa para produto\n\nQuando a compra começa dentro de uma conversa e o agente escolhe entre lojas, catálogo, ficha de produto e integração deixam de ser cadastro e passam a ser produto. Quem trabalha em e-commerce ou marketplace precisa saber como o próprio item aparece para esse tipo de agente, porque a decisão de compra pode acontecer sem abrir o app."
+ },
+ {
+  "slug": "muse-9-milhoes-usuarios-diarios",
+  "title": "Muse chega a 9,2 milhões de usuários por dia, três meses após o lançamento",
+  "source": "Exame",
+  "date": "2026-12-26",
+  "url": "https://exame.com/inteligencia-artificial/muse-meta-usuarios-diarios-citi/",
+  "summary": "Estimativa do Citi com dados da Sensor Tower mostra o agente de IA da Meta com 9,17 milhões de usuários ativos por dia em dezembro, mais que o triplo de outubro.",
+  "body_md": "O Muse, agente pessoal de IA da Meta, chegou a uma média de 9,17 milhões de usuários ativos por dia no mundo na parcial de dezembro, segundo estimativa do Citi com dados da Sensor Tower. A média diária passou de 2,74 milhões em outubro para 5,34 milhões em novembro e ficou 72% acima em dezembro.\n\nCerca de 70% dos downloads desde 1º de novembro vieram de fora dos Estados Unidos. No mercado americano, o tempo médio de uso por dia foi de 16 minutos no Muse, 20 no ChatGPT e 15 no Grok. O Muse chegou ao Brasil em 3 de dezembro, e a Meta começou a liberar 19 vozes em português no aplicativo no dia 16.\n\nA estimativa do Citi é de que a receita anual do Muse possa chegar a US$ 27 bilhões em 2030.\n\n## Por que isso importa para produto\n\nÉ o primeiro número público de uso diário de um agente de IA que já nasce dentro de um mensageiro, sem passar por loja de aplicativos. Se o padrão se sustentar, boa parte da aquisição de usuário deixa de acontecer na loja e passa a acontecer na conversa, o que muda o desenho de onboarding e de retenção."
+ },
+ {
+  "slug": "empresas-que-cortaram-time-por-ia-voltam-a-contratar",
+  "title": "Empresas que cortaram time por causa da IA voltam a contratar",
+  "source": "iMasters",
+  "date": "2026-12-24",
+  "url": "https://imasters.com.br/tecnologia/empresas-descobrem-que-demitir-por-ia-sai-mais-caro-do-que-manter-a-equipe",
+  "summary": "Coluna reúne casos de empresas que reduziram equipe justificando IA e precisaram recontratar, com a Ford trazendo de volta 350 engenheiros experientes.",
+  "body_md": "A coluna de Vanessa Guerra, no iMasters, reúne casos de empresas que cortaram equipe com a justificativa de que a IA faria o trabalho e depois voltaram atrás. O exemplo principal é a Ford. Em junho de 2025, o CEO Jim Farley disse publicamente que a IA substituiria metade dos empregos de colarinho branco nos Estados Unidos. Quase um ano depois, Charles Poon, vice-presidente de engenharia de hardware veicular, contou a jornalistas que a montadora precisou contratar 350 engenheiros experientes, os chamados \"gray beards\", que antes trabalhavam na Ford ou em fornecedores, segundo a Bloomberg citada pela CIO.com.\n\nA coluna cita ainda a consultoria West Monroe e um levantamento com 600 profissionais de RH para sustentar o argumento de que o corte aparece barato no orçamento e caro depois, na recontratação e no conhecimento que se perde pelo caminho.\n\n## Por que isso importa para produto\n\nSe o corte por IA vira recontratação, o ganho de eficiência que entra no business case precisa ser medido junto com o custo de aprender tudo de novo. É a conta que o time de produto consegue ajudar a montar antes da decisão, com métrica de qualidade e de retrabalho, e não só com economia de folha."
+ },
+ {
+  "slug": "india-investiga-whatsapp-bloqueio-agentes-ia",
+  "title": "Índia investiga WhatsApp por bloquear agentes de IA rivais",
+  "source": "Estadão",
+  "date": "2026-12-23",
+  "url": "https://www.estadao.com.br/tecmundo/big-techs/whatsapp-e-investigado-na-india-por-bloquear-agentes-de-ia-rivais-do-muse/",
+  "summary": "A autoridade de concorrência da Índia vai investigar o WhatsApp por abuso de posição dominante ao bloquear agentes de IA de terceiros, movimento que também foi barrado no Reino Unido.",
+  "body_md": "A Comissão de Concorrência da Índia (CCI) vai investigar o WhatsApp por suposto abuso de posição dominante ao bloquear agentes de inteligência artificial de terceiros no aplicativo, segundo noticiou a Reuters. O bloqueio foi implementado pela Meta na semana anterior e afetou vários mercados.\n\nNo Reino Unido, a Autoridade de Concorrência e Mercado (CMA) obrigou a empresa a manter os bots rivais no mensageiro enquanto analisa o caso. A denúncia à CCI é da organização Together We Fight Society, que acusa a Meta de usar a dominância de mercado para impor seus próprios produtos e dificultar a concorrência.\n\nProcurada, a Meta não se manifestou sobre a denúncia. À autoridade britânica, a empresa argumentou que os agentes podem ser usados por outros meios fora do WhatsApp.\n\n## Por que isso importa para produto\n\nQuem constrói em cima de uma plataforma que também tem produto próprio está exposto a uma decisão de produto do dono da plataforma, não a uma mudança de mercado. Para produto, o desenho precisa prever canal alternativo e o custo de migrar, porque a regra pode mudar sem aviso e a briga judicial leva meses."
+ },
+ {
+  "slug": "norma-us-2-milhoes-ia-reforma-tributaria",
+  "title": "Norma levanta US$ 2 milhões para conferir tributos da reforma com IA",
+  "source": "PEGN",
+  "date": "2026-12-22",
+  "url": "https://revistapegn.globo.com/startups/noticia/2026/12/norma-levanta-r-1135-milhoes-para-desenvolver-ia-voltada-a-reforma-tributaria.ghtml",
+  "summary": "Startup fundada em 2025 sai do modo stealth com rodada liderada pela Canary para automatizar a conferência de tributos e créditos na transição para a reforma tributária.",
+  "body_md": "A Norma, startup brasileira que desenvolve IA para a gestão tributária de grandes empresas, levantou US$ 2 milhões, cerca de R$ 11,35 milhões, em rodada liderada pela Canary com participação da Norte Ventures. Fundada em 2025 por Renato Sanabria, André Corrêa e Bruno Assis, a empresa vinha atuando em modo stealth.\n\nCom o início da Reforma Tributária previsto para 2027, o produto automatiza a conferência de tributos e de créditos fiscais durante a transição, para reduzir o risco de pagamento indevido e preservar margem. A reforma substitui gradualmente cinco tributos sobre o consumo por dois novos, a CBS, federal, e o IBS, estadual e municipal.\n\nA aposta da startup é a chamada apuração assistida, em que a Receita Federal disponibiliza cálculos dos tributos a partir das informações do contribuinte.\n\n## Por que isso importa para produto\n\nMudança regulatória grande abre janela de produto com prazo duro, e 2027 é logo ali. Para quem constrói software de finanças ou contabilidade, o caso de uso de IA aqui é conferir cálculo em volume e apontar divergência, que é diferente de responder pergunta solta num chat."
+ },
+ {
+  "slug": "saldo-vagas-desenvolvimento-cai-96-por-cento",
+  "title": "Saldo de vagas CLT em desenvolvimento cai 96% desde 2021",
+  "source": "Mercado de TI",
+  "date": "2026-12-22",
+  "url": "https://mercadodeti.com.br/carreira/saldo-vagas-desenvolvimento-caged-queda-2021",
+  "summary": "Análise do Novo Caged mostra saldo de 1.611 vagas CLT em desenvolvimento de janeiro a setembro de 2026, contra 36.329 no mesmo período de 2021, com admissões ainda em 78 mil.",
+  "body_md": "O saldo de vagas com carteira assinada em desenvolvimento caiu de 36.329, de janeiro a setembro de 2021, para 1.611 no mesmo período de 2026, uma queda de 96%. O dado vem de uma análise dos microdados do Novo Caged feita por Daniel Camucatto e publicada pelo Mercado de TI.\n\nO detalhe que muda a leitura é que as empresas ainda fizeram 78.076 admissões em nove meses de 2026. Em 2021, o saldo equivalia a 30% das admissões; em 2026, a cerca de 2%. Na prática, para cada 100 contratações houve 98 desligamentos, ou seja, a vaga que abre hoje repõe quem saiu em vez de ampliar o time.\n\nA análise também aponta que a saída deixou de ser escolha de quem tinha outra oferta e passou a ser decisão da empresa em quase metade dos casos.\n\n## Por que isso importa para produto\n\nMercado que contrata em ritmo de reposição muda a conversa de carreira: menos vaga nova, mais disputa pela vaga que existe. Para quem trabalha com produto, o argumento que abre porta deixa de ser escopo e vira impacto medido, com número e resultado."
+ },
+ {
+  "slug": "marco-legal-ia-votacao-fevereiro-2027",
+  "title": "Votação do marco legal da IA fica para fevereiro de 2027",
+  "source": "g1",
+  "date": "2026-12-21",
+  "url": "https://g1.globo.com/politica/noticia/2026/12/21/regulamentacao-da-ia-votacao-na-camara-e-adiada-para-fevereiro-de-2027.ghtml",
+  "summary": "Relator fechou acordo para votar o projeto que regulamenta a IA na Câmara na primeira semana de fevereiro de 2027, com novas alterações negociadas até lá.",
+  "body_md": "O relator do projeto que regulamenta o uso de inteligência artificial no Brasil, deputado Aguinaldo Ribeiro (PP-PB), disse que foi feito um acordo para votar a proposta na Câmara na primeira semana de fevereiro de 2027, já na próxima legislatura, com os deputados eleitos em 2026. Até lá, novas alterações serão negociadas.\n\nNo parecer divulgado na semana anterior, o relator afirma que a regulamentação é necessária para proteger a sociedade e também os desenvolvedores que atuam de forma ética, e defende um nivelamento mínimo de competição em ética e segurança.\n\nUm dos pontos centrais é o treinamento: conteúdo artístico, intelectual, científico ou jornalístico poderá ser usado para treinar IA desde que não tenha fins comerciais e que o desenvolvedor pague pelo uso. Os sistemas não poderão exibir ou disseminar obras protegidas por direitos autorais, e os detentores dos direitos poderão proibir o uso.\n\n## Por que isso importa para produto\n\nRegra de treinamento e de exibição de conteúdo define o que um produto de IA pode fazer e quanto custa licenciar material de terceiros. O adiamento dá tempo de planejar, mas o texto em discussão já aponta para pagamento pelo uso, o que entra no modelo de custo do produto."
+ },
+ {
+  "slug": "tractian-us-40-milhoes-fundo-catar",
+  "title": "Tractian recebe US$ 40 milhões do fundo soberano do Catar",
+  "source": "Pipeline Valor",
+  "date": "2026-12-21",
+  "url": "https://pipelinevalor.globo.com/startups/noticia/tractian-capta-us-40-milhoes-com-fundo-soberano-do-catar.ghtml",
+  "summary": "Aporte do Qatar Investment Authority estende a série D para US$ 145 milhões e mantém o valuation em US$ 1,4 bilhão, maior unicórnio de IA da América Latina.",
+  "body_md": "Dois meses depois de levantar US$ 130 milhões, a Tractian fechou um aporte adicional de US$ 40 milhões com o Qatar Investment Authority, o fundo soberano do Catar. As duas partes não confirmam a cifra, mas confirmam a transação, segundo o Pipeline. Com isso, a série D de outubro sobe para US$ 145 milhões.\n\nPara acomodar o fundo sem diluir todos os investidores, a empresa recomprou o equivalente a US$ 25 milhões de participação de investidores-anjos e de pequenos institucionais. O valuation foi mantido em US$ 1,4 bilhão, patamar que fez da Tractian o maior unicórnio de inteligência artificial da América Latina.\n\nÉ o primeiro investimento conhecido do Catar em uma empresa brasileira de tecnologia. A Tractian faz monitoramento inteligente para indústrias.\n\n## Por que isso importa para produto\n\nRodada de IA industrial com fundo soberano mostra que o capital de IA não está só em modelo de linguagem e chatbot. Para produto, o sinal é de disposição a pagar por software que resolve operação física e gera dado de máquina, onde o ganho é medido em parada evitada."
+ },
+ {
+  "slug": "galaxies-r-23-milhoes-personas-sinteticas",
+  "title": "Galaxies capta R$ 23 milhões com fundo do Google para personas sintéticas",
+  "source": "PEGN",
+  "date": "2026-12-21",
+  "url": "https://revistapegn.globo.com/startups/noticia/2026/12/galaxies-levanta-r-23-milhoes-em-rodada-seed-com-google-e-fundos-nacionais-e-internacionais.ghtml",
+  "summary": "Startup de personas sintéticas para anunciantes levanta seed coliderada pelo Google AI Futures Fund e Monashees, com planos de entrar nos EUA e dobrar receita em 2027.",
+  "body_md": "A Galaxies, startup que cria personas sintéticas com inteligência artificial para auxiliar anunciantes, captou R$ 23 milhões em rodada seed coliderada pelo Google AI Futures Fund e pela Monashees, por meio do Gama Fund, e pela DGF. Participaram também investidores dos Estados Unidos, do Brasil e do México: Mexagono, Mago, Paros, Hiker, Canastra e Link.\n\nEm maio a empresa foi selecionada para um programa de aceleração do Google Cloud com foco em IA. No início de dezembro, ficou entre as quatro brasileiras escolhidas pela big tech para receber os primeiros investimentos em IA, ao lado de Gaidly, KonaSense e Nimbe.\n\nO dinheiro vai para construir e escalar o go-to-market, acelerar a entrada no mercado americano e fortalecer integrações com plataformas de mídia. A empresa já está integrada a Google Ads e TikTok Ads e faz os primeiros pilotos com a Meta. A meta é dobrar a receita em 2027.\n\n## Por que isso importa para produto\n\nPersona sintética para testar anúncio e mensagem encosta direto no trabalho de descoberta e de pesquisa com usuário. Vale acompanhar o que essas ferramentas entregam de verdade e onde erram, porque a tentação de trocar entrevista por simulação é grande, e o custo do erro é decidir com dado inventado."
+ },
+ {
+  "slug": "jeitto-ia-dados-atrito-no-acesso",
+  "title": "Jeitto usou IA e dados para achar o atrito na porta de entrada",
+  "source": "TI Inside",
+  "date": "2026-12-28",
+  "url": "https://tiinside.com.br/28/12/2026/como-o-jeitto-utilizou-ia-e-dados-para-reduzir-em-96-as-reclamacoes-relacionadas-ao-acesso-ao-aplicativo/",
+  "channel_url": "https://t.me/produteirozinho/485",
+  "summary": "A fintech analisou mais de 504 mil manifestações de clientes, achou o atrito na jornada de acesso e reduziu em 96% as reclamações ligadas a instabilidade.",
+  "body_md": "A Jeitto, fintech de crédito, usou análise com IA sobre mais de 504 mil manifestações espontâneas de clientes para descobrir onde estava o atrito. O padrão não estava espalhado: concentrava-se na jornada de acesso, em validação de dispositivo, recuperação de senha e troca de aparelho.\n\nCom o diagnóstico na mão, o time revisou cadastro e onboarding. Segundo a empresa, as reclamações ligadas a instabilidade de acesso caíram 96%, e o tempo médio de cadastro saiu de 2 minutos para menos de 50 segundos.\n\nA operação combinou IA generativa, análise comportamental e monitoramento de incidentes, e veio junto com capacitação dos times de Produto, Tecnologia e Design para transformar o dado em melhoria. Para Mirelle Hampel, Chief Customer Officer da fintech, o diferencial não foi a ferramenta, e sim a capacidade de interpretar o dado e virar solução.\n\n## Por que isso importa para produto\n\nReclamação de atendimento é a pesquisa com usuário mais barata que a maioria das empresas já tem e quase nunca usa. Quando esse dado vira fila de prioridade do produto, o ganho aparece rápido: aqui, o problema era a porta de entrada, não o produto em si."
+ }
 ]
