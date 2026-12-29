@@ -1,3 +1,5 @@
+# RASCUNHO — página do site (não publicar sem ok do Wesley ao plano)
+
 slug: /diferenca-product-manager-e-product-owner
 title (até 60): Product Manager x Product Owner: qual a diferença
 meta description (até 155): A diferença entre Product Manager e Product Owner na prática, quando a empresa usa os dois nomes para o mesmo cargo e como isso muda o que você faz no dia.
@@ -53,8 +55,15 @@ Na prática, quem começa como PO e quer virar PM precisa aprender o que hoje n�
 
 **Qual dá mais futuro?** Nenhum é melhor por si. O que pesa é o escopo real do cargo na empresa onde você entra.
 
+## Fontes
+
+- Scrum Guide, definição de Product Owner: https://scrumguides.org/scrum-guide.html
+- Silicon Valley Product Group, "Product Manager vs. Product Owner" (Marty Cagan), sobre empresas que separam os dois papéis: https://www.svpg.com/product-manager-vs-product-owner/
+- Salários citados no FAQ: página de salários deste site, com as fontes de cada número.
+- Consulta em 28/12/2026.
+
 ## Para continuar
 
-O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.
+No grupo Produteiros de Plantão tem PM, PO, designer e agilista de várias empresas discutindo carreira e o dia a dia de cada papel.
 
 👉 Entra no grupo: https://t.me/produteirosdeplantao

@@ -1,3 +1,5 @@
+# RASCUNHO — página do site (não publicar sem ok)
+
 slug: /salario-product-manager
 title (até 60): Salário de Product Manager em 2026: quanto ganha
 meta description (até 155): Quanto ganha um Product Manager no Brasil em 2026, por senioridade e por empresa, com as fontes e a explicação de por que os números divergem tanto.
@@ -9,7 +11,7 @@ Quanto ganha um Product Manager no Brasil? Depende de qual número você olha, e
 
 ## Os três números, com a fonte de cada um
 
-**R$ 11.207 por mês** é a média do Portal Salário, com dados oficiais do CAGED (21.026 profissionais CLT admitidos e desligados nos últimos 12 meses, atualizado em dezembro de 2026). Nessa base, a mediana é R$ 7.430, o piso R$ 4.394 e o teto R$ 25.175, para jornada de 43 horas.
+**R$ 11.207 por mês** é a média do Portal Salário, com dados oficiais do CAGED (21.026 profissionais CLT admitidos e desligados nos últimos 12 meses; página atualizada em 03/12/2026). Nessa base, a mediana é R$ 7.430, o piso R$ 4.394 e o teto R$ 25.175, para jornada de 43 horas.
 
 **R$ 13.011 por mês** é a remuneração média estimada do Panorama 2026–2027 da PM3, pesquisa com mais de 2 mil respostas de profissionais de produto.
 
@@ -39,7 +41,7 @@ Um ponto que costuma passar batido: na mesma base, o PJ aparece 31% abaixo do CL
 
 ## Por empresa
 
-A mesma base traz mediana por empresa, e a diferença entre elas é grande. Entre as com mais registros: Itaú Unibanco, R$ 19.648 (30 salários); iFood, R$ 21.106 (23); Stone, R$ 15.399 (16). São amostras pequenas por empresa: use como referência de ordem de grandeza, não como valor exato daquela vaga.
+A mesma base traz mediana por empresa, e a diferença entre elas é grande. Entre as com mais registros: iFood, mediana de R$ 21.106 (23 salários); Itaú Unibanco, R$ 19.648 (30); Stone, R$ 15.399 (16). São amostras pequenas por empresa: use como referência de ordem de grandeza, não como valor exato daquela vaga.
 
 ## Como usar isso numa negociação
 
@@ -58,8 +60,16 @@ A mesma base traz mediana por empresa, e a diferença entre elas é grande. Entr
 
 **Os dados são de quando?** Todos os números desta página são de dezembro de 2026, com as fontes citadas acima. Salário muda; confira a data antes de usar.
 
+## Fontes
+
+- Portal Salário (dados do CAGED), Product Manager CBO 1423-15, página atualizada em 03/12/2026: https://www.salario.com.br/profissao/product-manager-cbo-142315/
+- PM3, Panorama do Mercado de Produto 2026-2027: https://panoramas.pm3.com.br/ e o resumo publicado em 04/11/2026: https://pm3.com.br/blog/quanto-ganha-quem-trabalha-com-produto-no-brasil/
+- Salário Transparente, Product Manager (recalculado em 27/12/2026): https://salariotransparente.com.br/salarios/product-manager
+- Salário Transparente, Product Owner (recalculado em 25/12/2026): https://salariotransparente.com.br/salarios/product-owner
+- Números conferidos em 28/12/2026. O Portal Salário é atualizado todo mês: reconferir antes de cada publicação.
+
 ## Para continuar
 
-O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.
+No grupo Produteiros de Plantão tem PM, PO e designer de várias empresas conversando sobre carreira, faixa salarial e vaga aberta, todos os dias.
 
 👉 Entra no grupo: https://t.me/produteirosdeplantao

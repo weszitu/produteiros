@@ -1,3 +1,5 @@
+# RASCUNHO — página do site (não publicar sem ok do Wesley ao plano)
+
 slug: /o-que-faz-um-product-designer
 title (até 60): O que faz um Product Designer: o dia a dia do papel
 meta description (até 155): O que um Product Designer faz no dia a dia, a diferença para UX/UI e para Product Manager, e o que se espera de júnior, pleno e sênior.
@@ -62,8 +64,14 @@ O que pesa na entrevista não é a quantidade de telas no portfólio. É você c
 
 **Preciso de faculdade de design?** Ajuda, mas não é o que decide. Portfólio com raciocínio claro e experiência real pesam mais.
 
+## Fontes
+
+- Nielsen Norman Group, "UX Disciplines: Glossary" (Raluca Budiu, 23/10/2026), definições de UX, UI e design de interação: https://www.nngroup.com/articles/ux-disciplines-glossary/
+- Nielsen Norman Group, "The Product Triad: Design's Role" (Pavel Samsonov, 18/07/2025), sobre o trio produto, design e engenharia: https://www.nngroup.com/articles/the-product-triad-designs-role/
+- Consulta em 28/12/2026. O guia descreve prática de mercado; não usa números.
+
 ## Para continuar
 
-O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.
+No grupo Produteiros de Plantão tem designer, PM, PO e agilista de várias empresas trocando referência, portfólio e vaga todos os dias.
 
 👉 Entra no grupo: https://t.me/produteirosdeplantao

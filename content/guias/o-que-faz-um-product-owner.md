@@ -1,3 +1,5 @@
+# RASCUNHO — página do site (não publicar sem ok)
+
 slug: /o-que-faz-um-product-owner
 title (até 60): O que faz um Product Owner: o dia a dia do papel
 meta description (até 155): O que um Product Owner faz de verdade no dia a dia, o que não é função dele e a diferença para Product Manager, em linguagem de quem trabalha na área.
@@ -61,8 +63,14 @@ Em todos, o que pesa na entrevista é a mesma coisa: você consegue contar um pr
 
 **Qual a diferença de PO para Scrum Master?** O Scrum Master cuida do processo e das pessoas trabalhando bem juntas. O PO cuida do que está sendo construído.
 
+## Fontes
+
+- Scrum Guide (Ken Schwaber e Jeff Sutherland), definição do papel de Product Owner e do Product Backlog: https://scrumguides.org/scrum-guide.html
+- Silicon Valley Product Group, "Product Manager vs. Product Owner" (Marty Cagan): https://www.svpg.com/product-manager-vs-product-owner/
+- Consulta em 28/12/2026. O guia descreve prática de mercado; não usa números.
+
 ## Para continuar
 
-O Produteiros de Plantão é a comunidade de PM, PO, design e agile no Telegram. As vagas abertas saem no canal de vagas.
+No grupo Produteiros de Plantão tem PM, PO, designer e agilista de várias empresas trocando dúvida de carreira todos os dias, além de vagas abertas e notícias de produto.
 
 👉 Entra no grupo: https://t.me/produteirosdeplantao
