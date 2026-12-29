@@ -959,31 +959,31 @@ def build_creator():
 <h2>Trajetória</h2>
 
 <h3>Nubank <span>jul/2022 até hoje · produto de plataforma e IA</span></h3>
-<p>Entrei em julho de 2022 como o primeiro PM da área de engenharia de TI do Nubank. Na prática, era criar a função do zero: montar a estratégia de produto de uma estrutura com mais de 200 pessoas, 14 produtos em estágios diferentes e 8 mil Nubankers do outro lado usando o que a gente entregava. A frente que mais me marcou nesse começo foi a plataforma que cuida do provisionamento de dispositivos no mundo inteiro, a base do Nu Anywhere: produto que ninguém vê, mas que decide se uma pessoa consegue trabalhar no primeiro dia.</p>
-<p>Hoje lidero duas squads e seis packs na plataforma de AI Services. O AskNu, assistente interno de IA que levei do conceito à escala, chegou a 5 mil pessoas e 280 mil mensagens em seis meses de operação, com 96% de deflexão de chamado e resposta em 9 segundos onde antes eram 30 minutos procurando no Confluence ou 8 horas esperando um ticket. O que me interessa de verdade nesse produto não é o número: é ter colocado governança de precisão e recall junto com a entrega, para a IA não virar caixa-preta que ninguém consegue auditar. Agora estou enfiado em protocolos MCP e comunicação entre agentes.</p>
+<p>Entrei em julho de 2022 como o primeiro PM da área de engenharia de TI, para montar a estratégia de produto de uma estrutura com mais de 200 pessoas e 8 mil usuários internos.</p>
+<p>Hoje lidero duas squads na plataforma de AI Services. Levei o AskNu, assistente interno de IA, do conceito a 5 mil pessoas e 280 mil mensagens em seis meses, com 96% de deflexão de chamado e resposta em 9 segundos onde antes era meia hora de busca ou 8 horas de ticket. O que me interessa ali é a governança de precisão e recall junto com a entrega: IA que ninguém consegue auditar não serve.</p>
 
 <h3>iFood <span>out/2020 a jun/2022 · produto digital de experiência do cliente</span></h3>
-<p>No iFood cuidei de produto de CX: a plataforma de métricas de NPS, CES, CR e CSAT que a empresa usa para saber se o atendimento funcionou, análise em data lake, evolução das plataformas de Zendesk e Salesforce, migração de operação de atendimento e testes A/B/C. Foi onde aprendi a tratar operação de atendimento como produto, com dono, roadmap e métrica, e não como centro de custo que só apaga incêndio.</p>
+<p>Cuidei da plataforma de métricas de experiência (NPS, CES, CR, CSAT) e da evolução de Zendesk e Salesforce. Foi onde aprendi a tratar atendimento como produto, com dono e roadmap, e não como centro de custo.</p>
 
 <h3>Produteiros de Plantão <span>abr/2021 até hoje · comunidade</span></h3>
-<p>Comecei em 2021 para devolver o que a comunidade de produto me deu no início da carreira. Virou grupo, canal de vagas, canal de notícias e este site. O que faço aqui é curadoria: escolher o que entra, com que critério, e o que fica de fora. Vaga fantasma não passa, notícia sem fonte não passa, e número sem data não passa.</p>
+<p>Comecei em 2021 para devolver o que a comunidade me deu no início da carreira. Hoje é grupo, canal de vagas, canal de notícias e este site, com um critério fixo: vaga fantasma não passa, notícia sem fonte não passa, número sem data não passa.</p>
 
 <h3>Sorte Online (LottoCap) <span>ago/2019 a out/2020 · PM do LottoCap</span></h3>
-<p>Fui o PM do LottoCap, o título de capitalização digital do grupo Sorte Online, no começo do produto. Era e-commerce com uma camada de regra legal em cima: o desafio era equilibrar ativação e retenção com o que a regulamentação de capitalização permitia. Trabalhei junto de desenvolvimento, marketing, design e fornecedores de tecnologia, definindo requisito de produto interno e de experiência de compra, e rodando A/B/C com Tag Manager, Optimize e Optimizely. Aprendi ali que produto regulado não é produto pior: é produto com menos espaço para improviso.</p>
+<p>Fui o PM do LottoCap, o título de capitalização digital do grupo, no começo do produto: e-commerce com regra legal em cima, equilibrando ativação e retenção. Aprendi que produto regulado não é produto pior, é produto com menos espaço para improviso.</p>
 
 <h3>Escale <span>abr/2018 a ago/2019 · de implementação a produto de dados</span></h3>
-<p>Na Escale comecei implementando processos e sistemas e terminei como analista de produto de dados. Foi onde entendi que painel não é relatório, é produto: fiz o painel de operação com funil e quebra de KPI, o de pagamento de comissão usado por cerca de 250 pessoas por dia e o de TM que sustentava decisão de headcount da operação. Também fiz rollout de Zendesk e Twilio para centenas de usuários e treinamento para o time aprender a usar Looker.</p>
+<p>Comecei implementando sistemas e terminei como analista de produto de dados. Foi onde entendi que painel não é relatório, é produto: fiz o painel de comissão usado por cerca de 250 pessoas por dia e o que sustentava decisão de headcount da operação.</p>
 
 <h3>Atos <span>jul/2015 a abr/2018 · de trainee a Bid Manager &amp; PMO</span></h3>
-<p>Entrei como trainee de PMO e saí como Bid Manager &amp; PMO. Estruturei o PMO de uma linha de serviço em três frentes (pessoas, finanças e pipeline), controlando mais de 120 profissionais, construindo ferramenta de controle de horas e de WIP/ReWIP e acompanhando propostas técnicas e comerciais. Foi a escola de transformar processo bagunçado em rotina que outra pessoa consegue seguir sem mim. Ganhei um Accolade Bronze no caminho.</p>
+<p>Entrei como trainee e saí como Bid Manager &amp; PMO, estruturando o PMO de uma linha de serviço e controlando mais de 120 profissionais. Foi a escola de transformar processo bagunçado em rotina que outra pessoa consegue seguir.</p>
 
 <h3>BeAR Tech e plim <span>2017 a 2018 · co-fundador das duas</span></h3>
-<p>Em 2017 e 2018 fui co-fundador de duas startups ao mesmo tempo em que trabalhava: a BeAR Tech, de soluções mobile, e a plim, ainda em fase de conceito. Cuidei de estratégia de negócio, produto e gestão de projeto, incluindo cronograma, desenvolvimento e entrega. Foi a escola mais rápida e a mais desconfortável que tive.</p>
+<p>Fui co-fundador das duas em 2017 e 2018, ao mesmo tempo em que trabalhava. A escola mais rápida e a mais desconfortável que tive.</p>
 
 <h3>Assist Card <span>jun/2012 a jul/2015 · onde comecei</span></h3>
-<p>Comecei em 2012 na Assist Card, em suporte comercial e depois em vendas diretas: planilha de acompanhamento diário de venda, relatório para a liderança, processo de chargeback e reembolso, e as primeiras parcerias da área. Foi onde aprendi a olhar o número antes de opinar, hábito que carrego até hoje.</p>
+<p>Comecei em 2012 em suporte comercial e depois vendas diretas, entre planilha de venda, relatório e chargeback. Foi onde aprendi a olhar o número antes de opinar.</p>
 
-<p class="note">A versão com cargo e data em cada linha está no <a href="https://www.linkedin.com/in/weszitu" rel="nofollow noopener" target="_blank">LinkedIn</a>. Aqui é a versão de como cada frente me formou.</p>
+<p class="note">A versão com cargo e data em cada linha está no <a href="https://www.linkedin.com/in/weszitu" rel="nofollow noopener" target="_blank">LinkedIn</a>. Aqui é como cada frente me formou.</p>
 
 <h2>Formação</h2>
 <ul class="plain">
