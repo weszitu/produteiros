@@ -259,6 +259,8 @@ def ingest(path):
                 skipped += 1
                 continue
             cargo = e.get("area") if e.get("area") in {c[0] for c in CARGO_RULES} else classify(e["title"], e["company"])
+            if not e["place"] and e.get("modelo"):
+                e["place"] = {"remoto": "Remoto", "hibrido": "Híbrido", "presencial": "Presencial"}.get(e["modelo"].strip().lower(), "")
             if not cargo:
                 skipped += 1
                 continue
