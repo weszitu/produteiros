@@ -571,11 +571,16 @@ def build_job(job, jobs):
                       f'<p class="more"><a href="{page_link("cargo/" + job.get("cargo", ""))}">Mais vagas em {esc(cargo.get("name", "").lower())}</a></p></section>')
     blurb = (job.get("blurb") or "").strip()
     indexed = bool(blurb)
+    ficha = job.get("ficha") or {}
     facts = [
         ("Empresa", job.get("company", "")),
         ("Local", job.get("place", "")),
         ("Modelo", {"remoto": "Remoto", "hibrido": "Híbrido", "presencial": "Presencial"}.get(job.get("mode", ""), job.get("mode", ""))),
         ("Área", cargo.get("name", "")),
+        ("Nível", ficha.get("nivel", "")),
+        ("Contrato", ficha.get("contrato", "")),
+        ("Candidaturas até", ficha.get("prazo", "")),
+        ("Afirmativa", ficha.get("afirmativa", "")),
         ("Publicada em", br_date(job.get("posted_at", ""))),
     ]
     facts_html = "".join(
@@ -1200,11 +1205,18 @@ def main():
     bpath = ROOT / "content" / "blurbs.json"
     if bpath.exists():
         blurbs = json.loads(bpath.read_text(encoding="utf-8"))
+    fichas = {}
+    fpath = ROOT / "content" / "vagas_ficha.json"
+    if fpath.exists():
+        fichas = json.loads(fpath.read_text(encoding="utf-8"))
     for j in jobs:
         b = blurbs.get(str(j.get("msg_id", "")))
         if b:
             j["blurb"] = b
-        j["place"] = (j.get("place") or "").replace("\n🔗", "").replace("🔗", "").strip().replace("Brazil", "Brasil")
+        f = fichas.get(str(j.get("msg_id", "")))
+        if f:
+            j["ficha"] = f
+        j["place"] = (j.get("place") or "").replace("\n🔗", "").replace("🔗", "").strip().replace("Brazil", "Brasil").replace("(Remote)", "(remoto)")
     guias = load_guias()
     guias.sort(key=lambda g: (0 if g.get("principal") else 1, g.get("published", ""), g["slug"]))
     GUIAS = guias
