@@ -880,7 +880,7 @@ def build_semana(jobs, guias):
         linhas = "".join(
             f'<li><a class="job" href="{page_link("vaga/" + j["slug"])}">'
             f'<span class="job-title">{esc(nice_title(j["title"]))}</span>'
-            f'<span class="job-meta">{esc(j.get("company", ""))} · {esc(j.get("place", ""))} · {esc(data_br(j.get("posted_at", "")))}</span></a></li>'
+            f'<span class="job-meta">{esc(" · ".join(x for x in [j.get("company",""), j.get("place",""), data_br(j.get("posted_at",""))] if x))}</span></a></li>'
             for j in lista
         )
         blocos.append(f'<section class="box"><h2>{esc(c["name"])} <span class="count">{len(lista)}</span></h2><ul class="jobs">{linhas}</ul></section>')

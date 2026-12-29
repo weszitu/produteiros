@@ -107,6 +107,16 @@ def slugify(s):
     return s.strip("-")[:70]
 
 
+def removidas():
+    fp = os.path.join(ROOT, "content", "vagas_removidas.json")
+    if not os.path.exists(fp):
+        return set()
+    try:
+        return set(int(x) for x in json.load(open(fp, encoding="utf-8")).get("ids", []))
+    except Exception:
+        return set()
+
+
 def load():
     if os.path.exists(DATA):
         return json.load(open(DATA, encoding="utf-8"))
@@ -143,7 +153,7 @@ def add(state, msg_id, page=None):
     cargo = classify(parsed["title"], parsed["company"])
     if not cargo:
         return False
-    if msg_id in {j["msg_id"] for j in state["jobs"]}:
+    if msg_id in {j["msg_id"] for j in state["jobs"]} or msg_id in removidas():
         return False
     state["jobs"].append({
         "msg_id": msg_id,
@@ -206,7 +216,8 @@ def ingest(path):
                 files.append(os.path.join(p, f))
     else:
         files = [p]
-    existentes_ids = {j["msg_id"] for j in state["jobs"]}
+    bloqueadas = removidas()
+    existentes_ids = {j["msg_id"] for j in state["jobs"]} | bloqueadas
     existentes_urls = {j.get("url", "").strip().lower() for j in state["jobs"] if j.get("url")}
     existentes_chave = {(j["title"].strip().lower(), j.get("company", "").strip().lower()) for j in state["jobs"]}
     added = skipped = 0
@@ -237,7 +248,7 @@ def ingest(path):
             if not e["title"]:
                 skipped += 1
                 continue
-            if e["msg_id"] and e["msg_id"] in existentes_ids:
+            if e["msg_id"] and (e["msg_id"] in existentes_ids or e["msg_id"] in bloqueadas):
                 skipped += 1
                 continue
             if e["url"] and e["url"].strip().lower() in existentes_urls:
