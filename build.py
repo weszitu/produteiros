@@ -927,7 +927,7 @@ def build_comecando(jobs, guias):
     return len(jr)
 
 
-PUBLICAR_CREATOR = False
+PUBLICAR_CREATOR = True
 
 
 def build_creator():
@@ -941,9 +941,9 @@ def build_creator():
   <p class="lead">Lead PM no Nubank de dia, produteiro de plantão sempre.</p>
 </section>
 <section class="box article">
-<p>E aí! Sou engenheiro de computação de formação e PM por escolha (e teimosia). Tenho mais de 10 anos de estrada entre consultoria, startup e produto digital — 14 anos e 4 meses de carreira, se você contar desde o primeiro crachá.</p>
+<p>E aí! Sou engenheiro de computação de formação e PM por escolha (e teimosia). Comecei a trabalhar em 2012, em suporte comercial, e desde então são mais de 14 anos entre consultoria, startup e produto digital.</p>
 
-<p>Passei pelo iFood entre 2020 e 2022, cuidando de produto digital de experiência do cliente, e tô no Nubank desde 2022. Lá virei Technical Product Manager, depois Senior Technical Product Manager e hoje sou Lead Technical Product Manager, mexendo com IA, plataforma, dados e experiência do cliente.</p>
+<p>Passei pelo iFood entre 2020 e 2022, cuidando de produto digital de experiência do cliente, e tô no Nubank desde julho de 2022. Lá entrei como Technical Product Manager, virei Senior Product Manager de AI Services e hoje sou Lead Product Manager da plataforma de AI Services, mexendo com IA, plataforma, dados e experiência do cliente.</p>
 
 <p>Meu rolê favorito é a descoberta: entender o problema antes de sair discutindo solução. E como venho de CX e dados, prefiro número na mesa a opinião gritada na sala.</p>
 
@@ -953,10 +953,30 @@ def build_creator():
 
 <h2>Trajetória</h2>
 <ul class="plain">
-  <li><strong>Nubank</strong> — desde 2022. Technical Product Manager, depois Senior Technical Product Manager e hoje Lead Technical Product Manager, em produto técnico e de plataforma.</li>
-  <li><strong>iFood</strong> — 2020 a 2022, produto digital de experiência do cliente.</li>
+  <li><strong>Nubank</strong> — desde julho de 2022, em produto técnico e de plataforma. Entrei como Technical Product Manager (jul/2022 a mai/2025), fui Senior Product Manager de AI Services (jun/2024 a mai/2025) e desde abril de 2025 sou Lead Product Manager da plataforma de AI Services.</li>
+  <li><strong>iFood</strong> — outubro de 2020 a junho de 2022, como Product Manager de produto digital de experiência do cliente.</li>
   <li><strong>Produteiros de Plantão</strong> — desde abril de 2021, criador e curador da comunidade.</li>
-  <li><strong>Antes disso</strong> — consultoria, startups e negócios novos, em transformação digital e melhoria contínua.</li>
+  <li><strong>Sorte Online (LottoCap)</strong> — agosto de 2019 a outubro de 2020, Product Manager do LottoCap, o título de capitalização digital do grupo.</li>
+  <li><strong>Escale</strong> — abril de 2018 a agosto de 2019: implementação de sistemas e processos e depois produto de dados.</li>
+  <li><strong>Atos</strong> — julho de 2015 a abril de 2018: trainee, analista de PMO e depois Bid Manager &amp; PMO na consultoria.</li>
+  <li><strong>BeAR Tech e plim</strong> — co-fundador das duas, entre 2017 e 2018, em soluções mobile e estratégia de negócio.</li>
+  <li><strong>Assist Card</strong> — junho de 2012 a julho de 2015, onde comecei, em suporte comercial e depois vendas diretas.</li>
+</ul>
+
+<h2>Formação</h2>
+<ul class="plain">
+  <li><strong>FIAP</strong> — Engenharia de Computação, 2015 a 2019.</li>
+  <li><strong>Reforge</strong> — Product Strategy Program, janeiro a junho de 2022.</li>
+  <li><strong>Tera</strong> — Digital Product Leadership, 2021.</li>
+  <li><strong>Product School</strong> — Product Masterclass: Managing Culture in Product Teams (2021) e How to Build Digital Products (2020).</li>
+  <li><strong>One Way Línguas</strong> — inglês, 2008 a 2013.</li>
+</ul>
+
+<h2>Certificações</h2>
+<ul class="plain">
+  <li><strong>Product Manifesto</strong> — Product School, outubro de 2021.</li>
+  <li><strong>Scrum Foundation Professional Certificate (SFPC)</strong> — Certiprof, junho de 2020.</li>
+  <li><strong>How to Build Digital Products</strong> — Product School, maio de 2020.</li>
 </ul>
 
 <h2>O que eu faço hoje</h2>
@@ -976,7 +996,7 @@ def build_creator():
 
 <h2>Números</h2>
 <ul class="plain">
-  <li><strong>14 anos e 4 meses</strong> de carreira, somando consultoria, startups e produto.</li>
+  <li><strong>Mais de 14 anos</strong> de carreira desde 2012, somando consultoria, startups e produto.</li>
   <li><strong>Desde abril de 2021</strong> à frente do Produteiros de Plantão.</li>
   <li><strong>4 mil seguidores</strong> no LinkedIn.</li>
 </ul>
@@ -999,7 +1019,7 @@ def build_creator():
   <li><a href="{NEWS_CH}" target="_blank" rel="noopener" data-goatcounter-click="canal-noticias">Canal de notícias</a></li>
 </ul>
 </section>
-{fontes_block([("Perfil público no LinkedIn (consultado em 28/12/2026)", "https://www.linkedin.com/in/weszitu")], "Trajetória, ferramentas e números vêm do perfil público. Números de salário e de mercado ficam nos guias e na página de salários, cada um com a fonte.")}
+{fontes_block([("Perfil no LinkedIn (consultado em 28/12/2026)", "https://www.linkedin.com/in/weszitu")], "Trajetória, formação, certificações, ferramentas e números vêm do perfil no LinkedIn, consultado em 28/12/2026. Números de salário e de mercado ficam nos guias e na página de salários, cada um com a fonte.")}
 {share_row("wesley", "Wesley Santos, criador do Produteiros de Plantão")}
 {invite_block()}
 """
@@ -1007,14 +1027,15 @@ def build_creator():
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Wesley Santos",
-        "jobTitle": "Lead Technical Product Manager",
+        "jobTitle": "Lead Product Manager, AI Services Platform",
         "worksFor": {"@type": "Organization", "name": "Nubank"},
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "FIAP"},
         "url": canonical("wesley"),
         "sameAs": ["https://www.linkedin.com/in/weszitu", "https://www.instagram.com/weszitu", "https://t.me/weszitu", GROUP],
     }
     write(
         "wesley/index.html",
-        layout("wesley", "Wesley Santos: quem faz o Produteiros de Plantão", "Wesley Santos, Lead Technical Product Manager no Nubank e criador do Produteiros de Plantão: trajetória, temas, ferramentas e contato.", body, ld, noindex=True),
+        layout("wesley", "Wesley Santos: quem faz o Produteiros de Plantão", "Wesley Santos, Lead Product Manager no Nubank e criador do Produteiros de Plantão: trajetória, formação, certificações, temas, ferramentas e contato.", body, ld),
     )
 
 
@@ -1155,7 +1176,7 @@ def build_semana(jobs, guias):
 
 def build_sitemap(guias, jobs, noticias):
     today = NOW.strftime("%Y-%m-%d")
-    urls = [("", "1.0", "daily", today), ("salarios", "0.9", "weekly", today), ("vagas/remoto", "0.8", "daily", today), ("vagas/presencial", "0.8", "daily", today), ("vagas/hibrido", "0.8", "daily", today), ("semana", "0.9", "weekly", today), ("comecando", "0.9", "weekly", today), ("guias", "0.8", "weekly", today), ("noticias", "0.7", "daily", today), ("sobre", "0.3", "monthly", today)]
+    urls = [("", "1.0", "daily", today), ("salarios", "0.9", "weekly", today), ("vagas/remoto", "0.8", "daily", today), ("vagas/presencial", "0.8", "daily", today), ("vagas/hibrido", "0.8", "daily", today), ("semana", "0.9", "weekly", today), ("comecando", "0.9", "weekly", today), ("guias", "0.8", "weekly", today), ("noticias", "0.7", "daily", today), ("sobre", "0.3", "monthly", today), ("wesley", "0.6", "monthly", today)]
     urls += [(f"guia/{g['slug']}", "0.9", "monthly", (g.get("updated") or g.get("published") or today)) for g in guias]
     urls += [(f"cargo/{c['slug']}", "0.7", "daily", today) for c in CFG["cargos"]]
     urls += [(f"noticia/{n['slug']}", "0.6", "monthly", n.get("date", today)[:10]) for n in noticias]
