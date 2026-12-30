@@ -1249,6 +1249,7 @@ def build_sitemap(guias, jobs, noticias):
         for p, pr, cf, lm in urls
     )
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>\n')
+    write("sitemap.txt", "\n".join(canonical(p) for p, _pr, _cf, _lm in urls) + "\n")
     write(
         "sitemap-index.xml",
         '<?xml version="1.0" encoding="UTF-8"?>\n'
