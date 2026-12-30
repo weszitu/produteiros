@@ -1,5 +1,15 @@
 [
   {
+    "slug": "voz-no-trabalho-ditado-ia-escritorio",
+    "title": "Profissional trocou o teclado pela voz, e o escritório virou sala de prompt",
+    "source": "Exame",
+    "date": "2026-12-30",
+    "url": "https://exame.com/inteligencia-artificial/digitar-virou-coisa-do-passado-por-que-profissionais-estao-conversando-em-voz-alta-com-a-ia/",
+    "channel_url": "https://t.me/produteirozinho/497",
+    "summary": "Reportagem do Business Insider, resumida pela Exame, mostra gente ditando para a IA no trabalho: confusão entre colegas, disputa por cabine e atrito de privacidade. Estudo de 2016 mediu ditado três vezes mais rápido que digitar em inglês.",
+    "body_md": "Profissionais estão trocando o teclado pela voz para conversar com a IA, e o hábito já mexe com o escritório. Reportagem do Business Insider, resumida pela Exame, relata gente ditando em voz alta no trabalho, conversas que se cruzam, confusão entre colegas e disputa por cabine de telefone.\n\nA velocidade explica parte do movimento. Um estudo de 2016 da Universidade Stanford com a Universidade de Washington e a Baidu concluiu que o ditado foi três vezes mais rápido que a digitação em inglês, com a ressalva de que o teste usou frases curtas em celular. A outra parte é contexto: falando, a pessoa explica o problema sem já organizar em texto, e a instrução sai mais completa, o que melhora a resposta.\n\nOs desafios também aparecem na reportagem. Falar alto expõe informação que deveria ser privada, atrapalha quem está por perto e cria constrangimento em ambiente compartilhado. A projeção citada é que voz vire a forma principal de interação com IA até 2028, mas hoje só 14% das pessoas preferem falar.\n\n## Por que isso importa para produto\n\nVoz não é só um campo de entrada, é um contexto. Quem projeta ditado precisa decidir onde ele pode acontecer (rua, carro, mesa compartilhada, open space) e o que o produto faz quando não pode: segurar o áudio, sugerir texto, avisar quem está em volta. O constrangimento de falar alto no escritório é o novo atrito de adoção, e ele não aparece em teste de usabilidade feito em sala silenciosa.\n\n## Fontes\n\n- [Digitar virou coisa do passado? Por que profissionais estão conversando em voz alta com a IA — Exame, 30/12/2026](https://exame.com/inteligencia-artificial/digitar-virou-coisa-do-passado-por-que-profissionais-estao-conversando-em-voz-alta-com-a-ia/)\n"
+  },
+  {
     "slug": "custo-token-ia-2027-mais-barato-usar-mais-caro-construir",
     "title": "Consumo de token subiu 89% e o gasto ficou parado: a conta da IA mudou",
     "source": "TechCrunch",
