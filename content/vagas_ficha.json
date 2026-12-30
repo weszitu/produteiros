@@ -528,5 +528,46 @@
   },
   "4905": {
     "nivel": "Sênior"
+  },
+  "4907": {
+    "nivel": "Pleno"
+  },
+  "4909": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "PJ",
+    "nivel": "Sênior",
+    "prazo": "01/01/2027"
+  },
+  "4910": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "CLT",
+    "nivel": "Especialista",
+    "prazo": "31/12/2026"
+  },
+  "4911": {
+    "nivel": "Sênior"
+  },
+  "4913": {
+    "nivel": "Pleno"
+  },
+  "4914": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "CLT",
+    "nivel": "Sênior",
+    "prazo": "28/02/2027"
+  },
+  "4915": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "nivel": "Sênior"
+  },
+  "4916": {
+    "afirmativa": "Exclusiva para pessoas com deficiência",
+    "nivel": "Júnior (I)"
+  },
+  "4917": {
+    "nivel": "Sênior"
+  },
+  "4918": {
+    "nivel": "Sênior"
   }
 }
