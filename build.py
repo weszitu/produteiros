@@ -1250,6 +1250,13 @@ def build_sitemap(guias, jobs, noticias):
     )
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>\n')
     write(
+        "sitemap-index.xml",
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        f'<sitemap><loc>{canonical("")}sitemap.xml</loc><lastmod>{today}</lastmod></sitemap>'
+        '</sitemapindex>\n',
+    )
+    write(
         "robots.txt",
         f"User-agent: *\nAllow: /\nDisallow: {BASE_PATH}/vagas/\n\nSitemap: {canonical('')}sitemap.xml\n",
     )
