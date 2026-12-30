@@ -569,5 +569,66 @@
   },
   "4918": {
     "nivel": "Sênior"
+  },
+  "4919": {},
+  "4920": {
+    "nivel": "Especialista I"
+  },
+  "4922": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "CLT",
+    "prazo": "31/01/2027"
+  },
+  "4923": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "CLT",
+    "prazo": "31/12/2026"
+  },
+  "4924": {},
+  "4925": {
+    "nivel": "Sênior"
+  },
+  "4926": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "CLT",
+    "nivel": "Pleno",
+    "prazo": "28/02/2027"
+  },
+  "4927": {
+    "nivel": "Especialista"
+  },
+  "4928": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "PJ",
+    "nivel": "Pleno",
+    "prazo": "28/02/2027"
+  },
+  "4929": {
+    "nivel": "Staff"
+  },
+  "4930": {},
+  "4931": {
+    "nivel": "Sênior"
+  },
+  "4932": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "CLT",
+    "nivel": "Júnior",
+    "prazo": "13/02/2027"
+  },
+  "4933": {
+    "nivel": "Estágio"
+  },
+  "4934": {
+    "nivel": "Júnior"
+  },
+  "4935": {
+    "nivel": "Júnior"
+  },
+  "4936": {
+    "nivel": "Sênior"
+  },
+  "4937": {
+    "nivel": "Sênior"
   }
 }
