@@ -486,5 +486,47 @@
   "4892": {
     "nivel": "Estágio",
     "prazo": "14/02/2027"
+  },
+  "4894": {
+    "nivel": "Especialista I"
+  },
+  "4895": {
+    "nivel": "Liderança (GPM)"
+  },
+  "4896": {
+    "nivel": "Pleno"
+  },
+  "4898": {
+    "contrato": "CLT",
+    "nivel": "Pleno",
+    "prazo": "31/12/2026"
+  },
+  "4899": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "CLT",
+    "prazo": "02/02/2027"
+  },
+  "4900": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "CLT",
+    "prazo": "31/03/2027"
+  },
+  "4901": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "PJ",
+    "nivel": "Sênior",
+    "prazo": "30/04/2027"
+  },
+  "4902": {},
+  "4903": {
+    "nivel": "Sênior"
+  },
+  "4904": {
+    "afirmativa": "Aberta também para pessoas com deficiência",
+    "contrato": "CLT",
+    "prazo": "01/02/2027"
+  },
+  "4905": {
+    "nivel": "Sênior"
   }
 }

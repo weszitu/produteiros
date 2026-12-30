@@ -57,9 +57,13 @@ def urls():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=200)
+    ap.add_argument("--ids", default="", help="msg_ids separados por virgula (ex: 4894,4895)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     todo = urls()[: a.limit]
+    if a.ids:
+        want = {i.strip() for i in a.ids.split(",") if i.strip()}
+        todo = [u for u in todo if any(("-" + w + "/") in u for w in want)]
     print(f"{len(todo)} URLs de vaga para enviar")
     if a.dry_run:
         return
