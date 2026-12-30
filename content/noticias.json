@@ -1,5 +1,15 @@
 [
   {
+    "slug": "anthropic-umber-finch-claude-telemetria",
+    "title": "Anthropic tirou do app um módulo que vasculhava o computador sem avisar",
+    "source": "The Verge",
+    "date": "2026-12-30",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+    "channel_url": "https://t.me/produteirozinho/495",
+    "summary": "Um desenvolvedor achou o módulo \"Umber Finch\" no Claude Desktop: 153 consultas ao sistema e um relatório de 136 campos. A Anthropic disse que era teste antifraude, encerrou o teste, removeu o código e passou a apagar os dados.",
+    "body_md": "O desenvolvedor WildVariable encontrou no Claude Desktop um módulo não documentado chamado \"Umber Finch\". Segundo o relato que ele publicou, o código fez 153 consultas nativas ao sistema do computador e gerou um relatório com 136 campos, de especificação de hardware e software de segurança até atividade do usuário. A comunidade chamou de spyware.\n\nA Anthropic confirmou: era um teste de prevenção a fraude, rodou entre 15 e 27 de dezembro em menos de 10% das contas Free, Pro, Max e Ultra, e não leu conversas, documentos nem o que a pessoa digitou. A empresa diz que o teste começou depois de um pico de abuso, incluindo contas falsas criadas para serem vendidas a quem não tem acesso ao Claude Desktop ou já foi banido. Depois do barulho, encerrou o teste, removeu o código e passou a apagar os dados coletados.\n\nNo próprio texto de atualização, a Anthropic admite que o código \"era mais amplo do que o teste exigia\" e que gerou confusão sobre quais dados estavam sendo coletados e por quê. Quem usa o app precisa atualizar para a versão mais recente para tirar o código inativo.\n\n## Por que isso importa para produto\n\nTelemetria sem aviso é decisão de produto, não detalhe técnico. Quando o usuário descobre sozinho, o custo de confiança passa do dado que se queria coletar, e isso vale para qualquer feature de medição, não só para IA. A pergunta que fica para quem desenha produto: o que a gente coleta que o usuário não saberia explicar se visse a lista?\n\n## Fontes\n\n- [Anthropic removes Claude feature that silently scanned your devices — The Verge, 29/12/2026](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner)\n"
+  },
+  {
     "slug": "google-restricao-agentes-ia-workspace-fevereiro",
     "title": "Google fecha a porta dos fundos para agentes de IA de fora",
     "source": "Brazil Journal",
