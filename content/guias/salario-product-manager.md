@@ -19,6 +19,8 @@ Quanto ganha um Product Manager no Brasil? Depende de qual número você olha, e
 
 ## Por que os números divergem tanto
 
+Se o seu caso é Product Owner e não PM, os números são outros: veja [quanto ganha um Product Owner](/guia/salario-product-owner), com as três bases e a diferença para PM.
+
 Porque medem coisas diferentes.
 
 - O CAGED conta todo vínculo CLT registrado no CBO de Product Manager. Entram empresas de todos os portes e regiões, jornada de 43 horas e cargos que têm o nome de PM mas fazem outra coisa. Por isso a mediana é baixa: R$ 7.430.
@@ -70,6 +72,6 @@ A mesma base traz mediana por empresa, e a diferença entre elas é grande. Entr
 
 ## Para continuar
 
-No grupo Produteiros de Plantão tem PM, PO e designer de várias empresas conversando sobre carreira, faixa salarial e vaga aberta, todos os dias.
+No grupo Produteiros de Plantão tem PM, PO e designer de várias empresas conversando sobre carreira, faixa salarial e vaga aberta.
 
 👉 Entra no grupo: https://t.me/produteirosdeplantao

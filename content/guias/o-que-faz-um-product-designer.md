@@ -72,6 +72,6 @@ O que pesa na entrevista não é a quantidade de telas no portfólio. É você c
 
 ## Para continuar
 
-No grupo Produteiros de Plantão tem designer, PM, PO e agilista de várias empresas trocando referência, portfólio e vaga todos os dias.
+No grupo Produteiros de Plantão tem designer, PM, PO e agilista de várias empresas trocando referência, portfólio e vaga.
 
 👉 Entra no grupo: https://t.me/produteirosdeplantao

@@ -65,12 +65,14 @@ Em todos, o que pesa na entrevista é a mesma coisa: você consegue contar um pr
 
 ## Fontes
 
+Quanto ganha quem faz esse trabalho: veja [salário de Product Owner em 2026](/guia/salario-product-owner).
+
 - Scrum Guide (Ken Schwaber e Jeff Sutherland), definição do papel de Product Owner e do Product Backlog: https://scrumguides.org/scrum-guide.html
 - Silicon Valley Product Group, "Product Manager vs. Product Owner" (Marty Cagan): https://www.svpg.com/product-manager-vs-product-owner/
 - Consulta em 28/12/2026. O guia descreve prática de mercado; não usa números.
 
 ## Para continuar
 
-No grupo Produteiros de Plantão tem PM, PO, designer e agilista de várias empresas trocando dúvida de carreira todos os dias, além de vagas abertas e notícias de produto.
+No grupo Produteiros de Plantão tem PM, PO, designer e agilista de várias empresas trocando dúvida de carreira, além de vagas abertas e notícias de produto.
 
 👉 Entra no grupo: https://t.me/produteirosdeplantao
