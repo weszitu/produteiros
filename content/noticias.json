@@ -1,5 +1,15 @@
 [
   {
+    "slug": "custo-token-ia-2027-mais-barato-usar-mais-caro-construir",
+    "title": "Consumo de token subiu 89% e o gasto ficou parado: a conta da IA mudou",
+    "source": "TechCrunch",
+    "date": "2026-12-30",
+    "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+    "channel_url": "https://t.me/produteirozinho/496",
+    "summary": "Desde o meio do ano o consumo de tokens cresceu 89% e o gasto total ficou estável. Pesquisa da HFS com a Rackspace mostra que só 58% dos decisores seniores veem ganho de produtividade com IA, 42% redução de custo e 21% crescimento de receita.",
+    "body_md": "O paradoxo que sustentou o boom de IA, de que uso mais barato puxa consumo maior, está perdendo força. Desde o meio do ano, o consumo de tokens cresceu 89% e o gasto total com tokens ficou estável, segundo a TechCrunch. A inteligência ficou mais barata e a eficiência comeu o crescimento que os investidores esperavam transformar em receita.\n\nDo lado de quem compra, a pergunta virou retorno. Um relatório da HFS com a Rackspace, de novembro, achou que só 58% dos decisores seniores relatam ganho de produtividade com IA, 42% relatam redução de custo e 21% relatam crescimento de receita. O JPMorgan, citado na mesma matéria, escreve que, apesar dos ganhos observados, quantificar o retorno segue difícil na conversa com clientes.\n\nDo lado de quem constrói, ficou mais caro: preço de GPU em alta, falta de componente e banco mais seletivo na hora de emprestar. Isso pressiona as neoclouds, que não têm outra receita para sustentar o capex. A aposta de 2027 é que modelo aberto \"bom o suficiente\" resolva boa parte dos casos de empresa, e que o modelo fechado mais caro precise provar o que entrega a mais.\n\n## Por que isso importa para produto\n\nPara quem constrói feature de IA, o custo de inferência caindo muda a conta de precificar e a escolha de modelo: o que era caro demais para incluir no plano passa a caber. Para quem compra, muda a régua da renovação, porque \"economizamos token\" deixou de ser argumento sozinho e o pedido agora é retorno demonstrado. Vale revisar duas coisas no próximo ciclo: qual feature de IA você cobra e qual você dá de graça, e qual número prova que ela paga a conta.\n\n## Fontes\n\n- [AI will get cheaper to use, and pricier to build, in 2027 — TechCrunch, 29/12/2026](https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/)\n"
+  },
+  {
     "slug": "anthropic-umber-finch-claude-telemetria",
     "title": "Anthropic tirou do app um módulo que vasculhava o computador sem avisar",
     "source": "The Verge",
