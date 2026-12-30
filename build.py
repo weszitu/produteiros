@@ -285,6 +285,7 @@ def layout(path, title, desc, body, jsonld=None, noindex=False, active="", og_ty
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="google-site-verification" content="-SpYlI8AQgYjTOFXcn_qZrx6L-jFMVd4Gln_F60W6sE">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
