@@ -781,5 +781,28 @@
  "5006": {
   "nivel": "III"
  },
- "5007": {}
+ "5007": {},
+ "5009": {
+  "nivel": "Group PM"
+ },
+ "5011": {},
+ "5012": {},
+ "5013": {
+  "prazo": "31/12/2026",
+  "afirmativa": "Também para PcD"
+ },
+ "5014": {},
+ "5015": {},
+ "5016": {},
+ "5017": {
+  "nivel": "II"
+ },
+ "5018": {
+  "nivel": "Especialista"
+ },
+ "5019": {},
+ "5020": {
+  "nivel": "Júnior",
+  "contrato": "Contractor (contrato internacional)"
+ }
 }
