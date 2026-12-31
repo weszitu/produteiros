@@ -51,5 +51,13 @@
     ],
     "published": "2026-12-30",
     "updated": "2026-12-30"
+  },
+  "o-que-faz-um-analista-de-produto": {
+    "cargos": [
+      "produto",
+      "agile"
+    ],
+    "published": "2026-12-31",
+    "updated": "2026-12-31"
   }
 }
