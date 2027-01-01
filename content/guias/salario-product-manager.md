@@ -13,11 +13,9 @@ Quanto ganha um Product Manager no Brasil? Depende de qual número você olha, e
 
 Short answer: **R$ 17.885 a month** (about **US$ 3.150**) is the median reported by product managers in Brazil in December 2026. The official CAGED payroll data puts the average at **R$ 11.207** (US$ 1.970) and the median at R$ 7.430 (US$ 1.310), because it counts every formally registered PM job in the country, not only tech companies. The PM3 survey estimate sits in between, at R$ 13.011 (US$ 2.290).
 
-| Source | Monthly | USD |
-|---|---|---|
-| Salário Transparente (median, self-reported) | R$ 17.885 | US$ 3.150 |
-| PM3 Panorama 2026-2027 (average) | R$ 13.011 | US$ 2.290 |
-| Portal Salário / CAGED (average) | R$ 11.207 | US$ 1.970 |
+- **Salário Transparente** (median, self-reported, Dec 2026): R$ 17.885 a month, **US$ 3.150**.
+- **PM3 Panorama 2026-2027** (average): R$ 13.011 a month, **US$ 2.290**.
+- **Portal Salário / CAGED** (average across every formal PM job): R$ 11.207 a month, **US$ 1.970**.
 
 US dollar figures use the PTAX rate of 31/12/2026, R$ 5,6768 per dollar (Banco Central do Brasil). Brazilian salaries are paid 13 times a year, so annual gross is roughly the monthly figure times 13: about US$ 41.000 at the median, US$ 26.000 on the CAGED average.
 
