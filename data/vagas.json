@@ -3219,7 +3219,98 @@
    "slug": "consultor-funcional-sap-mm-senior-5029",
    "blurb": "",
    "origem": "vagas-novas-2027-01-01-0926-6185f9a2.json"
+  },
+  {
+   "msg_id": 5031,
+   "title": "Product Manager - Auth",
+   "company": "Supabase",
+   "place": "Remote, Global",
+   "mode": "remoto",
+   "cargo": "produto",
+   "url": "https://jobs.ashbyhq.com/supabase/9a4c9984-07c7-4b47-982f-371de3f6ff50",
+   "posted_at": "2027-01-01T12:03:05",
+   "slug": "product-manager-auth-5031",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1204-819d1214.json"
+  },
+  {
+   "msg_id": 5033,
+   "title": "Desenvolvedor(a) Sênior de Research e Dados de Mercado",
+   "company": "BTG Pactual",
+   "place": "São Paulo, Brazil",
+   "mode": "",
+   "cargo": "dev",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6268453004",
+   "posted_at": "2027-01-01T12:03:20",
+   "slug": "desenvolvedor-a-senior-de-research-e-dados-de-mercado-digital-equites-5033",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1204-819d1214.json"
+  },
+  {
+   "msg_id": 5034,
+   "title": "Desenvolvedor C# - Eletronic Trading",
+   "company": "BTG Pactual",
+   "place": "São Paulo",
+   "mode": "",
+   "cargo": "dev",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6191931004",
+   "posted_at": "2027-01-01T12:03:25",
+   "slug": "desenvolvedor-c-eletronic-trading-5034",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1204-819d1214.json"
+  },
+  {
+   "msg_id": 5035,
+   "title": "Analista de Dados",
+   "company": "Instituto Social Mais Saúde",
+   "place": "São Paulo",
+   "mode": "presencial",
+   "cargo": "dados",
+   "url": "https://institutomaissaude.gupy.io/job/eyJqb2JJZCI6MTMwNTAwMzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T12:03:40",
+   "slug": "analista-de-dados-hrmj-5035",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1204-819d1214.json"
+  },
+  {
+   "msg_id": 5036,
+   "title": "Analista de Dados e Processos de Regularização Sênior",
+   "company": "Localiza&Co",
+   "place": "Belo Horizonte",
+   "mode": "híbrido",
+   "cargo": "dados",
+   "url": "https://localiza.gupy.io/job/eyJqb2JJZCI6MTI5NjAwNDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T12:03:45",
+   "slug": "analista-de-dados-e-processos-de-regularizacao-senior-belo-horizonte-m-5036",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1204-819d1214.json"
+  },
+  {
+   "msg_id": 5037,
+   "title": "Consultor Funcional SAP MM",
+   "company": "Tecban",
+   "place": "São Paulo",
+   "mode": "híbrido",
+   "cargo": "sap",
+   "url": "https://tecban.gupy.io/job/eyJqb2JJZCI6MTI3MjcyNTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T12:03:51",
+   "slug": "consultor-funcional-sap-mm-5037",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1204-819d1214.json"
+  },
+  {
+   "msg_id": 5038,
+   "title": "Analista de Infraestrutura SAP RISE",
+   "company": "RodOil",
+   "place": "Caxias do Sul",
+   "mode": "presencial",
+   "cargo": "sap",
+   "url": "https://rodoil.gupy.io/job/eyJqb2JJZCI6MTI3NDc2MjAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T12:03:56",
+   "slug": "analista-de-infraestrutura-sap-rise-rodoil-5038",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1204-819d1214.json"
   }
  ],
- "last_id": 5029
+ "last_id": 5038
 }
