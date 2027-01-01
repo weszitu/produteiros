@@ -3310,7 +3310,111 @@
    "slug": "analista-de-infraestrutura-sap-rise-rodoil-5038",
    "blurb": "",
    "origem": "vagas-novas-2027-01-01-1204-819d1214.json"
+  },
+  {
+   "msg_id": 5039,
+   "title": "Gerente de Produto Forward Deployed (FDE) - Agente de IA",
+   "company": "Atento TI",
+   "place": "Remoto",
+   "mode": "remoto",
+   "cargo": "produto",
+   "url": "https://atentoti.gupy.io/job/eyJqb2JJZCI6MTI1ODI2MDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T15:07:23",
+   "slug": "gerente-de-produto-forward-deployed-fde-agente-de-ia-5039",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1508-76f2fac3.json"
+  },
+  {
+   "msg_id": 5040,
+   "title": "Product Manager Sênior | Remoto | Brasil",
+   "company": "Pulsus",
+   "place": "Remoto",
+   "mode": "remoto",
+   "cargo": "produto",
+   "url": "https://pulsus.gupy.io/job/eyJqb2JJZCI6MTE2NzM1MjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T15:07:28",
+   "slug": "product-manager-senior-remoto-brasil-5040",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1508-76f2fac3.json"
+  },
+  {
+   "msg_id": 5041,
+   "title": "Desenvolvedor .NET Pleno",
+   "company": "BTG Pactual",
+   "place": "São Paulo",
+   "mode": "",
+   "cargo": "dev",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6295518004",
+   "posted_at": "2027-01-01T15:07:36",
+   "slug": "desenvolvedor-net-pleno-5041",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1508-76f2fac3.json"
+  },
+  {
+   "msg_id": 5042,
+   "title": "Desenvolvedor SR (Java) | Consignado privado, FGTS e INSS",
+   "company": "BTG Pactual",
+   "place": "São Paulo",
+   "mode": "",
+   "cargo": "dev",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6262398004",
+   "posted_at": "2027-01-01T15:07:41",
+   "slug": "desenvolvedor-sr-java-consignado-privado-fgts-e-inss-5042",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1508-76f2fac3.json"
+  },
+  {
+   "msg_id": 5043,
+   "title": "Analista de Dados Sênior (Data Intelligence)",
+   "company": "ClickBus",
+   "place": "São Paulo",
+   "mode": "híbrido",
+   "cargo": "dados",
+   "url": "https://clickbus.gupy.io/job/eyJqb2JJZCI6MTMwNDU2MTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T15:07:57",
+   "slug": "analista-de-dados-senior-data-intelligence-5043",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1508-76f2fac3.json"
+  },
+  {
+   "msg_id": 5044,
+   "title": "Cientista de Dados Pleno",
+   "company": "PagBank",
+   "place": "São Paulo",
+   "mode": "híbrido",
+   "cargo": "dados",
+   "url": "https://pagseguro.gupy.io/job/eyJqb2JJZCI6MTMwNDk4OTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T15:08:02",
+   "slug": "cientista-de-dados-pl-5044",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1508-76f2fac3.json"
+  },
+  {
+   "msg_id": 5045,
+   "title": "Analista SAP PM Sênior",
+   "company": "VB Alimentos",
+   "place": "Goiânia",
+   "mode": "presencial",
+   "cargo": "sap",
+   "url": "https://vbalimentos.gupy.io/job/eyJqb2JJZCI6MTI2ODc0MDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T15:08:08",
+   "slug": "analista-sap-pm-senior-conhecimentos-em-pp-e-qm-goiania-go-5045",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1508-76f2fac3.json"
+  },
+  {
+   "msg_id": 5046,
+   "title": "Consultor Técnico SAP ABAP HCM Sênior",
+   "company": "Stefanini",
+   "place": "Salvador",
+   "mode": "presencial",
+   "cargo": "sap",
+   "url": "https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI0MTE0NjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T15:08:13",
+   "slug": "consultor-tecnico-sap-abap-hcm-sr-5046",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1508-76f2fac3.json"
   }
  ],
- "last_id": 5038
+ "last_id": 5046
 }
