@@ -2,12 +2,30 @@
 
 slug: /salario-product-manager
 title (até 60): Salário de Product Manager em 2026: quanto ganha
-meta description (até 155): Quanto ganha um Product Manager no Brasil em 2026, por senioridade e por empresa, com as fontes e a explicação de por que os números divergem tanto.
+meta description (até 155): Mediana de R$ 17.885 por mês (US$ 3.150) em dezembro de 2026: os três números públicos de salário de PM, a fonte de cada um e por que divergem tanto.
 H1: Salário de Product Manager em 2026
 
 ---
 
 Quanto ganha um Product Manager no Brasil? Depende de qual número você olha, e é isso que confunde quem está negociando. Existem três medições públicas, feitas de formas diferentes, e elas dão resultados bem distantes.
+
+## In English: how much does a product manager make in Brazil?
+
+Short answer: **R$ 17.885 a month** (about **US$ 3.150**) is the median reported by product managers in Brazil in December 2026. The official CAGED payroll data puts the average at **R$ 11.207** (US$ 1.970) and the median at R$ 7.430 (US$ 1.310), because it counts every formally registered PM job in the country, not only tech companies. The PM3 survey estimate sits in between, at R$ 13.011 (US$ 2.290).
+
+| Source | Monthly | USD |
+|---|---|---|
+| Salário Transparente (median, self-reported) | R$ 17.885 | US$ 3.150 |
+| PM3 Panorama 2026-2027 (average) | R$ 13.011 | US$ 2.290 |
+| Portal Salário / CAGED (average) | R$ 11.207 | US$ 1.970 |
+
+US dollar figures use the PTAX rate of 31/12/2026, R$ 5,6768 per dollar (Banco Central do Brasil). Brazilian salaries are paid 13 times a year, so annual gross is roughly the monthly figure times 13: about US$ 41.000 at the median, US$ 26.000 on the CAGED average.
+
+Senior PMs earn R$ 18.885 as employees (US$ 3.330) or R$ 13.000 as contractors, the "PJ" model (US$ 2.290). At large tech companies the medians run higher: iFood R$ 21.106 (US$ 3.720), Itaú Unibanco R$ 19.648 (US$ 3.460), Stone R$ 15.399 (US$ 2.710).
+
+One caveat if you are comparing this with the US market: these are local salaries on local contracts. Brazilian PMs hired remotely by foreign companies are usually paid on a different scale, and that scale is not in any of the three sources above.
+
+The sources are listed at the end of this page, and the full breakdown by seniority, company and negotiation is in Portuguese below.
 
 ## Os três números, com a fonte de cada um
 
@@ -68,6 +86,7 @@ A mesma base traz mediana por empresa, e a diferença entre elas é grande. Entr
 - PM3, Panorama do Mercado de Produto 2026-2027: https://panoramas.pm3.com.br/ e o resumo publicado em 04/11/2026: https://pm3.com.br/blog/quanto-ganha-quem-trabalha-com-produto-no-brasil/
 - Salário Transparente, Product Manager (recalculado em 27/12/2026): https://salariotransparente.com.br/salarios/product-manager
 - Salário Transparente, Product Owner (recalculado em 25/12/2026): https://salariotransparente.com.br/salarios/product-owner
+- Banco Central do Brasil, PTAX dólar venda de 31/12/2026 (R$ 5,6768), usado na conversão para dólar: https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?dataInicial=31/12/2026&dataFinal=31/12/2026&formato=json
 - Números conferidos em 28/12/2026. O Portal Salário é atualizado todo mês: reconferir antes de cada publicação.
 
 ## Para continuar
