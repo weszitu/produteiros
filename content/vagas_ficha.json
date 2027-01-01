@@ -884,5 +884,23 @@
  "5053": {
   "nivel": "Sênior",
   "contrato": "PJ"
+ },
+ "5054": {
+  "contrato": "CLT"
+ },
+ "5055": {
+  "contrato": "CLT"
+ },
+ "5056": {
+  "nivel": "Pleno",
+  "contrato": "CLT",
+  "prazo": "31/01/2027",
+  "afirmativa": "Também para PcD"
+ },
+ "5057": {
+  "nivel": "Coordenação"
+ },
+ "5058": {
+  "contrato": "CLT"
  }
 }

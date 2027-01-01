@@ -3505,7 +3505,68 @@
    "slug": "consultor-sap-sd-5053",
    "blurb": "",
    "origem": "vagas-novas-2027-01-01-1825-0ff5399f.json"
+  },
+  {
+   "msg_id": 5054,
+   "title": "Engenheiro(a) de Software backend | Marsia - Plataforma de IA",
+   "company": "Btgpactual",
+   "place": "São Paulo, Brazil",
+   "mode": "",
+   "cargo": "dev",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6249954004",
+   "posted_at": "2027-01-01T23:50:34+00:00",
+   "slug": "engenheiro-a-de-software-backend-marsia-plataforma-de-ia-5054",
+   "blurb": ""
+  },
+  {
+   "msg_id": 5055,
+   "title": "Engenheiro(a) de Software (Back-end Node.js)  - INVESTMENT PRODUCTS",
+   "company": "Btgpactual",
+   "place": "São Paulo",
+   "mode": "",
+   "cargo": "dev",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6191386004",
+   "posted_at": "2027-01-01T23:50:39+00:00",
+   "slug": "engenheiro-a-de-software-back-end-node-js-investment-products-5055",
+   "blurb": ""
+  },
+  {
+   "msg_id": 5056,
+   "title": "CIENTISTA DE DADOS PL",
+   "company": "Afinz",
+   "place": "Presencial · Sorocaba",
+   "mode": "presencial",
+   "cargo": "dados",
+   "url": "https://afinz.gupy.io/job/eyJqb2JJZCI6MTI5NjI5NzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T23:50:53+00:00",
+   "slug": "cientista-de-dados-pl-5056",
+   "blurb": ""
+  },
+  {
+   "msg_id": 5057,
+   "title": "COORDENADOR(A) DE ENGENHARIA MACHINE LEARNING - INTELIGENCIA ARTIFICIAL",
+   "company": "Itaú Unibanco",
+   "place": "São Paulo",
+   "mode": "híbrido",
+   "cargo": "dados",
+   "url": "https://vemproitau.gupy.io/job/eyJqb2JJZCI6MTMwMDY4MjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T20:50:59",
+   "slug": "coordenador-a-de-engenharia-machine-learning-inteligencia-artificial-5057",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-2051-96af803b.json"
+  },
+  {
+   "msg_id": 5058,
+   "title": "Analista de Suporte SAP Business One",
+   "company": "Pantanal Agrícola",
+   "place": "Presencial · Campo Grande",
+   "mode": "presencial",
+   "cargo": "sap",
+   "url": "https://pantanalagricola.gupy.io/job/eyJqb2JJZCI6MTI2NzY4MjAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T23:51:04+00:00",
+   "slug": "analista-de-suporte-sap-business-one-5058",
+   "blurb": ""
   }
  ],
- "last_id": 5053
+ "last_id": 5058
 }
