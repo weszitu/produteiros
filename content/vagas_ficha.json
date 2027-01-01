@@ -804,5 +804,34 @@
  "5020": {
   "nivel": "Júnior",
   "contrato": "Contractor (contrato internacional)"
+ },
+ "5021": {
+  "nivel": "Sênior (título) / pleno (descrição)",
+  "contrato": "PJ",
+  "prazo": "28/02/2027",
+  "afirmativa": "Também para PcD"
+ },
+ "5022": {
+  "nivel": "Pleno"
+ },
+ "5023": {
+  "nivel": "Sênior",
+  "prazo": "31/01/2027"
+ },
+ "5024": {},
+ "5025": {
+  "nivel": "Pleno"
+ },
+ "5026": {
+  "nivel": "III"
+ },
+ "5027": {
+  "nivel": "Sênior"
+ },
+ "5028": {
+  "nivel": "Sênior"
+ },
+ "5029": {
+  "nivel": "Sênior"
  }
 }
