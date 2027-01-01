@@ -3414,7 +3414,98 @@
    "slug": "consultor-tecnico-sap-abap-hcm-sr-5046",
    "blurb": "",
    "origem": "vagas-novas-2027-01-01-1508-76f2fac3.json"
+  },
+  {
+   "msg_id": 5047,
+   "title": "Analista de Negócio Sênior (Product Manager)",
+   "company": "Minerva Foods",
+   "place": "Remoto",
+   "mode": "remoto",
+   "cargo": "produto",
+   "url": "https://minervatech.gupy.io/job/eyJqb2JJZCI6MTE1Mzc1MDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T18:24:50",
+   "slug": "analista-de-negocio-senior-senior-product-manager-5047",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1825-0ff5399f.json"
+  },
+  {
+   "msg_id": 5048,
+   "title": "Product Lead - Infrastructure",
+   "company": "Supabase",
+   "place": "Remote, Global",
+   "mode": "remoto",
+   "cargo": "produto",
+   "url": "https://jobs.ashbyhq.com/supabase/47bcfdb8-b954-423e-8a9e-85256434575c",
+   "posted_at": "2027-01-01T18:24:55",
+   "slug": "product-lead-infrastructure-5048",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1825-0ff5399f.json"
+  },
+  {
+   "msg_id": 5049,
+   "title": "Dev FullStack Pleno (.Net + Angular)",
+   "company": "BTG Pactual",
+   "place": "São Paulo, Rio de Janeiro ou Teletrabalho",
+   "mode": "",
+   "cargo": "dev",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6295516004",
+   "posted_at": "2027-01-01T18:25:04",
+   "slug": "dev-fullstack-pleno-net-angular-5049",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1825-0ff5399f.json"
+  },
+  {
+   "msg_id": 5050,
+   "title": "Engenheiro(a) de Software Back-End (Java) | Digital Equities",
+   "company": "BTG Pactual",
+   "place": "São Paulo, Brazil",
+   "mode": "",
+   "cargo": "dev",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6305589004",
+   "posted_at": "2027-01-01T18:25:09",
+   "slug": "engenheiro-a-de-software-back-end-java-digital-equities-5050",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1825-0ff5399f.json"
+  },
+  {
+   "msg_id": 5051,
+   "title": "Staff Data Scientist - Prevenção a Fraude (Remoto)",
+   "company": "Stone",
+   "place": "Sao Paulo, Sao Paulo, Brasil",
+   "mode": "",
+   "cargo": "dados",
+   "url": "https://job-boards.greenhouse.io/stone/jobs/8217376003",
+   "posted_at": "2027-01-01T18:25:22",
+   "slug": "staff-data-scientist-prevencao-a-fraude-remoto-5051",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1825-0ff5399f.json"
+  },
+  {
+   "msg_id": 5052,
+   "title": "Analista de Dados",
+   "company": "AlmapBBDO",
+   "place": "São Paulo",
+   "mode": "híbrido",
+   "cargo": "dados",
+   "url": "https://energybbdo.gupy.io/job/eyJqb2JJZCI6MTMwMzI4MTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T18:25:27",
+   "slug": "pessoa-analista-de-dados-5052",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1825-0ff5399f.json"
+  },
+  {
+   "msg_id": 5053,
+   "title": "Consultor SAP SD Sênior",
+   "company": "Stefanini",
+   "place": "São Paulo",
+   "mode": "híbrido",
+   "cargo": "sap",
+   "url": "https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI2ODk4NjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-01T18:25:33",
+   "slug": "consultor-sap-sd-5053",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-01-1825-0ff5399f.json"
   }
  ],
- "last_id": 5046
+ "last_id": 5053
 }
