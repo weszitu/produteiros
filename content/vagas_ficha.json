@@ -902,5 +902,21 @@
  },
  "5058": {
   "contrato": "CLT"
+ },
+ "5059": {
+  "nivel": "Aberto a júnior, pleno e sênior",
+  "contrato": "CLT"
+ },
+ "5060": {
+  "contrato": "CLT"
+ },
+ "5061": {
+  "nivel": "Sênior",
+  "contrato": "CLT",
+  "prazo": "08/02/2027",
+  "afirmativa": "Também para PcD"
+ },
+ "5062": {
+  "nivel": "Nível III"
  }
 }

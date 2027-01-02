@@ -3566,7 +3566,59 @@
    "posted_at": "2027-01-01T23:51:04+00:00",
    "slug": "analista-de-suporte-sap-business-one-5058",
    "blurb": ""
+  },
+  {
+   "msg_id": 5059,
+   "title": "Engenheiro(a) de Software (Full Stack) | IT Accounting",
+   "company": "Btgpactual",
+   "place": "São Paulo, Brazil",
+   "mode": "",
+   "cargo": "dev",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6303008004",
+   "posted_at": "2027-01-02T09:27:05",
+   "slug": "engenheiro-a-de-software-full-stack-it-accounting-5059",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-02-0927-fb7e2b0a.json"
+  },
+  {
+   "msg_id": 5060,
+   "title": "Engenheiro(a) de Software (Full Stack) | IT Finance (Latam)",
+   "company": "Btgpactual",
+   "place": "São Paulo, Brazil",
+   "mode": "",
+   "cargo": "dev",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6304075004",
+   "posted_at": "2027-01-02T09:27:10",
+   "slug": "engenheiro-a-de-software-full-stack-it-finance-latam-5060",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-02-0927-fb7e2b0a.json"
+  },
+  {
+   "msg_id": 5061,
+   "title": "Cientista de Dados Senior | Hibrido- BH",
+   "company": "Novas oportunidades na Onfly!",
+   "place": "Belo Horizonte",
+   "mode": "híbrido",
+   "cargo": "dados",
+   "url": "https://onfly.gupy.io/job/eyJqb2JJZCI6MTMwMTQ3NjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-02T09:27:24",
+   "slug": "cientista-de-dados-senior-hibrido-bh-5061",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-02-0927-fb7e2b0a.json"
+  },
+  {
+   "msg_id": 5062,
+   "title": "CIENTISTA DE DADOS III - 839227",
+   "company": "Itaú - Carreiras Internas",
+   "place": "São Paulo",
+   "mode": "presencial",
+   "cargo": "dados",
+   "url": "https://carreirasinternasitau.gupy.io/job/eyJqb2JJZCI6MTMwMjQ2MDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+   "posted_at": "2027-01-02T09:27:30",
+   "slug": "cientista-de-dados-iii-839227-5062",
+   "blurb": "",
+   "origem": "vagas-novas-2027-01-02-0927-fb7e2b0a.json"
   }
  ],
- "last_id": 5058
+ "last_id": 5062
 }
