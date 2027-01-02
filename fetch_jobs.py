@@ -108,6 +108,15 @@ def slugify(s):
     return s.strip("-")[:70]
 
 
+PORTAL_INTERNO = ("carreirasinternas", "carreiras-internas", "internalcareers", "careers-internal", "vagasinternas")
+
+
+def portal_interno(url):
+    """Vaga publicada em portal de carreiras internas: nao serve para leitor externo."""
+    u = (url or "").strip().lower()
+    return any(t in u for t in PORTAL_INTERNO)
+
+
 def removidas():
     fp = os.path.join(ROOT, "content", "vagas_removidas.json")
     if not os.path.exists(fp):
@@ -153,6 +162,9 @@ def add(state, msg_id, page=None):
         return False
     cargo = classify(parsed["title"], parsed["company"])
     if not cargo:
+        return False
+    if portal_interno(parsed.get("url")):
+        print(f"  pulando {msg_id}: portal de carreiras internas ({parsed.get('url')})")
         return False
     if msg_id in {j["msg_id"] for j in state["jobs"]} or msg_id in removidas():
         return False
@@ -257,6 +269,10 @@ def ingest(path):
                 continue
             chave = (e["title"].strip().lower(), e["company"].strip().lower())
             if chave in existentes_chave:
+                skipped += 1
+                continue
+            if portal_interno(e.get("url")):
+                print(f"  pulando {e['title'][:60]}: portal de carreiras internas ({e.get('url')})")
                 skipped += 1
                 continue
             cargo = e.get("area") if e.get("area") in {c[0] for c in CARGO_RULES} else classify(e["title"], e["company"])
